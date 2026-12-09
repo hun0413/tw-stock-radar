@@ -1962,7 +1962,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     tr: { state: 'none', msg: '', at: null, n: 0 },
     tradesDay: null, tradesRetryAt: 0
   };
-  if (!Array.isArray(S.watch)) S.watch = ['2330', '0050', '2377'];   // 第一次開啟的範例清單，可自行刪除
+  if (!Array.isArray(S.watch)) S.watch = ['2330', '0050'];   // 第一次開啟的範例清單，可自行刪除（12/09 使用者：只留 2330、0050）
   if (!TABS.includes(S.tab)) S.tab = tradeConfigured() ? 'hold' : 'watch';
   if (S.scan.state === 'running') S.scan.state = 'stopped';   // 上次掃描到一半就關掉頁面
 
