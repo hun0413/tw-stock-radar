@@ -23,10 +23,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="台股雷達">
 <meta name="application-name" content="台股雷達">
-<title>台股雷達</title>
+<title>雀聖の台股雷達</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E9%9B%80%E8%81%96%E3%81%AE%E5%8F%B0%E8%82%A1%E9%9B%B7%E9%81%94&display=swap">
 <style>
 /* 版面：頂部狀態列 → 通知列 → 清單操作列與摘要 → 主表（列可展開明細）；單欄、最寬 1320px，窄螢幕主表在自己的容器內橫向捲動 */
 :root {
@@ -50,6 +51,7 @@
   --font-body: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-num: "IBM Plex Mono", ui-monospace, Consolas, "Microsoft JhengHei", monospace;
   --font-display: "Noto Serif TC", "Microsoft JhengHei", serif;
+  --font-title: "LXGW WenKai TC", "Noto Serif TC", "Microsoft JhengHei", serif;   /* 標題：偏手寫感（12/11 使用者） */
   --radius: 8px;
   color-scheme: light;
 }
@@ -99,7 +101,7 @@ button, input, select { font: inherit; color: inherit; }
 .statusbar { background: var(--surface); border-bottom: 1px solid var(--line); }
 .statusbar .wrap { padding-block: 6px; }
 .brand { display: flex; flex-direction: column; gap: 2px; margin-right: auto; min-width: 0; }
-.brand h1 { margin: 0; font-family: var(--font-display); font-size: 22px; letter-spacing: 0.04em; line-height: 1.2; }
+.brand h1 { margin: 0; font-family: var(--font-title); font-weight: 700; font-size: 24px; letter-spacing: 0.06em; line-height: 1.2; }
 .brand .sub { font-size: 12px; color: var(--ink-3); letter-spacing: 0.02em; }
 .status { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 12.5px; color: var(--ink-2); }
 .status b { font-weight: 500; color: var(--ink); }
@@ -467,10 +469,26 @@ section.risk { margin-top: 12px; }   /* 限定 section：.badge.risk（⚠ 虧�
 .rk-h { font-weight: 700; margin-bottom: 6px; }
 .rk-h.buy { color: var(--down); }
 .rk-h.sell { color: var(--up); }
-.rk-h span { color: var(--ink-3); font-weight: 400; font-size: 12px; margin-left: 8px; }
-.rk-card dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
-.rk-card dt { color: var(--ink-3); white-space: nowrap; }
-.rk-card dd { margin: 0; font-variant-numeric: tabular-nums; }
+.rk-desc { margin: -4px 2px 8px; font-size: 12px; color: var(--ink-3); }
+.rk-desc > summary { cursor: pointer; width: max-content; }
+.rk-desc p { margin: 4px 0 0; line-height: 1.5; }
+.rk-items { display: flex; flex-direction: column; gap: 10px; }
+.rk-item { display: flex; gap: 10px; align-items: flex-start; }
+.rk-ico { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); color: var(--ink-2); }
+.rk-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rk-item.mv .rk-ico, .rk-item.sk .rk-ico { background: var(--warn-soft); color: var(--warn); }
+.rk-item.gn .rk-ico { background: var(--down-soft); color: var(--down); }
+.rk-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rk-k { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.rk-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rk-t { font-size: 12.5px; color: var(--ink-2); white-space: nowrap; }
+.rk-t b { font-family: var(--font-num); font-weight: 600; color: var(--ink); }
+.rk-g { flex: none; width: 34px; font-family: var(--font-num); font-size: 12px; color: var(--down); font-weight: 600; }
+.rk-bar { position: relative; flex: 1; min-width: 60px; max-width: 160px; height: 8px; border-radius: 4px; background: var(--surface-2); }
+.rk-bar .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--warn); }
+.rk-bar.gn .f { background: var(--down); }
+.rk-bar .m { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink-2); border-radius: 1px; }
+@media (max-width: 420px) { .rk-line { flex-wrap: wrap; row-gap: 2px; } .rk-bar { max-width: none; } .rk-t { flex-basis: 100%; } }
 .rk-none { margin: 0; }
 .rk-more { margin-top: 8px; font-size: 13px; }
 details.bt, details.now { margin-top: 12px; }
@@ -678,7 +696,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 <header class="topbar">
   <div class="wrap">
     <div class="brand">
-      <h1>台股雷達</h1>
+      <h1>雀聖の台股雷達</h1>
       <span class="sub" id="brand-sub">目前持有 · 過往持有 · 關注清單 · 本日超跌　自製分位數指標 ✔ 超跌偏買進 ／ ✘ 過熱偏賣出</span>
     </div>
     <div class="actions">
@@ -2342,21 +2360,22 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     if (!f || Date.now() - f.at >= FUND_TTL) setTimeout(() => loadFund(code), 0);
     if (!f) return `<div class="fund"><p class="eps-note">${fundFail[code] ? '殖利率、股價淨值比與配息紀錄讀取失敗，稍後會再試' : '殖利率、股價淨值比與配息紀錄讀取中…'}</p></div>`;
     const x = fundInfo(code), e = epsInfo(code), etf = isETF(code);
-    const pe = e.sum !== null && e.sum > 0 && isNum(x.price) ? `${(x.price / e.sum).toFixed(1)} 倍` : e.sum !== null && e.sum <= 0 ? '虧損' : '—';
+    const pe = etf ? 'ETF 沒有' : e.sum !== null && e.sum > 0 && isNum(x.price) ? `${(x.price / e.sum).toFixed(1)} 倍` : e.sum !== null && e.sum <= 0 ? '虧損' : '—';
     const yv = x.yr && isNum(x.yr.y) ? `${(x.yr.y * 100).toFixed(2)}%` : '—';
     const ysub = !x.yr ? `近 ${FUND_YEARS} 年沒有配息` : x.yr.old ? `最近一次除息 ${x.yr.to}`
       : `近 ${x.yr.n} 次 ${x.yr.cash.toFixed(2)} 元${x.yr.upcoming.length ? `，含 ${x.yr.upcoming.map(u => fundMD(u.d)).join('、')} 除息` : ''}`;
-    const pbv = x.pb ? `${x.pb.v.toFixed(2)} 倍` : '—';
+    const pbv = x.pb ? `${x.pb.v.toFixed(2)} 倍` : etf ? 'ETF 沒有' : '—';
     const pbsub = x.pb ? (x.pb.live ? `每股淨值 ${x.pb.bv.toFixed(2)} 元` : `${fundMD(x.pb.d)} 收盤`) : etf ? 'ETF 沒有' : '查無資料';
-    const kv = (k, v, sub, cls) => `<div class="${cls}"><div class="k">${k}</div><div class="v">${v}<span class="s">${sub}</span></div></div>`;
+    // 12/11 使用者：下方說明文字拿掉，只留數值
+    const kv = (k, v, cls) => `<div class="${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
     const rows = x.years.map(b => `<tr><td>${b.y}${b.up.length ? ` <span class="fund-up">${b.up.map(fundMD).join('、')} 除息</span>` : ''}</td>`
       + `<td class="r">${b.cash > 0 ? b.cash.toFixed(2) : '—'}</td><td class="r">${b.stock > 0 ? b.stock.toFixed(2) : '—'}</td><td class="r">${b.n}</td></tr>`).join('');
     return `<div class="fund">
-      <div class="sc-kv fund-kv">${kv('本益比', pe, etf ? 'ETF 沒有' : '現價 ÷ 近四季 EPS', 'f-pe')}${kv('殖利率', yv, ysub, 'f-y')}${kv('股價淨值比', pbv, pbsub, 'f-pb')}</div>
+      <div class="sc-kv fund-kv">${kv('本益比', pe, 'f-pe')}${kv('殖利率', yv, 'f-y')}${kv('股價淨值比', pbv, 'f-pb')}</div>
       ${rows ? `<div class="indtable-box"><table class="ind fund-div"><thead><tr><th>除息年度</th><th class="r">現金股利</th><th class="r">股票股利</th><th class="r">次數</th></tr></thead><tbody>${rows}</tbody></table></div>`
         : `<p class="eps-note">近 ${FUND_YEARS} 年沒有配息紀錄</p>`}
-      <p class="eps-note">殖利率＝近一年現金股利 ÷ 現價：依配息頻率取最近幾次（年配 1、半年配 2、季配 4、月配 12 次），已公告還沒除息的也算，股票股利不算。`
-      + `股利單位是每股元（股票股利 1 元＝每千股配 100 股）。股價淨值比用最近一季的每股淨值配現價。資料：FinMind 股利政策、證交所／櫃買本益比資料，${new Date(x.at).toLocaleDateString('zh-TW')} 更新。</p>
+      <details class="eps-notewrap fund-more"><summary>計算方式與資料來源</summary><p class="eps-note">本益比＝現價 ÷ 近四季 EPS${etf ? '（ETF 沒有）' : ''}。殖利率：${ysub}。股價淨值比：${pbsub}。<br>殖利率＝近一年現金股利 ÷ 現價：依配息頻率取最近幾次（年配 1、半年配 2、季配 4、月配 12 次），已公告還沒除息的也算，股票股利不算。`
+      + `股利單位是每股元（股票股利 1 元＝每千股配 100 股）。股價淨值比用最近一季的每股淨值配現價。資料：FinMind 股利政策、證交所／櫃買本益比資料，${new Date(x.at).toLocaleDateString('zh-TW')} 更新。</p></details>
     </div>`;
   }
 
@@ -3657,20 +3676,18 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     if (!t || !r) return `<div class="trig-panel" data-trignote="${esc(code)}" hidden></div>`;
     const d = p => { const v = (p / r.cur - 1) * 100; return Math.abs(v) < 0.005 ? '0.00%' : fmtSigned(v, 2) + '%'; };
     const ad = p => Math.abs((p / r.cur - 1) * 100).toFixed(2) + '%';
-    const nx = trigNext(r), pre = nx ? '隔日' : '今日';
-    const curLbl = r.mode === 'intra' ? '現價' : '最近收盤';
+    // 12/11 使用者：標題一律「訊號價位」、五格固定為 跌停／買進／目前／賣出／漲停，不再依盤中或收盤改字
     const cell = (cls, k, v, s) => `<div class="tp-c ${cls}"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></div>`;
     const cells = [
-      cell('lo', `${pre}跌停`, fmtPrice(r.lo), d(r.lo)),
-      r.buy === null ? cell('b none', '買進 ✔', '—', '跌停也不會') : cell('b', '買進 ✔', '≤' + fmtPrice(r.buy), r.cur <= r.buy ? '已在買進區' : `再跌 ${ad(r.buy)}`),
-      cell('cur', curLbl, fmtPrice(r.cur), `平盤 ${fmtPrice(r.ref)}`),
-      r.sell === null ? cell('s none', '賣出 ✘', '—', '漲停也不會') : cell('s', '賣出 ✘', '≥' + fmtPrice(r.sell), r.cur >= r.sell ? '已在賣出區' : `再漲 ${ad(r.sell)}`),
-      cell('hi', `${pre}漲停`, fmtPrice(r.hi), d(r.hi))
+      cell('lo', '跌停', fmtPrice(r.lo), d(r.lo)),
+      r.buy === null ? cell('b none', '買進', '—', '跌停也不會') : cell('b', '買進', '≤' + fmtPrice(r.buy), r.cur <= r.buy ? '已在買進區' : `再跌 ${ad(r.buy)}`),
+      cell('cur', '目前', fmtPrice(r.cur), `平盤 ${fmtPrice(r.ref)}`),
+      r.sell === null ? cell('s none', '賣出', '—', '漲停也不會') : cell('s', '賣出', '≥' + fmtPrice(r.sell), r.cur >= r.sell ? '已在賣出區' : `再漲 ${ad(r.sell)}`),
+      cell('hi', '漲停', fmtPrice(r.hi), d(r.hi))
     ].join('');
-    const title = r.mode === 'intra' ? '盤中觸發價位（今天收盤價）' : nx ? `次日觸發價位（${dateOf(r.date).slice(5).replace('-', '/')} 收盤價）` : '今日觸發價位（今天收盤價）';
     const nextLim = r.mode === 'intra' && isNum(r.nlo)
-      ? `<p class="tp-next">若今天收在${curLbl} ${fmtPrice(r.cur)}：隔日跌停 <b>${fmtPrice(r.nlo)}</b>～漲停 <b>${fmtPrice(r.nhi)}</b>（漲跌幅 10%）</p>` : '';
-    return `<div class="trig-panel" data-trignote="${esc(code)}"><div class="tp-title">${title}<span class="tp-lim">漲跌幅限制 10%</span></div>`
+      ? `<p class="tp-next">若今天收在 ${fmtPrice(r.cur)}：隔日跌停 <b>${fmtPrice(r.nlo)}</b>～漲停 <b>${fmtPrice(r.nhi)}</b></p>` : '';
+    return `<div class="trig-panel" data-trignote="${esc(code)}"><div class="tp-title">訊號價位</div>`
       + `${trigBarHTML(r, 'lg')}<div class="tp-cells">${cells}</div>${nextLim}`
       + `<details class="tp-more"${trigMoreOpen ? ' open' : ''}><summary>計算方式與假設</summary><p class="note trig-note">${esc(t).replace(/\n/g, '<br>')}</p></details></div>`;
   }
@@ -5255,6 +5272,13 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     bindHover(el, { t: k.t, i0, i1, W, padL, step, X, show, hide });
   }
 
+  const RK_ICONS = {
+    down: '<svg viewBox="0 0 24 24"><path d="M3 6l7 7 4-4 7 7"/><path d="M21 10v6h-6"/></svg>',
+    up: '<svg viewBox="0 0 24 24"><path d="M3 18l7-7 4 4 7-7"/><path d="M21 14V8h-6"/></svg>',
+    lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    fly: '<svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
+    target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>'
+  };
   /** noTable：目前持有分頁不顯示「每一波明細」（12/02 使用者） */
   function riskHTML(code, noTable) {
     const res = S.results[code], k = S.kdata[code];
@@ -5262,26 +5286,34 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     const W = E.signalWaves(res.K, k.c, res.t, RISK_OPT), H = W.horizon;
     const pc = v => (isNum(v) ? (v > 0 ? '+' : '') + (v * 100).toFixed(1) + '%' : '—');
     const dy = v => (isNum(v) ? Math.round(v) + ' 天' : '—');
+    // 12/11 使用者：卡片要「簡單、易讀」—— 不顯示波數、拿掉觸底／回本與進行中，每項一個圖示＋一條長條＋一句話
+    // 長條刻度固定（跨個股可比較）：跌幅／漲幅 0～30%、套牢／賣飛 0～H 天、賺到的比例 0～100%
+    const pct = v => Math.abs(v * 100).toFixed(1) + '%';
+    const clamp = v => Math.max(0, Math.min(100, v));
+    const bar = (cls, fill, mark) => `<span class="rk-bar ${cls}" aria-hidden="true"><i class="f" style="width:${clamp(fill).toFixed(1)}%"></i>`
+      + (isNum(mark) ? `<i class="m" style="left:${clamp(mark).toFixed(1)}%"></i>` : '') + '</span>';
+    const item = (ico, cls, label, body) => `<div class="rk-item ${cls}"><span class="rk-ico" aria-hidden="true">${RK_ICONS[ico]}</span><div class="rk-main"><div class="rk-k">${label}</div>${body}</div></div>`;
+    const line = (b, txt) => `<div class="rk-line">${b}<span class="rk-t">${txt}</span></div>`;
     const card = (buy, ws) => {
       const s = E.waveStats(ws);
-      const head = `<div class="rk-h ${buy ? 'buy' : 'sell'}">${buy ? '✔ 買進' : '✘ 賣出'}<span>過去 ${ws.length} 波${s.open.length ? `（進行中 ${s.open.length}）` : ''}</span></div>`;
+      const head = `<div class="rk-h ${buy ? 'buy' : 'sell'}">${buy ? '✔ 買進' : '✘ 賣出'}</div>`;
       if (!ws.length) return `<div class="rk-card">${head}<p class="muted rk-none">這段歷史沒有${buy ? '買進' : '賣出'}訊號</p></div>`;
-      const rows = [];
-      if (s.n) {
-        const worst = s.n >= 10 ? `・最差 10% ${pc(buy ? s.moveP10 : s.moveP90)}` : '';
-        rows.push([buy ? '之後再跌' : '之後再漲', `中位數 ${pc(s.moveMed)}${worst}・最${buy ? '深' : '高'} ${pc(buy ? s.moveMin : s.moveMax)}`]);
-        rows.push([buy ? '觸底' : '觸頂', `中位數第 ${dy(s.extMed)}`]);
-        rows.push([buy ? '觸底後回本' : '觸頂後回落', s.backN
-          ? `中位數第 ${dy(s.backMed)}・最久第 ${dy(s.backMax)}${s.never ? `・<b class="warntext">${H} 日內沒${buy ? '回本' : '回落'} ${s.never} 波</b>` : ''}`
-          : `<b class="warntext">${H} 日內都沒${buy ? '回本' : '回落'}</b>`]);
-        rows.push([buy ? '最長連續套牢' : '最長連續賣飛', `中位數 ${dy(s.stuckMed)}・最長 ${dy(s.stuckMax)}`]);
+      if (!s.n) return `<div class="rk-card">${head}<p class="muted rk-none">訊號都還在進行中，還沒有結果可以評估</p></div>`;
+      const items = [];
+      const med = s.moveMed, worst = buy ? s.moveMin : s.moveMax;
+      items.push(item(buy ? 'down' : 'up', 'mv', buy ? '跌幅評估' : '漲幅評估',
+        line(bar('mv', Math.abs(med) / 0.3 * 100, Math.abs(worst) / 0.3 * 100), `通常再${buy ? '跌' : '漲'} <b>${pct(med)}</b>・最多 <b>${pct(worst)}</b>`)));
+      items.push(item(buy ? 'lock' : 'fly', 'sk', buy ? '套牢評估' : '賣飛評估',
+        line(bar('sk', s.stuckMed / H * 100, s.stuckMax / H * 100), `通常 <b>${Math.round(s.stuckMed)} 天</b>・最長 <b>${Math.round(s.stuckMax)} 天</b>`)));
+      if (buy) {
+        const gs = s.gain.filter(g => g.n);
+        if (gs.length) items.push(item('target', 'gn', `賺${gs.map(g => g.g + '%').join('／')}評估`, gs.map(g => {
+          const r = g.hit / g.n;
+          return line(`<span class="rk-g">+${g.g}%</span>` + bar('gn', r * 100),
+            g.hit ? `<b>${Math.round(r * 100)}%</b> 賺得到・通常 <b>${Math.round(g.med)} 天</b>` : `<b class="warntext">${H} 天內都沒賺到</b>`);
+        }).join('')));
       }
-      if (buy) for (const g of s.gain) if (g.n) rows.push([`賺到 +${g.g}%`, g.hit
-        ? `${g.hit}／${g.n} 波・平均第 ${dy(g.avg)}・中位數第 ${dy(g.med)}・最久第 ${dy(g.max)}`
-        : `<b class="warntext">${H} 日內都沒賺到（${g.n} 波）</b>`]);
-      if (s.jump) rows.push(['不計', `${s.jump} 波期間有股本變動（分割、減資，單日 ±11% 以上），價格不能比較`]);
-      for (const w of s.open) rows.push(['進行中', `${w.d.slice(5).replace('-', '/')} 起（${w.days} 天訊號），至今 ${pc(w.now)}、最${buy ? '深' : '高'} ${pc(w.move)}，第 ${w.span} 天`]);
-      return `<div class="rk-card">${head}<dl>${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
+      return `<div class="rk-card">${head}<div class="rk-items">${items.join('')}</div></div>`;
     };
     const all = W.buy.map(w => Object.assign({ buy: true }, w)).concat(W.sell.map(w => Object.assign({ buy: false }, w))).sort((a, b) => b.i - a.i);
     const st = w => (w.jump ? '股本變動，不計' : w.open ? '進行中' : w.back === null ? `${H} 日內沒${w.buy ? '回本' : '回落'}` : '');
@@ -5290,7 +5322,8 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
         <tbody>${all.map(w => `<tr><td>${w.d}</td><td class="sigtxt ${w.buy ? 'buy' : 'sell'}">${w.buy ? '✔ 買進' : '✘ 賣出'}</td><td class="r">${fmtPrice(w.p)}</td><td class="r">${w.days} 天</td>
           <td class="r">${pc(w.move)}</td><td class="r">第 ${w.ext} 天</td><td class="r">${w.back === null ? '—' : w.back === 0 ? (w.buy ? '沒有跌破' : '沒有漲破') : '第 ' + w.back + ' 天'}</td><td class="r">${w.stuck} 天</td><td class="r">${w.buy ? E.GAIN_STEPS.map(g => (isNum(w['g' + g]) ? '第 ' + w['g' + g] + ' 天' : '—')).join('／') : ''}</td><td>${st(w)}</td></tr>`).join('')}</tbody></table></div></details>` : '';
     return `<section class="risk">
-        <h4>訊號後的風險<span class="muted">用收盤價、往後最多 ${H} 個交易日；連續訊號（間隔 ≤ ${W.gap} 個交易日）算一波，從第一天的收盤起算；回本＝觸底之後收盤回到訊號價；賺到 +5%／+10%＝買進後第一次收盤到達的天數（還沒到又未滿 ${H} 天的不算）；資料 ${dateOf(res.t[0])} 起</span></h4>
+        <h4>訊號評估</h4>
+        <details class="rk-desc"><summary>說明</summary><p class="muted">用收盤價、往後最多 ${H} 個交易日；連續訊號（間隔 ≤ ${W.gap} 個交易日）算一次，從第一天的收盤起算，還在進行中的不列入。跌幅（漲幅）評估＝訊號後收盤最低（最高）比訊號價跌（漲）多少，「通常」是中位數；套牢（賣飛）評估＝收盤低於（高於）訊號價的最長連續天數；賺 5%／10% 評估＝買進後收盤到過 +5%／+10% 的比例與天數。長條刻度：跌幅／漲幅 0～30%、天數 0～${H} 天，深色＝通常、直線＝最多；資料 ${dateOf(res.t[0])} 起。</p></details>
         <div class="rk-grid">${card(true, W.buy)}${card(false, W.sell)}</div>
         ${table}
       </section>`;
