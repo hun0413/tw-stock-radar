@@ -779,6 +779,10 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 :root[data-style="ff14"] dialog.settings::backdrop { background: rgba(3, 5, 12, 0.6); }
 /* 設定頁的風格選擇 */
 .style-pick { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+/* 展開明細時：收起來是摘要、展開是詳述（12/11 使用者）→ 隱藏卡片／列上的最終訊號、近 60 日評分、各指標亮燈，避免和下方明細重複。
+   表格用 visibility 保留欄寬，展開收合時表格不會跳動；虧損徽章（.badge.risk）不在此列 */
+.scard.open .sc-head > .badge, .scard.open .sc-foot, .scard.open > .chips { display: none; }
+tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badge:not(.risk) { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .dot.busy { animation: none; }
   .ibtn.busy svg { animation: none; }
@@ -3959,8 +3963,8 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
       <td class="c" title="${esc(jTip(res.J[i], res.Jlo[i], res.Jhi[i]))}">${jHTML(res, i)}</td>
       ${epsTd}
       ${hc}
-      <td>${sparkJ(res)}</td>
-      <td>${S.chipsOpen ? `<div class="chips">${chipHTML(res, i)}</div>` : chipSumHTML(res, i)}</td>
+      <td class="spktd">${sparkJ(res)}</td>
+      <td class="chiptd">${S.chipsOpen ? `<div class="chips">${chipHTML(res, i)}</div>` : chipSumHTML(res, i)}</td>
       ${del}</tr>` + epsRow;
   }
   function renderSummary(codes) {
