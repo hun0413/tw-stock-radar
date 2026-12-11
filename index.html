@@ -28,6 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E9%9B%80%E8%81%96%E3%81%AE%E5%8F%B0%E8%82%A1%E9%9B%B7%E9%81%94&display=swap">
+<script>try { var c = JSON.parse(localStorage.getItem('twsmon.cfg') || localStorage.getItem('twsradar.cfg') || 'null'); if (c && c.style === 'ff14') document.documentElement.dataset.style = 'ff14'; } catch (e) { /* 忽略 */ }</script>
 <style>
 /* 版面：頂部狀態列 → 通知列 → 清單操作列與摘要 → 主表（列可展開明細）；單欄、最寬 1320px，窄螢幕主表在自己的容器內橫向捲動 */
 :root {
@@ -685,6 +686,94 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   table.main thead th button { padding: 8px 0; margin: -8px 0; }
   input[type="checkbox"], input[type="radio"] { width: 18px; height: 18px; flex-shrink: 0; }
 }
+
+/* ===== 風格：FF14（12/11 使用者確認示意頁 風格示意_FF14.html 後加入）=====
+   深夜藍半透明視窗、金色細框與角飾、羊皮紙色文字、遊戲量表式長條；一律深色，不跟亮暗設定。
+   只換外觀；--accent 用水晶藍（圖表線條、連結），金色另外寫在裝飾上，避免和 --warn 撞色。 */
+:root[data-style="ff14"] {
+  --bg: #0b1124; --surface: #121a31; --surface-2: #1c2645; --ink: #ece5d2; --ink-2: #c3baa2; --ink-3: #8f8a7c;
+  --line: rgba(217, 187, 114, 0.26); --accent: #8fb8ff; --accent-ink: #0b1124; --accent-soft: rgba(127, 180, 255, 0.16);
+  --up: #ff8a7a; --up-soft: rgba(201, 74, 63, 0.22); --down: #74e2a8; --down-soft: rgba(47, 156, 106, 0.22);
+  --warn: #f3c463; --warn-soft: rgba(243, 196, 99, 0.16); --band: rgba(217, 187, 114, 0.07);
+  --ff-gold: #d9bb72; --ff-gold-2: #a8884a; --ff-gold-dim: rgba(217, 187, 114, 0.35);
+  --font-display: "Noto Serif TC", "Microsoft JhengHei", serif;
+  color-scheme: dark;
+}
+:root[data-style="ff14"] body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(90, 120, 200, 0.20), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(160, 120, 60, 0.10), transparent 60%),
+    linear-gradient(180deg, #10182e, #070b17);
+  background-attachment: fixed;
+}
+:root[data-style="ff14"] .topbar, :root[data-style="ff14"] .statusbar { background: rgba(9, 13, 28, 0.92); border-bottom-color: var(--ff-gold-2); }
+:root[data-style="ff14"] .brand h1 {
+  background: linear-gradient(180deg, #fff3cf 0%, #e7c878 55%, #a77d35 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 6px rgba(231, 200, 120, 0.35)) drop-shadow(0 2px 0 rgba(0, 0, 0, 0.6));
+}
+:root[data-style="ff14"] .brand .sub { color: var(--ff-gold-2); }
+/* 按鈕：快捷列格子；主要按鈕金色 */
+:root[data-style="ff14"] .btn { background: rgba(5, 8, 18, 0.6); border-color: #4c5a82; color: var(--ink); }
+:root[data-style="ff14"] .btn:hover { border-color: var(--ff-gold); }
+:root[data-style="ff14"] .btn.primary { background: linear-gradient(180deg, #f6dd9c, #c79a45); border-color: var(--ff-gold-2); color: #1a1306; font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+:root[data-style="ff14"] .ibtn { border-radius: 7px; color: var(--ink); background: radial-gradient(circle at 50% 30%, #34457a, #141c34 70%); border-color: #5a6a98;
+  box-shadow: inset 0 0 0 1px #0a0f1f, inset 0 2px 3px rgba(255, 255, 255, 0.18); }
+:root[data-style="ff14"] .ibtn:hover { border-color: var(--ff-gold); box-shadow: inset 0 0 0 1px #0a0f1f, 0 0 10px rgba(127, 180, 255, 0.55); }
+:root[data-style="ff14"] .ibtn.on { color: var(--ff-gold); border-color: var(--ff-gold); }
+:root[data-style="ff14"] input[type="text"], :root[data-style="ff14"] input[type="number"], :root[data-style="ff14"] input[type="date"],
+:root[data-style="ff14"] input:not([type]), :root[data-style="ff14"] select { background: rgba(5, 8, 18, 0.7); color: var(--ink); border-color: #4c5a82; }
+/* 分頁：選單頁籤 */
+:root[data-style="ff14"] .tabs { border-bottom-color: var(--ff-gold-2); }
+:root[data-style="ff14"] .tab { font-family: var(--font-display); }
+:root[data-style="ff14"] .tab[aria-selected="true"] { color: var(--ff-gold); border-bottom-color: var(--ff-gold); text-shadow: 0 0 8px rgba(217, 187, 114, 0.35);
+  background: linear-gradient(0deg, rgba(217, 187, 114, 0.14), transparent); }
+/* 視窗：金色細框＋內側暗線（主表、圖卡、摘要卡、各面板、設定） */
+:root[data-style="ff14"] .tablebox, :root[data-style="ff14"] .scard, :root[data-style="ff14"] .card, :root[data-style="ff14"] .trig-panel,
+:root[data-style="ff14"] .rk-card, :root[data-style="ff14"] dialog.settings {
+  background: rgba(18, 25, 46, 0.92); border-color: var(--ff-gold-2); border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+/* 四角菱形角飾（不會被裁切的面板才加） */
+:root[data-style="ff14"] .card, :root[data-style="ff14"] .scard, :root[data-style="ff14"] .trig-panel, :root[data-style="ff14"] .rk-card { position: relative; }
+:root[data-style="ff14"] .card::before, :root[data-style="ff14"] .card::after, :root[data-style="ff14"] .scard::before, :root[data-style="ff14"] .scard::after,
+:root[data-style="ff14"] .trig-panel::before, :root[data-style="ff14"] .trig-panel::after, :root[data-style="ff14"] .rk-card::before, :root[data-style="ff14"] .rk-card::after {
+  content: ""; position: absolute; top: -4px; width: 7px; height: 7px; background: var(--ff-gold); transform: rotate(45deg); box-shadow: 0 0 6px var(--ff-gold-dim); pointer-events: none;
+}
+:root[data-style="ff14"] .card::before, :root[data-style="ff14"] .scard::before, :root[data-style="ff14"] .trig-panel::before, :root[data-style="ff14"] .rk-card::before { left: -4px; }
+:root[data-style="ff14"] .card::after, :root[data-style="ff14"] .scard::after, :root[data-style="ff14"] .trig-panel::after, :root[data-style="ff14"] .rk-card::after { right: -4px; }
+:root[data-style="ff14"] .card .lbl, :root[data-style="ff14"] table.main thead th { color: var(--ff-gold-2); }
+:root[data-style="ff14"] table.main thead th { background: rgba(9, 13, 28, 0.95); }
+:root[data-style="ff14"] tr.row:hover td, :root[data-style="ff14"] tr.row.open td { background: rgba(52, 70, 120, 0.30); }
+:root[data-style="ff14"] tr.row.open td:first-child { box-shadow: inset 3px 0 0 var(--ff-gold); }
+/* 標題類：金色襯線 */
+:root[data-style="ff14"] .trig-panel .tp-title, :root[data-style="ff14"] .risk h4, :root[data-style="ff14"] .dlg-head h2, :root[data-style="ff14"] .dlg-body legend {
+  font-family: var(--font-display); color: var(--ff-gold); letter-spacing: 0.05em;
+}
+:root[data-style="ff14"] .tp-c { background: rgba(30, 40, 70, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); }
+:root[data-style="ff14"] .tp-c.b { background: linear-gradient(180deg, rgba(47, 156, 106, 0.24), rgba(47, 156, 106, 0.05)); border-color: rgba(116, 226, 168, 0.45); }
+:root[data-style="ff14"] .tp-c.s { background: linear-gradient(180deg, rgba(201, 74, 63, 0.24), rgba(201, 74, 63, 0.05)); border-color: rgba(255, 138, 122, 0.45); }
+:root[data-style="ff14"] .tp-c.cur { border-color: var(--ff-gold-2); }
+:root[data-style="ff14"] .tp-c.cur .k, :root[data-style="ff14"] .tp-c.cur .v { color: var(--ff-gold); }
+/* 價位條：像血條的發光量表，現價是金色菱形 */
+:root[data-style="ff14"] .tbar { background: linear-gradient(180deg, #0a0f1e, #1a2240); box-shadow: inset 0 0 0 1px #3b4870; }
+:root[data-style="ff14"] .tbar .tb-zb { background: linear-gradient(180deg, #a9f5cd, #2f9c6a); border-right: 0; box-shadow: 0 0 6px rgba(116, 226, 168, 0.5); }
+:root[data-style="ff14"] .tbar .tb-zs { background: linear-gradient(180deg, #ffc1b8, #c94a3f); border-left: 0; box-shadow: 0 0 6px rgba(255, 138, 122, 0.5); }
+:root[data-style="ff14"] .tbar .tb-dot { border-radius: 1px; transform: rotate(45deg); background: var(--ff-gold); box-shadow: 0 0 8px var(--ff-gold); border: 1px solid #3a2a08; }
+:root[data-style="ff14"] .tbar .tb-dot.buy { background: #a9f5cd; box-shadow: 0 0 8px var(--down); }
+:root[data-style="ff14"] .tbar .tb-dot.sell { background: #ffc1b8; box-shadow: 0 0 8px var(--up); }
+/* 訊號評估：圖示像技能格、長條發光 */
+:root[data-style="ff14"] .rk-ico { border-radius: 6px; color: var(--warn); background: radial-gradient(circle at 50% 30%, #3b3320, #17130b 75%); border: 1px solid #7a6334; }
+:root[data-style="ff14"] .rk-item.gn .rk-ico { color: var(--down); background: radial-gradient(circle at 50% 30%, #1f3b2e, #0b1711 75%); border-color: #3c7a5c; }
+:root[data-style="ff14"] .rk-bar { background: #0a0f1e; box-shadow: inset 0 0 0 1px #3b4870; }
+:root[data-style="ff14"] .rk-bar .f { background: linear-gradient(180deg, #ffe39a, #c7902f); box-shadow: 0 0 6px rgba(243, 196, 99, 0.5); }
+:root[data-style="ff14"] .rk-bar.gn .f { background: linear-gradient(180deg, #a9f5cd, #2f9c6a); box-shadow: 0 0 6px rgba(116, 226, 168, 0.5); }
+:root[data-style="ff14"] .rk-bar .m { background: var(--ink); box-shadow: 0 0 4px #fff; }
+:root[data-style="ff14"] .fund .fund-kv > div { background: rgba(30, 40, 70, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 5px; }
+:root[data-style="ff14"] .fund .fund-kv .v { color: var(--ff-gold); }
+:root[data-style="ff14"] dialog.settings::backdrop { background: rgba(3, 5, 12, 0.6); }
+/* 設定頁的風格選擇 */
+.style-pick { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 @media (prefers-reduced-motion: reduce) {
   .dot.busy { animation: none; }
   .ibtn.busy svg { animation: none; }
@@ -1935,10 +2024,13 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     c.gasUrl = /^https?:\/\/\S+$/.test(String(r.gasUrl || '').trim()) ? String(r.gasUrl).trim() : '';
     c.gasKey = String(r.gasKey || '');
     for (const k of ['notifyHold', 'notifyWatch', 'notifyPast', 'hideAmounts']) c[k] = r[k] === undefined ? APP_DEF[k] : !!r[k];
+    c.style = r.style === 'ff14' ? 'ff14' : 'normal';   // 外觀風格（12/11）：normal 一般、ff14
     c.dataVer = 2;          // 資料範圍改版標記（見啟動時的 bootCfg）
     c.thrVer = 2;           // 門檻模式改版標記（1＝12/02 上午畫面期間共用、2＝12/02 下午改回只用過去）
     return c;
   }
+  /** 外觀風格：<html data-style>；只換 CSS，不重算 */
+  function applyStyle() { if (S.cfg.style === 'ff14') document.documentElement.dataset.style = 'ff14'; else delete document.documentElement.dataset.style; }
   const tradeConfigured = () => (SHARE ? false : IN_GAS ? true : S.cfg.tradeSource === 'gas' ? !!(S.cfg.gasUrl && S.cfg.gasKey) : !!S.cfg.sheetId);
 
   // ---------- 狀態 ----------
@@ -1980,6 +2072,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     tr: { state: 'none', msg: '', at: null, n: 0 },
     tradesDay: null, tradesRetryAt: 0
   };
+  applyStyle();
   if (!Array.isArray(S.watch)) S.watch = ['2330', '0050'];   // 第一次開啟的範例清單，可自行刪除（12/09 使用者：只留 2330、0050）
   if (!TABS.includes(S.tab)) S.tab = tradeConfigured() ? 'hold' : 'watch';
   if (S.scan.state === 'running') S.scan.state = 'stopped';   // 上次掃描到一半就關掉頁面
@@ -5617,6 +5710,12 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
         <td>${cell('win', 2, 500)}</td><td>${'rank' in d.def ? cell('rank', 1, 500) : cell('k', 0.1, 10, 0.1)}</td></tr>`;
     }).join('');
     return `
+      <fieldset><legend>風格</legend>
+        <div class="style-pick">
+          <label class="check"><input type="radio" name="style" id="style-normal" value="normal" ${cfg.style !== 'ff14' ? 'checked' : ''}><span>一般<br><span class="hint">原本的樣式，跟系統的亮色／暗色</span></span></label>
+          <label class="check"><input type="radio" name="style" id="style-ff14" value="ff14" ${cfg.style === 'ff14' ? 'checked' : ''}><span>FF14<br><span class="hint">深夜藍視窗、金框、發光量表；一律深色</span></span></label>
+        </div>
+      </fieldset>
       <fieldset><legend>分位數門檻</legend>
         <div class="radios">
           <label class="check"><input type="radio" name="mode" id="mode-past" value="past" ${cfg.mode === 'past' ? 'checked' : ''}><span>只用過去（預設）<br><span class="hint">每天的門檻只用它前面 N 天（不含當天），之後再看同一天結果不變，回測不偷看未來。慢漲慢跌時短線指標少有訊號，主要靠「收盤位階」。</span></span></label>
@@ -5713,7 +5812,8 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
       jLo: v('cfg-jLo'), jHi: v('cfg-jHi'), lLo: v('cfg-lLo'), lHi: v('cfg-lHi'), jZeroBlank: c('cfg-jZeroBlank'), levelFinal: v('cfg-levelFinal'),
       refreshSec: v('cfg-refreshSec'), tradingOnly: c('cfg-tradingOnly'), notify: c('cfg-notify'), sound: c('cfg-sound'), ind: {},
       tradeSource: c('tsrc-gas') ? 'gas' : 'sheet', sheetId: v('cfg-sheetId'), sheetName: v('cfg-sheetName'), gasUrl: v('cfg-gasUrl'), gasKey: v('cfg-gasKey'),
-      notifyHold: c('cfg-notifyHold'), notifyWatch: c('cfg-notifyWatch'), notifyPast: c('cfg-notifyPast'), hideAmounts: c('cfg-hideAmounts')
+      notifyHold: c('cfg-notifyHold'), notifyWatch: c('cfg-notifyWatch'), notifyPast: c('cfg-notifyPast'), hideAmounts: c('cfg-hideAmounts'),
+      style: c('style-ff14') ? 'ff14' : 'normal'
     };
     for (const d of E.IND_DEFS) {
       const p = { on: c(`ind-${d.id}-on`) };
@@ -5728,6 +5828,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     const startChanged = next.startDate !== S.cfg.startDate;
     const tradeChanged = TRADE_KEYS.some(k => next[k] !== S.cfg[k]);
     S.cfg = next;
+    applyStyle();
     store.set(KEY.cfg, S.cfg);
     appCall('setRefreshSec', Number(S.cfg.refreshSec) || 300);
     appCall('configChanged');
@@ -5769,6 +5870,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     // 恢復預設不動交易資料來源
     const cur = readSettings(), d = normCfg(null);
     for (const k of TRADE_KEYS) d[k] = cur[k];
+    d.style = cur.style;                                // 風格是外觀，恢復預設也保留
     $('#dlg-body').innerHTML = settingsHTML(d);
   });
   $('#cfg-core').addEventListener('click', () => {
