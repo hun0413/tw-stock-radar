@@ -479,6 +479,7 @@ section.risk { margin-top: 12px; }   /* 限定 section：.badge.risk（⚠ 虧�
 .rk-ico svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rk-item.mv .rk-ico, .rk-item.sk .rk-ico { background: var(--warn-soft); color: var(--warn); }
 .rk-item.gn .rk-ico { background: var(--down-soft); color: var(--down); }
+.rk-item.ms .rk-ico { background: var(--up-soft); color: var(--up); }
 .rk-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .rk-k { font-size: 12px; font-weight: 700; color: var(--ink-2); }
 .rk-line { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -488,6 +489,8 @@ section.risk { margin-top: 12px; }   /* 限定 section：.badge.risk（⚠ 虧�
 .rk-bar { position: relative; flex: 1; min-width: 60px; max-width: 160px; height: 8px; border-radius: 4px; background: var(--surface-2); }
 .rk-bar .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--warn); }
 .rk-bar.gn .f { background: var(--down); }
+.rk-bar.ms .f { background: var(--up); }
+.rk-item.ms .rk-g { color: var(--up); }
 .rk-bar .m { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink-2); border-radius: 1px; }
 @media (max-width: 420px) { .rk-line { flex-wrap: wrap; row-gap: 2px; } .rk-bar { max-width: none; } .rk-t { flex-basis: 100%; } }
 .rk-none { margin: 0; }
@@ -767,6 +770,8 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 :root[data-style="ff14"] .rk-item.gn .rk-ico { color: var(--down); background: radial-gradient(circle at 50% 30%, #1f3b2e, #0b1711 75%); border-color: #3c7a5c; }
 :root[data-style="ff14"] .rk-bar { background: #0a0f1e; box-shadow: inset 0 0 0 1px #3b4870; }
 :root[data-style="ff14"] .rk-bar .f { background: linear-gradient(180deg, #ffe39a, #c7902f); box-shadow: 0 0 6px rgba(243, 196, 99, 0.5); }
+:root[data-style="ff14"] .rk-item.ms .rk-ico { color: var(--up); background: radial-gradient(circle at 50% 30%, #3b2220, #170b0b 75%); border-color: #7a3c36; }
+:root[data-style="ff14"] .rk-bar.ms .f { background: linear-gradient(180deg, #ffc1b8, #c94a3f); box-shadow: 0 0 6px rgba(255, 138, 122, 0.5); }
 :root[data-style="ff14"] .rk-bar.gn .f { background: linear-gradient(180deg, #a9f5cd, #2f9c6a); box-shadow: 0 0 6px rgba(116, 226, 168, 0.5); }
 :root[data-style="ff14"] .rk-bar .m { background: var(--ink); box-shadow: 0 0 4px #fff; }
 :root[data-style="ff14"] .fund .fund-kv > div { background: rgba(30, 40, 70, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 5px; }
@@ -819,7 +824,8 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 
   <section class="toolbar" id="toolbar">
     <form class="addform" id="addform" autocomplete="off">
-      <input id="addcode" name="addcode" placeholder="輸入代號加入關注，例如 2330 0050 2454" inputmode="text" aria-label="加入代號（多個用空白或逗號分隔）">
+      <input id="addcode" name="addcode" list="stocknames" placeholder="輸入代號或名稱加入關注，例如 台積電 0050 2454" inputmode="text" aria-label="加入代號或股票名稱（多個用空白或逗號分隔）">
+      <datalist id="stocknames"></datalist>
       <button class="btn primary" type="submit">加入</button>
     </form>
     <div class="summary" id="summary"></div>
@@ -1415,8 +1421,9 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
         w.full = w.i + H <= n - 1;
         w.open = back === null && !w.full;
         w.now = lastC / p - 1;                                   // 到資料最後一天（或 horizon）為止的漲跌
-        // 買進波：第一次收盤賺到 +5%／+10% 是第幾天（12/02 使用者要記錄）；horizon 內沒到＝null
-        if (dir < 0) for (const g of GAIN_STEPS) {
+        // 第一次收盤到 訊號價 ×（1＋g%）是第幾天；horizon 內沒到＝null
+        // 買進波＝賺到 +5%／+10%（12/02 使用者要記錄）；賣出波＝賣了之後又漲 +5%／+10%＝少賺（12/11 使用者）
+        for (const g of GAIN_STEPS) {
           w['g' + g] = null;
           for (let j = w.i + 1; j <= end; j++) if (isNum(c[j]) && c[j] >= p * (1 + g / 100)) { w['g' + g] = j - w.i; break; }
         }
@@ -1427,7 +1434,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   }
   const GAIN_STEPS = [5, 10];
   /**
-   * 買進後賺到 +g% 的天數：已經賺到的波都算（含進行中）；還沒賺到的只算已滿 horizon 的（進行中還有機會），股本變動的不算。
+   * 訊號後收盤漲到 +g% 的天數（買進＝賺到、賣出＝少賺）：已經到的波都算（含進行中）；還沒賺到的只算已滿 horizon 的（進行中還有機會），股本變動的不算。
    * 回傳 { g, n 可算的波數, hit 賺到的波數, avg 平均天數, med 中位數天數, max 最久 }
    */
   function gainStats(ws, g) {
@@ -1963,7 +1970,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     keys() { try { return Object.keys(localStorage); } catch (e) { return []; } }
   };
   const KEY = {
-    cfg: KP + 'cfg', watch: KP + 'watch', sort: KP + 'sort', range: KP + 'range', tab: KP + 'tab', chips: KP + 'chipsOpen', indOpen: KP + 'indOpen',halted: KP + 'halted', scan: KP + 'scan', scanOpt: KP + 'scanOpt', pos: KP + 'pos', eps: KP + 'eps', bt: KP + 'bt', btOpen: KP + 'btOpen', btc: KP + 'btc', btcView: KP + 'btcView', btBasic: KP + 'btBasic', nowOpen: KP + 'nowOpen', idx: KP + 'idx', autoScan: KP + 'autoScan', otcList: KP + 'otcList', fund: KP + 'fund', bench: KP + 'bench', pnlView: KP + 'pnlView',
+    cfg: KP + 'cfg', watch: KP + 'watch', sort: KP + 'sort', range: KP + 'range', tab: KP + 'tab', chips: KP + 'chipsOpen', indOpen: KP + 'indOpen',halted: KP + 'halted', scan: KP + 'scan', scanOpt: KP + 'scanOpt', pos: KP + 'pos', eps: KP + 'eps', bt: KP + 'bt', btOpen: KP + 'btOpen', btc: KP + 'btc', btcView: KP + 'btcView', btBasic: KP + 'btBasic', nowOpen: KP + 'nowOpen', idx: KP + 'idx', autoScan: KP + 'autoScan', otcList: KP + 'otcList', names: KP + 'names', fund: KP + 'fund', bench: KP + 'bench', pnlView: KP + 'pnlView',
     k: c => KP + 'k.' + c, notified: d => KP + 'notified.' + d, log: d => KP + 'log.' + d
   };
 
@@ -3461,15 +3468,70 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 
   // ---------- 關注清單 ----------
   function saveWatch() { store.set(KEY.watch, S.watch); appCall('configChanged'); }
-  $('#addform').addEventListener('submit', e => {
+  // ---------- 股票名稱對照（12/11 使用者：加入關注可以打名稱，例如「台積電」或「2330」都可以） ----------
+  // 來源同上櫃清單：FinMind 公開的 TaiwanStockInfo（上市＋上櫃，不含興櫃），只在第一次用名稱加入或點輸入框時抓，快取 7 天。
+  const normName = v => String(v || '').normalize('NFKC').replace(/臺/g, '台').replace(/\s+/g, '').toUpperCase();
+  let namesP = null;
+  async function loadNames() {
+    const c = store.get(KEY.names, null), has = !!(c && Array.isArray(c.list) && c.list.length);
+    if (has && Date.now() - c.at < 7 * 86400e3) return c;
+    try {
+      const j = await fetchJSON(URL_OTC_LIST, 30000), seen = new Set(), list = [];
+      for (const r of (j && j.data) || []) {
+        const code = String(r.stock_id || '').trim().toUpperCase(), name = String(r.stock_name || '').trim();
+        if ((r.type !== 'twse' && r.type !== 'tpex') || !name || seen.has(code) || !/^[0-9A-Z]{4,6}$/.test(code)) continue;
+        seen.add(code);
+        list.push([code, name]);
+      }
+      if (list.length < 1000) throw new Error(`清單只有 ${list.length} 檔`);
+      const v = { at: Date.now(), list };
+      store.set(KEY.names, v);
+      return v;
+    } catch (e) {
+      if (has) return c;          // 更新失敗沿用舊的
+      throw e;
+    }
+  }
+  const getNames = () => namesP || (namesP = loadNames().catch(e => { namesP = null; throw e; }));
+  /** 名稱 → 代號：完全相同優先；不然找名稱包含它的，只有一檔才採用，多檔回傳候選 */
+  function resolveName(term, list) {
+    const t = normName(term);
+    if (!t) return null;
+    const exact = list.filter(([, n]) => normName(n) === t);
+    if (exact.length === 1) return { code: exact[0][0] };
+    // 候選排序：名稱開頭就符合的在前、名稱短的在前（打「台」先看到台積電這類，而不是名稱中間有「台」的）
+    const rank = n => (normName(n).startsWith(t) ? 0 : 1) * 100 + normName(n).length;
+    const part = exact.length ? exact : list.filter(([, n]) => normName(n).includes(t)).sort((a, b) => rank(a[1]) - rank(b[1]));
+    if (part.length === 1) return { code: part[0][0] };
+    if (part.length > 1) return { multi: part.slice(0, 6).map(([c, n]) => `${c} ${n}`), more: part.length };
+    return null;
+  }
+  // 輸入框的下拉建議（datalist）：點輸入框時才載入清單，選「2330 台積電」會帶入整串，代號和名稱都會對到同一檔
+  $('#addcode').addEventListener('focus', () => {
+    const dl = $('#stocknames');
+    if (dl.childElementCount) return;
+    getNames().then(v => { if (!dl.childElementCount) dl.innerHTML = v.list.map(([c, n]) => `<option value="${esc(c)} ${esc(n)}"></option>`).join(''); }).catch(() => { /* 沒有清單就只能打代號 */ });
+  });
+  $('#addform').addEventListener('submit', async e => {
     e.preventDefault();
     const inp = $('#addcode');
-    const parts = inp.value.split(/[\s,，、;；]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
-    const bad = parts.filter(p => !/^[0-9A-Z]{4,6}$/.test(p));
-    const add = [...new Set(parts.filter(p => /^[0-9A-Z]{4,6}$/.test(p) && !S.watch.includes(p)))];
-    const msg = [];
-    if (bad.length) msg.push(`看不懂的代號：${bad.join('、')}（台股代號為 4～6 位英數字）`);
-    if (!parts.length) msg.push('請輸入代號，多個用空白或逗號分隔。');
+    const parts = inp.value.split(/[\s,，、;；]+/).map(s => s.trim().normalize('NFKC').toUpperCase()).filter(Boolean);
+    const isCode = p => /^[0-9A-Z]{4,6}$/.test(p);
+    const codes = parts.filter(isCode), terms = parts.filter(p => !isCode(p));
+    const msg = [], bad = [];
+    if (terms.length) {
+      let list = null;
+      try { list = (await getNames()).list; } catch (err) { msg.push(`股票名稱清單讀取失敗（${err.message}），請改輸入代號：${terms.join('、')}`); }
+      if (list) for (const t of terms) {
+        const r = resolveName(t, list);
+        if (r && r.code) codes.push(r.code);
+        else if (r && r.multi) msg.push(`「${t}」符合 ${r.more} 檔：${r.multi.join('、')}${r.more > r.multi.length ? '…' : ''}，請打完整名稱或代號`);
+        else bad.push(t);
+      }
+    }
+    const add = [...new Set(codes.filter(p => !S.watch.includes(p)))];
+    if (bad.length) msg.push(`找不到：${bad.join('、')}（請輸入台股代號或名稱）`);
+    if (!parts.length) msg.push('請輸入代號或名稱，多個用空白或逗號分隔。');
     $('#formmsg').textContent = msg.join(' ');
     if (!add.length) return;
     S.watch.push(...add);
@@ -4017,7 +4079,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     renderHead();
     const ncol = columns(S.tab).length;
     const empty = {
-      watch: '關注清單是空的。在上方輸入代號（例如 2330 0050）後按「加入」。',
+      watch: '關注清單是空的。在上方輸入代號或名稱（例如 2330、台積電）後按「加入」。',
       hold: !tradeConfigured() ? '設定交易資料來源後，這裡會列出目前持有的股票。' : S.tr.state === 'ok' ? '目前沒有持股。' : '等待交易資料…',
       past: !tradeConfigured() ? '設定交易資料來源後，這裡會列出已經全部賣出的股票。' : S.tr.state === 'ok' ? '沒有過往持有。' : '等待交易資料…',
       scan: S.scan.state === 'running' ? '掃描中，完成後列出結果…' : S.scan.state === 'idle' ? '按「開始掃描」找出今天上市股票中符合買進訊號的標的。'
@@ -5370,7 +5432,8 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     up: '<svg viewBox="0 0 24 24"><path d="M3 18l7-7 4 4 7-7"/><path d="M21 14V8h-6"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
     fly: '<svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
-    target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>'
+    target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>',
+    coin: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>'
   };
   /** noTable：目前持有分頁不顯示「每一波明細」（12/02 使用者） */
   function riskHTML(code, noTable) {
@@ -5398,25 +5461,25 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
         line(bar('mv', Math.abs(med) / 0.3 * 100, Math.abs(worst) / 0.3 * 100), `通常再${buy ? '跌' : '漲'} <b>${pct(med)}</b>・最多 <b>${pct(worst)}</b>`)));
       items.push(item(buy ? 'lock' : 'fly', 'sk', buy ? '套牢評估' : '賣飛評估',
         line(bar('sk', s.stuckMed / H * 100, s.stuckMax / H * 100), `通常 <b>${Math.round(s.stuckMed)} 天</b>・最長 <b>${Math.round(s.stuckMax)} 天</b>`)));
-      if (buy) {
-        const gs = s.gain.filter(g => g.n);
-        if (gs.length) items.push(item('target', 'gn', `賺${gs.map(g => g.g + '%').join('／')}評估`, gs.map(g => {
-          const r = g.hit / g.n;
-          return line(`<span class="rk-g">+${g.g}%</span>` + bar('gn', r * 100),
-            g.hit ? `<b>${Math.round(r * 100)}%</b> 賺得到・通常 <b>${Math.round(g.med)} 天</b>` : `<b class="warntext">${H} 天內都沒賺到</b>`);
-        }).join('')));
-      }
+      // 買進：賺 5%／10% 評估（越高越好）；賣出：少賺 5%／10% 評估＝賣了之後又漲上去的比例（越高越可惜，12/11 使用者）
+      const gs = s.gain.filter(g => g.n);
+      if (gs.length) items.push(item(buy ? 'target' : 'coin', buy ? 'gn' : 'ms', `${buy ? '賺' : '少賺'}${gs.map(g => g.g + '%').join('／')}評估`, gs.map(g => {
+        const r = g.hit / g.n;
+        return line(`<span class="rk-g">+${g.g}%</span>` + bar(buy ? 'gn' : 'ms', r * 100),
+          g.hit ? `<b>${Math.round(r * 100)}%</b> ${buy ? '賺得到' : '會再漲到'}・通常 <b>${Math.round(g.med)} 天</b>`
+            : buy ? `<b class="warntext">${H} 天內都沒賺到</b>` : `${H} 天內都沒再漲到`);
+      }).join('')));
       return `<div class="rk-card">${head}<div class="rk-items">${items.join('')}</div></div>`;
     };
     const all = W.buy.map(w => Object.assign({ buy: true }, w)).concat(W.sell.map(w => Object.assign({ buy: false }, w))).sort((a, b) => b.i - a.i);
     const st = w => (w.jump ? '股本變動，不計' : w.open ? '進行中' : w.back === null ? `${H} 日內沒${w.buy ? '回本' : '回落'}` : '');
     const table = all.length && !noTable ? `<details class="rk-more"><summary>每一波明細（${all.length}）</summary><div class="indtable-box"><table class="ind rk-table">
-        <thead><tr><th>開始日</th><th>訊號</th><th class="r">訊號價</th><th class="r">連續</th><th class="r">之後再跌／再漲</th><th class="r">觸底／頂</th><th class="r">回本／回落</th><th class="r">最長套牢／賣飛</th><th class="r">賺 +5%／+10%</th><th>備註</th></tr></thead>
+        <thead><tr><th>開始日</th><th>訊號</th><th class="r">訊號價</th><th class="r">連續</th><th class="r">之後再跌／再漲</th><th class="r">觸底／頂</th><th class="r">回本／回落</th><th class="r">最長套牢／賣飛</th><th class="r">賺／少賺 +5%／+10%</th><th>備註</th></tr></thead>
         <tbody>${all.map(w => `<tr><td>${w.d}</td><td class="sigtxt ${w.buy ? 'buy' : 'sell'}">${w.buy ? '✔ 買進' : '✘ 賣出'}</td><td class="r">${fmtPrice(w.p)}</td><td class="r">${w.days} 天</td>
-          <td class="r">${pc(w.move)}</td><td class="r">第 ${w.ext} 天</td><td class="r">${w.back === null ? '—' : w.back === 0 ? (w.buy ? '沒有跌破' : '沒有漲破') : '第 ' + w.back + ' 天'}</td><td class="r">${w.stuck} 天</td><td class="r">${w.buy ? E.GAIN_STEPS.map(g => (isNum(w['g' + g]) ? '第 ' + w['g' + g] + ' 天' : '—')).join('／') : ''}</td><td>${st(w)}</td></tr>`).join('')}</tbody></table></div></details>` : '';
+          <td class="r">${pc(w.move)}</td><td class="r">第 ${w.ext} 天</td><td class="r">${w.back === null ? '—' : w.back === 0 ? (w.buy ? '沒有跌破' : '沒有漲破') : '第 ' + w.back + ' 天'}</td><td class="r">${w.stuck} 天</td><td class="r">${E.GAIN_STEPS.map(g => (isNum(w['g' + g]) ? '第 ' + w['g' + g] + ' 天' : '—')).join('／')}</td><td>${st(w)}</td></tr>`).join('')}</tbody></table></div></details>` : '';
     return `<section class="risk">
         <h4>訊號評估</h4>
-        <details class="rk-desc"><summary>說明</summary><p class="muted">用收盤價、往後最多 ${H} 個交易日；連續訊號（間隔 ≤ ${W.gap} 個交易日）算一次，從第一天的收盤起算，還在進行中的不列入。跌幅（漲幅）評估＝訊號後收盤最低（最高）比訊號價跌（漲）多少，「通常」是中位數；套牢（賣飛）評估＝收盤低於（高於）訊號價的最長連續天數；賺 5%／10% 評估＝買進後收盤到過 +5%／+10% 的比例與天數。長條刻度：跌幅／漲幅 0～30%、天數 0～${H} 天，深色＝通常、直線＝最多；資料 ${dateOf(res.t[0])} 起。</p></details>
+        <details class="rk-desc"><summary>說明</summary><p class="muted">用收盤價、往後最多 ${H} 個交易日；連續訊號（間隔 ≤ ${W.gap} 個交易日）算一次，從第一天的收盤起算，還在進行中的不列入。跌幅（漲幅）評估＝訊號後收盤最低（最高）比訊號價跌（漲）多少，「通常」是中位數；套牢（賣飛）評估＝收盤低於（高於）訊號價的最長連續天數；賺 5%／10% 評估＝買進後收盤到過 +5%／+10% 的比例與天數；少賺 5%／10% 評估＝賣出後收盤又漲到 +5%／+10% 的比例與天數（越高越可惜）。長條刻度：跌幅／漲幅 0～30%、天數 0～${H} 天，深色＝通常、直線＝最多；資料 ${dateOf(res.t[0])} 起。</p></details>
         <div class="rk-grid">${card(true, W.buy)}${card(false, W.sell)}</div>
         ${table}
       </section>`;
@@ -6032,7 +6095,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   else refreshAll();
 
   // 測試用（無頭瀏覽器檢查狀態）
-  window.__twsmon = { S, refreshAll, render, applyConfig, readSettings, openSettings, parseGviz, normRows, aggregate, posView, totals, setTab, nowRun, btcCombos, btcWalkForward, btcFindBest, btcWfResult: c => (btcWf[c] ? btcWf[c].r : null), vwapMissing, vwapRetryTick, netRetryTick, netFailCodes, runScan, autoScanTick, scanSlots, notifyScanHits, otcLotsMin, loadOtcList, scanList: () => scanListLast, pnlCalc, pnlPeriods, renderPnl, fundInfo, parseDividends, loadFund, fundHTML, twCalc, twCheck, twRead, openTradeDlg, tradeWritable, twParseText, diagSummary, renderDiag, diagExportText, trigCache: () => trigCache, trigMode, trigText, trigHTML, trigNoteHTML, calcCfg };
+  window.__twsmon = { S, refreshAll, render, applyConfig, readSettings, openSettings, parseGviz, normRows, aggregate, posView, totals, setTab, nowRun, btcCombos, btcWalkForward, btcFindBest, btcWfResult: c => (btcWf[c] ? btcWf[c].r : null), vwapMissing, vwapRetryTick, netRetryTick, netFailCodes, runScan, autoScanTick, scanSlots, notifyScanHits, otcLotsMin, loadOtcList, loadNames, resolveName, scanList: () => scanListLast, pnlCalc, pnlPeriods, renderPnl, fundInfo, parseDividends, loadFund, fundHTML, twCalc, twCheck, twRead, openTradeDlg, tradeWritable, twParseText, diagSummary, renderDiag, diagExportText, trigCache: () => trigCache, trigMode, trigText, trigHTML, trigNoteHTML, calcCfg };
 })();
 </script>
 </body>
