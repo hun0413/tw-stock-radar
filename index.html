@@ -19,6 +19,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="台股雷達">
@@ -3171,7 +3176,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (APP) {
       if (S.cfg.notify) appCall('postSignal', head, body, key);
     } else if (S.cfg.notify && 'Notification' in window && Notification.permission === 'granted') {
-      try { new Notification(head, { body, tag: key }); } catch (e) { /* 頁內通知列仍會顯示 */ }
+      showNotice(head, { body, tag: key });
     }
     return fresh;
   }
@@ -3353,10 +3358,17 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (APP) {
       if (S.cfg.notify) appCall('postSignal', head, body, ev.key);
     } else if (S.cfg.notify && 'Notification' in window && Notification.permission === 'granted') {
-      try {
-        new Notification(head, { body, tag: ev.key });
-      } catch (e) { /* 部分環境（如 file://）不允許，頁內通知列仍會顯示 */ }
+      showNotice(head, { body, tag: ev.key });
     }
+  }
+  /** 桌面／手機瀏覽器通知。安裝成 App 的分享版（PWA）有 service worker：Android Chrome 不能 new Notification，要由 service worker 顯示 */
+  function showNotice(head, opts) {
+    const sw = 'serviceWorker' in navigator && navigator.serviceWorker.controller;
+    if (sw) {
+      navigator.serviceWorker.ready.then(r => r.showNotification(head, opts)).catch(() => { /* 頁內通知列仍會顯示 */ });
+      return;
+    }
+    try { new Notification(head, opts); } catch (e) { /* 部分環境（如 file://）不允許，頁內通知列仍會顯示 */ }
   }
   /** 圖示按鈕的名稱（滑過提示＋螢幕閱讀器） */
   function setTip(b, t) { b.dataset.tip = t; b.setAttribute('aria-label', t); }
@@ -6137,6 +6149,46 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
 
   // 測試用（無頭瀏覽器檢查狀態）
   window.__twsmon = { S, refreshAll, render, applyConfig, readSettings, openSettings, parseGviz, normRows, aggregate, posView, totals, setTab, nowRun, btcCombos, btcWalkForward, btcFindBest, btcWfResult: c => (btcWf[c] ? btcWf[c].r : null), vwapMissing, vwapRetryTick, netRetryTick, netFailCodes, runScan, autoScanTick, scanSlots, notifyScanHits, otcLotsMin, loadOtcList, loadNames, resolveName, scanList: () => scanListLast, pnlCalc, pnlPeriods, renderPnl, fundInfo, parseDividends, loadFund, fundHTML, twCalc, twCheck, twRead, openTradeDlg, tradeWritable, twParseText, diagSummary, renderDiag, diagExportText, trigCache: () => trigCache, trigMode, trigText, trigHTML, trigNoteHTML, calcCfg };
+})();
+</script>
+<style>
+#pwa-install { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
+  display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 14px; border-radius: 999px; font-size: 14px;
+  width: max-content; max-width: calc(100vw - 24px); white-space: nowrap;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+#pwa-install[hidden] { display: none; }
+#pwa-install button { font: inherit; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+#pwa-install .go { background: #1f3a8a; color: #fff; font-weight: 600; }
+#pwa-install .x { background: transparent; color: var(--ink-3); padding: 6px 8px; }
+</style>
+<div id="pwa-install" role="dialog" aria-label="安裝台股雷達" hidden>
+  <span>安裝成 App，從主畫面開啟</span>
+  <button type="button" class="go">安裝</button>
+  <button type="button" class="x" aria-label="不要再提示">✕</button>
+</div>
+<script>
+(() => {
+  const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!('serviceWorker' in navigator) || window.AndroidBridge || (location.protocol !== 'https:' && !local)) return;
+  navigator.serviceWorker.register('sw.js').catch(() => { /* 不影響一般網頁使用 */ });
+  const box = document.getElementById('pwa-install');
+  const DISMISS = 'twsradar.pwaDismiss';
+  const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let ask = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    ask = e;
+    if (!standalone() && localStorage.getItem(DISMISS) !== '1') box.hidden = false;
+  });
+  box.querySelector('.go').addEventListener('click', async () => {
+    box.hidden = true;
+    if (!ask) return;
+    ask.prompt();
+    try { await ask.userChoice; } catch (e) { /* 忽略 */ }
+    ask = null;
+  });
+  box.querySelector('.x').addEventListener('click', () => { box.hidden = true; localStorage.setItem(DISMISS, '1'); });
+  window.addEventListener('appinstalled', () => { box.hidden = true; ask = null; });
 })();
 </script>
 </body>
