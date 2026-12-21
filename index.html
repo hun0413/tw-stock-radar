@@ -161,10 +161,13 @@ button, input, select { font: inherit; color: inherit; }
 .alert.sell { border-color: var(--up); background: var(--up-soft); }
 .alert .msg { flex: 1 1 260px; min-width: 0; }
 .alert .msg strong { font-weight: 700; }
-.log { font-size: 13px; color: var(--ink-2); }
-.log summary { cursor: pointer; padding: 4px 0; }
-.log ol { margin: 4px 0 0; padding-left: 20px; }
-.log li { padding: 2px 0; }
+.ntbox > summary { cursor: pointer; width: max-content; padding: 2px 0; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.ntlist { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; max-height: 50vh; overflow-y: auto; }
+.alert.nt { padding: 6px 12px; gap: 4px 10px; }
+.alert.nt .nt-name { min-width: 0; }
+.alert.nt .code { font-size: 14px; }
+.alert.nt .nt-j { display: inline-flex; align-items: center; gap: 6px; }
+.alert.nt .score { font-size: 15px; }
 
 /* 清單操作列 */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding-block: 16px 12px; }
@@ -336,6 +339,8 @@ tr.open .chev { transform: rotate(90deg); }
 .chip.na { border-style: dashed; }
 .spark { display: block; }
 .dated { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+.btn.watchadd { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.btn.watchadd .wa-ico { flex: none; color: var(--warn); }
 .errtext { color: var(--warn); font-size: 12.5px; }
 td.loading { color: var(--ink-3); }
 
@@ -797,6 +802,18 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 :root[data-style="ff14"] .badge.none, :root[data-style="ff14"] .pill:not(.buy):not(.sell) { background: rgba(5, 8, 18, 0.6); border-color: #4c5a82; color: var(--ink-2); }
 :root[data-style="ff14"] .badge.lv { border-style: dashed; }
 :root[data-style="ff14"] .pill b { color: #fff; }
+/* 「關注」按鈕（12/21 使用者：FF14 風格）：深藍金屬底、金色細框與內側暗線、金星發光、襯線字；滑過換水晶藍光暈 */
+:root[data-style="ff14"] .btn.watchadd {
+  font-family: var(--font-display); letter-spacing: 0.08em; color: #f3e6c0; border-radius: 4px;
+  background: linear-gradient(180deg, #2b3962 0%, #18213f 55%, #0c1226 100%); border-color: var(--ff-gold-2);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.25), 0 0 6px rgba(217, 187, 114, 0.25);
+  text-shadow: 0 1px 0 #000;
+}
+:root[data-style="ff14"] .btn.watchadd .wa-ico { color: var(--ff-gold); filter: drop-shadow(0 0 3px rgba(243, 196, 99, 0.85)); }
+:root[data-style="ff14"] .btn.watchadd:hover {
+  color: #fff8e2; border-color: var(--ff-gold);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.35), 0 0 10px rgba(127, 180, 255, 0.55);
+}
 /* 滑鼠游標（12/11 使用者：FF14 風格）：金色裝飾箭頭；可點的地方換成水晶發光的版本；文字輸入維持 I 形 */
 :root[data-style="ff14"] body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4d2'/%3E%3Cstop offset='.45' stop-color='%23e4c372'/%3E%3Cstop offset='1' stop-color='%238a6424'/%3E%3C/linearGradient%3E%3CradialGradient id='c' cx='.4' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%238fb8ff'/%3E%3Cstop offset='1' stop-color='%231d3f8a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M2 2 L2 25 L8 19.2 L12.4 28.6 L16.8 26.6 L12.4 17.4 L20.6 17.4 Z' fill='url(%23g)' stroke='%231a1206' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M4.4 7 L4.4 19.4 L8.4 15.6' fill='none' stroke='%23fffbe8' stroke-opacity='.75' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M7 9.6 L9.2 12 L7 14.4 L4.8 12 Z' fill='url(%23c)' stroke='%231a1206' stroke-width='.7'/%3E%3C/svg%3E") 2 2, default; }
 :root[data-style="ff14"] :is(a, button, summary, select, label, .tab, [role="button"], [data-eps-tap], tr.row, .scard, input[type="checkbox"], input[type="radio"]) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4d2'/%3E%3Cstop offset='.45' stop-color='%23e4c372'/%3E%3Cstop offset='1' stop-color='%238a6424'/%3E%3C/linearGradient%3E%3CradialGradient id='c' cx='.4' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23bfe3ff'/%3E%3Cstop offset='1' stop-color='%231d3f8a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='12' r='7.5' fill='%2368c8ff' fill-opacity='.6'/%3E%3Cpath d='M2 2 L2 25 L8 19.2 L12.4 28.6 L16.8 26.6 L12.4 17.4 L20.6 17.4 Z' fill='url(%23g)' stroke='%231a1206' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M4.4 7 L4.4 19.4 L8.4 15.6' fill='none' stroke='%23fffbe8' stroke-opacity='.75' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M7 9.6 L9.2 12 L7 14.4 L4.8 12 Z' fill='url(%23c)' stroke='%231a1206' stroke-width='.7'/%3E%3C/svg%3E") 2 2, pointer; }
@@ -1998,7 +2015,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
   };
   const KEY = {
     cfg: KP + 'cfg', watch: KP + 'watch', sort: KP + 'sort', range: KP + 'range', tab: KP + 'tab', chips: KP + 'chipsOpen', indOpen: KP + 'indOpen',halted: KP + 'halted', scan: KP + 'scan', scanOpt: KP + 'scanOpt', pos: KP + 'pos', eps: KP + 'eps', bt: KP + 'bt', btOpen: KP + 'btOpen', btc: KP + 'btc', btcView: KP + 'btcView', btBasic: KP + 'btBasic', idx: KP + 'idx', autoScan: KP + 'autoScan', otcList: KP + 'otcList', names: KP + 'names', fund: KP + 'fund', bench: KP + 'bench', pnlView: KP + 'pnlView',
-    k: c => KP + 'k.' + c, notified: d => KP + 'notified.' + d, log: d => KP + 'log.' + d
+    k: c => KP + 'k.' + c, notified: d => KP + 'notified.' + d, log: d => KP + 'log.' + d, ntSeen: d => KP + 'ntSeen.' + d
   };
 
   // ---------- 台灣時間 ----------
@@ -2099,7 +2116,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     busy: false, lastUpdate: null, nextAt: 0, quoteError: null,
     notified: new Set(store.get(KEY.notified(tpDate()), [])),
     log: store.get(KEY.log(tpDate()), []),
-    alerts: [],
+    ntSeen: store.get(KEY.ntSeen(tpDate()), 0),   // 今日通知收合時的筆數（有新通知才再展開）
     tab: store.get(KEY.tab, null),
     trades: null, pos: {},                       // 交易明細（只放記憶體）與依代號彙總的持有資料
     tr: { state: 'none', msg: '', at: null, n: 0 },
@@ -3161,7 +3178,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     }
     if (!fresh.length) return fresh;
     store.set(KEY.notified(tpDate()), [...S.notified]);
-    for (const ev of fresh) { S.log.unshift(ev); S.alerts.unshift(ev); }
+    for (const ev of fresh) S.log.unshift(ev);
     store.set(KEY.log(tpDate()), S.log.slice(0, 200));
     beep(-1);
     const pctTxt = ev => `${fmtSigned(ev.pct * 100, 2)}%`;
@@ -3349,7 +3366,6 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
   function fire(ev) {
     S.log.unshift(ev);
     store.set(KEY.log(tpDate()), S.log.slice(0, 200));
-    S.alerts.unshift(ev);
     const word = (ev.sig < 0 ? '買進訊號 ✔' : '賣出訊號 ✘') + srcTag(ev.src);
     const head = `${word} ${ev.code} ${ev.name}`;
     beep(ev.sig);
@@ -3475,30 +3491,33 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     renderStatus();
   }, 1000);
 
-  // ---------- 通知列 ----------
+  // ---------- 今日通知 ----------
+  // 12/21 使用者：上方即時通知與「今日通知」合併成一個，可用「今日通知」收合；每筆都用即時通知的樣式，
+  // 只寫「✔ 買進 代號 名稱＋圖卡上的評分圖示」（時間、來源、門檻放在滑過提示）。
+  // 第一次有通知時預設展開；使用者收合後記下當時筆數，沒有新通知就維持收合，有新通知再展開。沒有「知道了」。
+  function ntItemHTML(a) {
+    const b = a.sig < 0, jc = isNum(a.J) && a.J > 0 ? 'up' : isNum(a.J) && a.J < 0 ? 'down' : '';
+    const tip = `${clock(a.at)} 通知${srcTag(a.src)}・K 線 ${a.day}\n${jTip(a.J, a.lo, a.hi).replace('今日評分', '通知時評分')}`;
+    return `<div class="alert nt ${b ? 'buy' : 'sell'}" title="${esc(tip)}">
+        <strong class="nt-sig">${b ? '✔ 買進' : '✘ 賣出'}</strong><span class="nt-name"><span class="code">${esc(a.code)}</span> ${esc(a.name)}</span>
+        <span class="nt-j"><span class="score num ${jc}">${fmtJ(a.J)}</span>${jPosSVG(a.J, a.lo, a.hi, a.sig)}</span></div>`;
+  }
   function renderAlerts() {
     const box = $('#alerts');
-    const items = S.alerts.slice(0, 4).map((a, idx) => `
-      <div class="alert ${a.sig < 0 ? 'buy' : 'sell'}" role="alert">
-        <span class="msg"><strong>${a.sig < 0 ? '✔ 買進訊號' : '✘ 賣出訊號'}${srcTag(a.src)}　${esc(a.code)} ${esc(a.name)}</strong>
-        　${a.src === 'L' ? `收盤接近近期${a.sig < 0 ? '低' : '高'}點，評分 <span class="num">${fmtJ(a.J)}</span>` : `評分 <span class="num">${fmtJ(a.J)}</span>，${a.sig < 0 ? '≤ 低門檻' : '≥ 高門檻'} <span class="num">${fmtJ(a.sig < 0 ? a.lo : a.hi)}</span>`}
-        <span class="muted">　K 線 ${esc(a.day)}・${clock(a.at)} 通知</span></span>
-        <button class="btn small" type="button" data-dismiss="${idx}">知道了</button>
-      </div>`).join('');
-    const log = S.log.length ? `
-      <details class="log"><summary>今日通知（${S.log.length}）</summary><ol>
-        ${S.log.map(a => `<li><span class="num">${clock(a.at)}</span>　<span class="sigtxt ${a.sig < 0 ? 'buy' : 'sell'}">${a.sig < 0 ? '✔ 買進' : '✘ 賣出'}${srcTag(a.src)}</span>　${esc(a.code)} ${esc(a.name)}　J <span class="num">${fmtJ(a.J)}</span>（K 線 ${esc(a.day)}）</li>`).join('')}
-      </ol></details>` : '';
-    box.innerHTML = items + log;
-    box.hidden = !items && !log;
+    box.hidden = !S.log.length;
+    if (!S.log.length) { box.innerHTML = ''; return; }
+    const open = S.log.length > S.ntSeen;
+    box.innerHTML = `<details class="ntbox"${open ? ' open' : ''}><summary>今日通知（${S.log.length}）</summary>
+      <div class="ntlist">${S.log.map(ntItemHTML).join('')}</div></details>`;
   }
-  $('#alerts').addEventListener('click', e => {
-    const b = e.target.closest('[data-dismiss]');
-    if (!b) return;
-    S.alerts.splice(Number(b.dataset.dismiss), 1);
-    stopBlink();
-    renderAlerts();
-  });
+  // toggle 不會冒泡，用捕獲階段接：收合時記下當時筆數，展開時清掉
+  $('#alerts').addEventListener('toggle', e => {
+    const d = e.target;
+    if (!d.classList || !d.classList.contains('ntbox')) return;
+    S.ntSeen = d.open ? 0 : S.log.length;
+    store.set(KEY.ntSeen(tpDate()), S.ntSeen);
+    // 不在這裡停標題閃爍：重畫時新建的 details[open] 也會觸發 toggle（閃爍照舊由視窗取得焦點或按鍵停止）
+  }, true);
 
   // ---------- 關注清單 ----------
   function saveWatch() { store.set(KEY.watch, S.watch); appCall('configChanged'); }
@@ -3704,8 +3723,8 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
         : [d.side !== 'hi' ? `✔ ≤ ${fmtVal(d, r.lo[i])}` : '', d.side !== 'lo' ? `✘ ≥ ${fmtVal(d, r.hi[i])}` : ''].filter(Boolean).join('　');
       const word = d.inv ? '✔ 相對便宜偏買進' : (s < 0 ? '✔ 超跌偏買進' : '✘ 過熱偏賣出');
       const tip = `${d.name(p)}（權重 ${p.w}）\n今日值 ${fmtVal(d, x)}${!isNum(x) && d.inv ? '（沒有 EPS 或不足四季）' : ''}\n門檻 ${thr}${s ? '\n訊號 ' + word : ''}`;
-      const sym = s < 0 ? '✔' : s > 0 ? '✘' : '·';
-      return `<span class="chip ${sigClass(s)}${isNum(x) ? '' : ' na'}" title="${esc(tip)}"><span aria-hidden="true">${sym}</span>${esc(d.short)}</span>`;
+      // 12/21 使用者：顏色已表示超跌／過熱，拿掉前面的 ✔／✘／· 讓畫面簡潔（訊號寫在滑過提示）
+      return `<span class="chip ${sigClass(s)}${isNum(x) ? '' : ' na'}" title="${esc(tip)}">${esc(d.short)}</span>`;
     }).join('');
   }
   /** 各分頁的欄位（持有欄放在訊號後面，寬螢幕不用捲動就看得到） */
@@ -3723,9 +3742,9 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       { k: 'bs', label: '總買進／總賣出', cls: 'r' }, { k: 'rpl', label: '已實現損益', sort: 'rpl', cls: 'r' },
       { k: 'div', label: '累計股息', cls: 'r' }, { k: 'after', label: '最後賣價／賣出後', sort: 'after', cls: 'r' });
     cols.push({ k: 'spark', label: '近 60 日評分' },
-      { k: 'chips', raw: true, label: `<button type="button" data-chips-toggle aria-expanded="${S.chipsOpen}">各指標 ${S.chipsOpen ? '▾ 收合' : '▸ 展開'}</button>` });
+      { k: 'chips', raw: true, label: `<button type="button" data-chips-toggle aria-expanded="${S.chipsOpen}" title="${S.chipsOpen ? '收合' : '展開'}各指標">指標${S.chipsOpen ? '▾' : '▸'}</button>` });
     if (tab === 'watch') cols.push({ k: 'del', label: '<span class="sr-only">移除</span>', raw: true });
-    if (tab === 'scan') cols.push({ k: 'add', label: '<span class="sr-only">加入關注</span>', raw: true });
+    if (tab === 'scan') cols.push({ k: 'add', label: '<span class="sr-only">關注</span>', raw: true });
     return cols;
   }
   const c2 = (a, b, bCls) => `<div class="c2">${a}<span class="s ${bCls || ''}">${b}</span></div>`;
@@ -3743,10 +3762,11 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       <td class="r"><div class="c2">${money(v.div)}</div></td>
       <td class="r">${c2(hid() ? HIDDEN : fmtPrice(v.lastSellPrice), pctH(v.after), plCls(v.after))}</td>`;
   }
-  /** 本日超跌的「加入關注」（已經在關注清單就顯示文字） */
+  /** 本日超跌的「關注」（12/21 使用者：改短、加星號圖示、FF14 風格；已經在關注清單就顯示文字） */
   function addBtn(code) {
+    const STAR_SVG = '<svg class="wa-ico" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 2.6l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8l-5.8 3.3 1.4-6.4L2.7 9.3l6.5-.7z" fill="currentColor"/></svg>';
     return S.watch.includes(code) ? '<span class="dated">已關注</span>'
-      : `<button class="btn small" type="button" data-watch-add="${esc(code)}">加入關注</button>`;
+      : `<button class="btn small watchadd" type="button" data-watch-add="${esc(code)}" aria-label="加入關注 ${esc(code)}" title="加入關注清單">${STAR_SVG}關注</button>`;
   }
   function nameOf(code) {
     const q = S.quotes[code] || {}, pname = S.pos[code] && S.pos[code].name;
@@ -3956,7 +3976,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       body = `<div class="sc-main">${priceHTML(code)}${epsCardHTML(code)}<span class="${err ? 'errtext' : 'loading'}">${esc(msg)}</span></div>${epsQHTML(code)}${kvs}`;
     } else {
       const chips = S.chipsOpen
-        ? `<button type="button" class="chipsum" data-chips-toggle aria-expanded="true">各指標 ▾ 收合</button>`
+        ? `<button type="button" class="chipsum" data-chips-toggle aria-expanded="true" title="收合各指標">指標▾</button>`
         : chipSumHTML(res, li);
       body = `<div class="sc-main">${priceHTML(code)}${epsCardHTML(code)}
           <div class="sc-j" title="${esc(jTip(res.J[li], res.Jlo[li], res.Jhi[li]))}">${jHTML(res, li)}</div></div>
