@@ -29,6 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="台股雷達">
 <meta name="application-name" content="台股雷達">
 <title>雀聖の台股雷達</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2217 17 74 74%22%3E%3Crect x=%2217%22 y=%2217%22 width=%2274%22 height=%2274%22 rx=%2215%22 fill=%22%230F1730%22/%3E%3Ccircle cx=%2254%22 cy=%2254%22 r=%2231%22 fill=%22%231C2748%22/%3E%3Ccircle cx=%2254%22 cy=%2254%22 r=%2231%22 fill=%22none%22 stroke=%22%23D9BB72%22 stroke-width=%223%22/%3E%3Ccircle cx=%2254%22 cy=%2254%22 r=%2226.8%22 fill=%22none%22 stroke=%22%23A8884A%22 stroke-width=%221.2%22/%3E%3Cpolygon points=%2254,18.9 57.6,22.5 54,26.1 50.4,22.5%22 fill=%22%23D9BB72%22 stroke=%22%230A0F1F%22 stroke-width=%220.8%22/%3E%3Cpolygon points=%2285.5,50.4 89.1,54 85.5,57.6 81.9,54%22 fill=%22%23D9BB72%22 stroke=%22%230A0F1F%22 stroke-width=%220.8%22/%3E%3Cpolygon points=%2254,81.9 57.6,85.5 54,89.1 50.4,85.5%22 fill=%22%23D9BB72%22 stroke=%22%230A0F1F%22 stroke-width=%220.8%22/%3E%3Cpolygon points=%2222.5,50.4 26.1,54 22.5,57.6 18.9,54%22 fill=%22%23D9BB72%22 stroke=%22%230A0F1F%22 stroke-width=%220.8%22/%3E%3Cpolygon points=%2254,31 41,54 54,54%22 fill=%22%23DCEBFF%22/%3E%3Cpolygon points=%2254,31 67,54 54,54%22 fill=%22%238FB8FF%22/%3E%3Cpolygon points=%2241,54 54,77 54,54%22 fill=%22%234F7BD0%22/%3E%3Cpolygon points=%2267,54 54,77 54,54%22 fill=%22%2325468F%22/%3E%3Cpolygon points=%2254,31 67,54 54,77 41,54%22 fill=%22none%22 stroke=%22%23D9BB72%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%2235,67 47,57 58,62 74,43%22 fill=%22none%22 stroke=%22%230A0F1F%22 stroke-width=%227%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolyline points=%2235,67 47,57 58,62 74,43%22 fill=%22none%22 stroke=%22%23F6DD9C%22 stroke-width=%223.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2247,51.4 52.6,57 47,62.6 41.4,57%22 fill=%22%2374E2A8%22 stroke=%22%230A0F1F%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%2274,37.4 79.6,43 74,48.6 68.4,43%22 fill=%22%23FF8A7A%22 stroke=%22%230A0F1F%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
@@ -352,8 +353,8 @@ td.loading { color: var(--ink-3); }
 .cempty { padding: 18px 4px; color: var(--ink-3); }
 .scard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; min-width: 0; }
 .scard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.scard.sig-buy { border-left: 4px solid var(--down); }
-.scard.sig-sell { border-left: 4px solid var(--up); }
+.scard.sig-buy { border-left: 4px solid var(--down); background: linear-gradient(100deg, var(--down-soft), transparent 55%), var(--surface); }
+.scard.sig-sell { border-left: 4px solid var(--up); background: linear-gradient(100deg, var(--up-soft), transparent 55%), var(--surface); }
 .sc-head { display: flex; align-items: center; gap: 8px; min-height: 28px; }
 .sc-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1; }
 .sc-title .code { font-size: 16px; }
@@ -427,6 +428,19 @@ td.epstd:hover { background: var(--surface-2); }
 .scan-opt .fgrid { margin-top: 8px; }
 .scan-opt .scan-auto { align-items: end; }
 .scan-opt .scan-auto .check { align-self: center; }
+.scan-opt .scan-auto .field .hint { margin-top: 2px; }
+.scan-help { margin-top: 10px; }
+.scan-help > summary { cursor: pointer; font-size: 12.5px; color: var(--ink-3); width: fit-content; }
+.scan-help .hint { margin: 6px 0 0; }
+/* 開關（自動掃描）：checkbox 畫成滑動開關 */
+.check.sw { align-items: center; cursor: pointer; }
+.check.sw input { appearance: none; -webkit-appearance: none; position: relative; width: 38px; height: 22px; margin: 0; flex: none; border-radius: 11px;
+  background: var(--surface-2); border: 1px solid var(--line); cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.check.sw input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); transition: transform 0.15s; }
+.check.sw input:checked { background: var(--accent); border-color: var(--accent); }
+.check.sw input:checked::after { transform: translateX(16px); }
+.check.sw input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .scan-opt input[type="number"], .scan-opt input[type="text"] { height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); min-width: 0; }
 .scanbox { padding-bottom: 12px; }
 .scan-sum { font-size: 13px; color: var(--ink-2); }
@@ -463,7 +477,8 @@ svg text { fill: var(--ink-3); font-family: var(--font-num); font-size: 10.5px; 
 .mk-lv-buy { fill: var(--surface); stroke: var(--down); stroke-width: 1.6; }
 .mk-lv-sell { fill: var(--surface); stroke: var(--up); stroke-width: 1.6; }
 .badge.lv { border-style: dashed; }
-.mkt { display: inline-block; margin-left: 4px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 11px; font-weight: 700; line-height: 16px; color: var(--ink-3); vertical-align: 1px; }   /* R-8 上櫃 */
+.nm2 { display: flex; align-items: center; gap: 5px; min-width: 0; }   /* 名稱＋櫃（12/22：櫃放名稱右邊） */
+.mkt { display: inline-block; flex: none; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; font-size: 11px; font-weight: 700; line-height: 16px; color: var(--ink-3); vertical-align: 1px; }   /* R-8 上櫃 */
 .mk-sell { fill: var(--up); stroke: var(--surface); stroke-width: 1.5; }
 .bar-pos { fill: var(--up); }
 .bar-neg { fill: var(--down); }
@@ -883,6 +898,53 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   :root[data-style="ff14"] .sortsel select option:hover, :root[data-style="ff14"] .sortsel select option:focus-visible { background: rgba(127, 180, 255, 0.18); color: #fff; outline: none; box-shadow: inset 0 0 0 1px rgba(127, 180, 255, 0.45); }
   :root[data-style="ff14"] .sortsel select option:checked { color: var(--ff-gold); }
 }
+/* 買進／賣出圖卡（12/22 使用者：只有左邊金框變粗，像 focus 框）：整張卡換成訊號色——框線、左側發光色條、由左往右漸淡的底色 */
+:root[data-style="ff14"] .scard.sig-buy {
+  border-color: rgba(116, 226, 168, 0.55); border-left: 4px solid #74e2a8;
+  background: linear-gradient(100deg, rgba(47, 156, 106, 0.30), rgba(18, 25, 46, 0.92) 60%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 6px 0 14px -8px rgba(116, 226, 168, 0.9), 0 0 12px rgba(116, 226, 168, 0.22), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+:root[data-style="ff14"] .scard.sig-sell {
+  border-color: rgba(255, 138, 122, 0.55); border-left: 4px solid #ff8a7a;
+  background: linear-gradient(100deg, rgba(201, 74, 63, 0.30), rgba(18, 25, 46, 0.92) 60%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 6px 0 14px -8px rgba(255, 138, 122, 0.9), 0 0 12px rgba(255, 138, 122, 0.22), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+:root[data-style="ff14"] .scard.sig-buy::before, :root[data-style="ff14"] .scard.sig-buy::after { background: #74e2a8; box-shadow: 0 0 6px rgba(116, 226, 168, 0.8); }
+:root[data-style="ff14"] .scard.sig-sell::before, :root[data-style="ff14"] .scard.sig-sell::after { background: #ff8a7a; box-shadow: 0 0 6px rgba(255, 138, 122, 0.8); }
+:root[data-style="ff14"] .scard.sig-buy .sc-title .code { color: #a9f5cd; }
+:root[data-style="ff14"] .scard.sig-sell .sc-title .code { color: #ffc1b8; }
+/* 上櫃「櫃」（12/22 使用者：FF14 風格）：小型金框徽記——深藍漸層底、金邊、襯線金字、微光 */
+:root[data-style="ff14"] .mkt {
+  padding: 0 5px; border-radius: 2px; border-color: var(--ff-gold-2); font-family: var(--font-display); font-weight: 700; color: #f3e3b4; letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #34477e 0%, #1a2550 55%, #0d1430 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 236, 190, 0.3), 0 0 6px rgba(217, 187, 114, 0.3); text-shadow: 0 1px 0 #000;
+}
+/* 篩選條件（12/22 使用者：輸入框、開關 FF14 風格）：標題同今日通知的菱形；欄位標籤金色襯線；輸入框是凹槽；開關是金框軌道＋金色寶珠 */
+:root[data-style="ff14"] .scan-opt > summary, :root[data-style="ff14"] .scan-help > summary { list-style: none; font-family: var(--font-display); letter-spacing: 0.08em; color: var(--ff-gold); }
+:root[data-style="ff14"] .scan-help > summary { color: var(--ff-gold-2); font-size: 12.5px; }
+:root[data-style="ff14"] .scan-opt > summary::-webkit-details-marker, :root[data-style="ff14"] .scan-help > summary::-webkit-details-marker { display: none; }
+:root[data-style="ff14"] .scan-opt > summary::before, :root[data-style="ff14"] .scan-help > summary::before {
+  content: "◆"; display: inline-block; margin-right: 6px; font-size: 10px; transition: transform 0.15s; transform: scale(0.9); }
+:root[data-style="ff14"] .scan-opt[open] > summary::before, :root[data-style="ff14"] .scan-help[open] > summary::before { transform: rotate(45deg) scale(0.9); }
+:root[data-style="ff14"] .scan-opt .field { font-family: var(--font-display); color: var(--ff-gold-2); letter-spacing: 0.04em; }
+:root[data-style="ff14"] .scan-opt input[type="number"], :root[data-style="ff14"] .scan-opt input[type="text"] {
+  font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0; color: #f3e6c0; border: 1px solid var(--ff-gold-2); border-radius: 3px;
+  background: linear-gradient(180deg, #05080f, #121a33); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 236, 190, 0.08);
+}
+:root[data-style="ff14"] .scan-opt input::placeholder { color: #6f6a5c; font-family: var(--font-display); }
+:root[data-style="ff14"] .scan-opt input[type="number"]:hover, :root[data-style="ff14"] .scan-opt input[type="text"]:hover { border-color: var(--ff-gold); }
+:root[data-style="ff14"] .scan-opt input[type="number"]:focus, :root[data-style="ff14"] .scan-opt input[type="text"]:focus {
+  outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(127, 180, 255, 0.5), 0 0 10px rgba(127, 180, 255, 0.45); }
+:root[data-style="ff14"] .scan-opt input:disabled { opacity: 0.45; }
+:root[data-style="ff14"] .scan-opt input[type="number"]::-webkit-inner-spin-button { filter: invert(0.8) sepia(0.6) saturate(2) hue-rotate(5deg); opacity: 0.7; }
+:root[data-style="ff14"] .check.sw { font-family: var(--font-display); letter-spacing: 0.06em; color: var(--ink); }
+:root[data-style="ff14"] .check.sw input { border-radius: 3px; border: 1px solid var(--ff-gold-2); background: linear-gradient(180deg, #05080f, #141b33); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85); }
+:root[data-style="ff14"] .check.sw input::after { top: 50%; left: 4px; width: 11px; height: 11px; border-radius: 1px; transform: translateY(-50%) rotate(45deg);
+  background: radial-gradient(circle at 35% 35%, #f2f2f2, #8d93a3 55%, #3a3f4d); border: 1px solid #0a0f1f; box-shadow: none; }
+:root[data-style="ff14"] .check.sw input:checked { border-color: var(--ff-gold); background: linear-gradient(90deg, rgba(127, 180, 255, 0.55), rgba(29, 63, 138, 0.6)); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 8px rgba(127, 180, 255, 0.45); }
+:root[data-style="ff14"] .check.sw input:checked::after { transform: translate(17px, -50%) rotate(45deg); background: radial-gradient(circle at 35% 35%, #fff, #f3c463 55%, #a8884a); border-color: #fff3cf; box-shadow: 0 0 8px rgba(243, 196, 99, 0.95); }
+:root[data-style="ff14"] .check.sw input:focus-visible { outline: 1px solid var(--ff-gold); outline-offset: 3px; }
+:root[data-style="ff14"] .scan-meta { font-family: var(--font-display); letter-spacing: 0.04em; }
 /* 滑鼠游標（12/11 使用者：FF14 風格）：金色裝飾箭頭；可點的地方換成水晶發光的版本；文字輸入維持 I 形 */
 :root[data-style="ff14"] body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4d2'/%3E%3Cstop offset='.45' stop-color='%23e4c372'/%3E%3Cstop offset='1' stop-color='%238a6424'/%3E%3C/linearGradient%3E%3CradialGradient id='c' cx='.4' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%238fb8ff'/%3E%3Cstop offset='1' stop-color='%231d3f8a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M2 2 L2 25 L8 19.2 L12.4 28.6 L16.8 26.6 L12.4 17.4 L20.6 17.4 Z' fill='url(%23g)' stroke='%231a1206' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M4.4 7 L4.4 19.4 L8.4 15.6' fill='none' stroke='%23fffbe8' stroke-opacity='.75' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M7 9.6 L9.2 12 L7 14.4 L4.8 12 Z' fill='url(%23c)' stroke='%231a1206' stroke-width='.7'/%3E%3C/svg%3E") 2 2, default; }
 :root[data-style="ff14"] :is(a, button, summary, select, label, .tab, [role="button"], [data-eps-tap], tr.row, .scard, input[type="checkbox"], input[type="radio"]) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff4d2'/%3E%3Cstop offset='.45' stop-color='%23e4c372'/%3E%3Cstop offset='1' stop-color='%238a6424'/%3E%3C/linearGradient%3E%3CradialGradient id='c' cx='.4' cy='.35' r='.7'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.5' stop-color='%23bfe3ff'/%3E%3Cstop offset='1' stop-color='%231d3f8a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='7' cy='12' r='7.5' fill='%2368c8ff' fill-opacity='.6'/%3E%3Cpath d='M2 2 L2 25 L8 19.2 L12.4 28.6 L16.8 26.6 L12.4 17.4 L20.6 17.4 Z' fill='url(%23g)' stroke='%231a1206' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M4.4 7 L4.4 19.4 L8.4 15.6' fill='none' stroke='%23fffbe8' stroke-opacity='.75' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M7 9.6 L9.2 12 L7 14.4 L4.8 12 Z' fill='url(%23c)' stroke='%231a1206' stroke-width='.7'/%3E%3C/svg%3E") 2 2, pointer; }
@@ -894,6 +956,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 .scard.open .sc-head > .badge, .scard.open .sc-foot, .scard.open > .chips, .scard.open > .trigw { display: none; }
 tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badge:not(.risk), tr.row.open .trigw { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
+  .check.sw input, .check.sw input::after { transition: none; }
   .dot.busy { animation: none; }
   .ibtn.busy svg { animation: none; }
   .chev { transition: none; }
@@ -3325,13 +3388,12 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     const box = $('#eybox'), sc = S.ey, o = S.eyOpt;
     const running = sc.state === 'running';
     const kRun = (running && sc.phase === 'k') || eyKBusy;
-    const univ = sc.otcN > 0 ? `上市 ${sc.twN || 0}＋上櫃 ${sc.otcN} 檔中` : sc.twN ? `上市 ${sc.twN} 檔中` : '';
-    const funnel = `${univ}盈利率 ≥ ${o.minYield}% 有 ${sc.matched || 0} 檔` + (sc.matched > sc.cand ? `，超過上限只列最高的前 ${sc.cand} 檔` : '');
     const otcWarn = sc.otcMsg ? `・<span class="warntext">⚠ ${esc(sc.otcMsg)}</span>` : '';
     const kTxt = kRun ? `・載入評分 ${sc.kDone || 0}／${sc.kTotal || 0} 檔` : '';
-    const status = running ? (sc.phase === 'k' ? `${funnel}${kTxt}` : '讀取證交所行情與即時報價…')
-      : sc.state === 'done' ? `${esc(scanSource(sc))}・${funnel}${otcWarn}${sc.failed ? `・${sc.failed} 檔日 K 抓取失敗` : ''}${kTxt}・${clock(sc.at)} 完成${scanStale(sc) ? '・<b>不是今天的結果，可重新掃描</b>' : ''}`
-      : sc.state === 'stopped' ? `已停止（${funnel}）${kTxt}`
+    const liveWarn = sc.liveMsg ? `・<span class="warntext">⚠ ${esc(sc.liveMsg)}</span>` : '';
+    const status = running ? (sc.phase === 'k' ? kTxt.slice(1) : '讀取證交所行情與即時報價…')
+      : sc.state === 'done' ? `${scanUpdated(sc)}${liveWarn}${otcWarn}${sc.failed ? `・${sc.failed} 檔日 K 抓取失敗` : ''}${kTxt}`
+      : sc.state === 'stopped' ? `已停止${kTxt}`
       : sc.state === 'error' ? `<span class="errtext">⚠ 掃描失敗：${esc(sc.msg)}</span>` : '尚未掃描';
     const num = (id, label, v, min, max, step) => `<label class="field" for="${id}">${label}<input type="number" id="${id}" value="${v}" min="${min}" max="${max}" step="${step}"></label>`;
     const shown = sc.state === 'done' || sc.state === 'stopped' || (running && sc.phase === 'k');
@@ -3341,15 +3403,18 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
         <span class="scan-meta">${status}</span>
       </div>
       ${kRun && sc.kTotal ? `<div class="prog" role="progressbar" aria-label="載入評分" aria-valuemin="0" aria-valuemax="${sc.kTotal}" aria-valuenow="${sc.kDone}"><i style="width:${Math.round(sc.kDone / sc.kTotal * 100)}%"></i></div>` : ''}
-      <details class="scan-opt" id="ey-opt" ${S.eyOptOpen ? 'open' : ''}><summary>篩選條件（上市＋上櫃；成交量 ≥ ${o.minLots} 張；盈利率 ≥ ${o.minYield}%；最多 ${o.maxCand} 檔）</summary>
+      <details class="scan-opt" id="ey-opt" ${S.eyOptOpen ? 'open' : ''}><summary>篩選條件</summary>
         <div class="fgrid">
           ${num('eo-minLots', '最低成交量（張）', o.minLots, 0, 100000, 100)}
           ${num('eo-minYield', '利率門檻（%）', o.minYield, 1, 100, 0.5)}
           ${num('eo-maxCand', '候選上限（檔）', o.maxCand, 10, 500, 10)}
         </div>
+        <details class="scan-help" id="ey-help" ${S.eyHelpOpen ? 'open' : ''}><summary>說明</summary>
+        <p class="hint">範圍：上市＋上櫃；結果依盈利率由高到低，超過候選上限只列最高的幾檔。</p>
         <p class="hint">盈利率＝近四季 EPS ÷ 現價（本益比的倒數），越高代表用現在的價格買，公司一年賺的錢相對越多；不看今日漲跌。虧損（沒有本益比）的不列入。</p>
         <p class="hint">本益比來自鉅亨報價（現價 ÷ 近四季 EPS），盤中用即時價；新一季財報公布後 EPS 才換季。單季認列一次性收益也會讓盈利率偏高，看 EPS 欄的各季明細確認。</p>
         <p class="hint">上市的成交量用證交所最近收盤日；上櫃用今天累計的，盤中依開盤經過的時間按比例降低門檻。結果依盈利率由高到低排列，每檔要抓一次完整日 K 才算得出評分與各指標（只放在記憶體，重開頁面再抓）。</p>
+        </details>
       </details>
       ${shown ? `<div class="scan-sum" title="盈利率＝近四季 EPS ÷ 現價">盈利率 ≥ ${o.minYield}% 共 <b>${(sc.hits || []).length}</b> 檔</div>` : ''}`;
   }
@@ -3357,7 +3422,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (e.target.closest('#ey-run')) { runEy(); return; }
     if (e.target.closest('#ey-stop')) { eyAbort = true; }
   });
-  $('#eybox').addEventListener('toggle', e => { if (e.target.id === 'ey-opt') S.eyOptOpen = e.target.open; }, true);
+  $('#eybox').addEventListener('toggle', e => { if (e.target.id === 'ey-opt') S.eyOptOpen = e.target.open; if (e.target.id === 'ey-help') S.eyHelpOpen = e.target.open; }, true);
   $('#eybox').addEventListener('change', e => {
     const id = e.target.id || '';
     if (!id.startsWith('eo-')) return;
@@ -3493,6 +3558,13 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     return `${sc.dataDate} 收盤資料${sc.liveMsg ? `（${sc.liveMsg}）` : ''}`;
   }
   /** 平日 9 點以後，結果的資料日期還不是今天 */
+  /** 掃描完成的時間（12/22 使用者：只顯示「HH:mm:ss 更新」，不列檔數）；不是今天掃的加上日期並加粗 */
+  function scanUpdated(sc) {
+    if (!sc.at) return '';
+    const d = new Date(sc.at + 8 * 3600e3).toISOString().slice(0, 10), today = d === tpDate();
+    const t = `${today ? '' : d.slice(5).replace('-', '/') + ' '}${clock(sc.at)} 更新`;
+    return today && !scanStale(sc) ? t : `<b title="不是今天的結果，可重新掃描">${t}</b>`;
+  }
   function scanStale(sc) {
     const d = tpNow(), w = d.getUTCDay();
     return w >= 1 && w <= 5 && d.getUTCHours() >= 9 && !!sc.dataDate && sc.dataDate !== tpDate();
@@ -3503,11 +3575,10 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     const running = sc.state === 'running';
     // 符合篩選條件的檔數；超過候選上限時只算跌最多的前幾檔（進度與分母都用實際計算的檔數）
     const matched = isNum(sc.matched) ? sc.matched : sc.cand;
-    const univ = sc.otc && sc.otcN > 0 ? `上市 ${sc.twN || 0}＋上櫃 ${sc.otcN} 檔中` : '';
-    const funnel = `${univ}符合條件 ${matched} 檔` + (matched > sc.cand ? `，超過上限只算跌最多的前 ${sc.cand} 檔` : '');
     const otcWarn = sc.otcMsg ? `・<span class="warntext">⚠ ${esc(sc.otcMsg)}</span>` : '';
-    const status = running ? (sc.cand ? `計算中 ${sc.done}／${sc.cand} 檔${matched > sc.cand ? `（${funnel}）` : ''}${sc.avgMsg ? `・<span class="warntext">⚠ ${esc(sc.avgMsg)}</span>` : ''}` : '讀取證交所行情與即時報價…')
-      : sc.state === 'done' ? `${sc.auto ? '自動掃描・' : ''}${esc(scanSource(sc))}・${funnel}${sc.avgMsg ? `・<span class="warntext">⚠ ${esc(sc.avgMsg)}</span>` : ''}${otcWarn}${(sc.pend || []).length ? `・基本面補算中 ${sc.pend.length} 檔` : ''}${sc.failed ? `・${sc.failed} 檔抓取失敗` : ''}・${clock(sc.at)} 完成${scanStale(sc) ? '・<b>不是今天的結果，可重新掃描</b>' : ''}`
+    const liveWarn = sc.liveMsg ? `・<span class="warntext">⚠ ${esc(sc.liveMsg)}</span>` : '';
+    const status = running ? (sc.cand ? `計算中 ${sc.done}／${sc.cand} 檔${sc.avgMsg ? `・<span class="warntext">⚠ ${esc(sc.avgMsg)}</span>` : ''}` : '讀取證交所行情與即時報價…')
+      : sc.state === 'done' ? `${scanUpdated(sc)}${liveWarn}${sc.avgMsg ? `・<span class="warntext">⚠ ${esc(sc.avgMsg)}</span>` : ''}${otcWarn}${(sc.pend || []).length ? `・基本面補算中 ${sc.pend.length} 檔` : ''}${sc.failed ? `・${sc.failed} 檔抓取失敗` : ''}`
       : sc.state === 'stopped' ? `已停止（算完 ${sc.done || 0}／${sc.cand || 0} 檔）`
       : sc.state === 'error' ? `<span class="errtext">⚠ 掃描失敗：${esc(sc.msg)}</span>` : '尚未掃描';
     const num = (id, label, v, min, max, step) => `<label class="field" for="${id}">${label}<input type="number" id="${id}" value="${v}" min="${min}" max="${max}" step="${step}"></label>`;
@@ -3519,7 +3590,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
         <span class="scan-meta">${status}</span>
       </div>
       ${running && sc.cand ? `<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${sc.cand}" aria-valuenow="${sc.done}"><i style="width:${Math.round(sc.done / sc.cand * 100)}%"></i></div>` : ''}
-      <details class="scan-opt" id="scan-opt" ${S.scanOptOpen ? 'open' : ''}><summary>篩選條件（上市＋上櫃；成交量 ≥ ${o.minLots} 張；今日跌 ≥ ${o.dropPct}% 或低於月均價 ≥ ${o.belowAvg}%（上櫃只看跌幅）；最多 ${o.maxCand} 檔）・${autoScanText()}</summary>
+      <details class="scan-opt" id="scan-opt" ${S.scanOptOpen ? 'open' : ''}><summary>篩選條件</summary>
         <div class="fgrid">
           ${num('so-minLots', '最低成交量（張）', o.minLots, 0, 100000, 100)}
           ${num('so-dropPct', '今日跌幅至少（%）', o.dropPct, 0, 10, 0.5)}
@@ -3527,13 +3598,17 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
           ${num('so-maxCand', '候選上限（檔）', o.maxCand, 10, 500, 10)}
         </div>
         <div class="fgrid scan-auto">
-          <label class="check"><input type="checkbox" id="so-auto" ${o.auto ? 'checked' : ''}><span>盤中自動掃描，新的「符合」發通知</span></label>
-          <label class="field" for="so-autoTimes">自動掃描時間（09:00～13:30，逗號分隔）<input type="text" id="so-autoTimes" value="${esc(o.autoTimes)}" placeholder="10:00, 12:30" ${o.auto ? '' : 'disabled'}></label>
+          <label class="check sw" title="${esc(autoScanText())}"><input type="checkbox" role="switch" id="so-auto" ${o.auto ? 'checked' : ''}><span>自動掃描</span></label>
+          <label class="field" for="so-autoTimes">排程時間<input type="text" id="so-autoTimes" value="${esc(o.autoTimes)}" placeholder="09:00～13:30，逗號分隔" ${o.auto ? '' : 'disabled'} aria-describedby="so-times-hint">
+            <span class="hint warntext" id="so-times-hint" ${o.auto && !o.autoTimes.trim() ? '' : 'hidden'}>⚠ 尚未填入時間，不會自動掃描</span></label>
         </div>
-        <p class="hint">${APP ? 'App 在設定開啟「盤中背景監控」時由背景服務掃描，關掉畫面也會通知；沒開時只有畫面開著才會掃。' : '頁面開著時才會自動掃描。'}錯過的時間點（手機休眠、晚開頁面）會在交易時段內補掃一次。同一檔同一天只通知一次；通知也要在設定勾選「最終訊號出現時發通知」。盤中出現的訊號，收盤前可能消失。</p>
+        <details class="scan-help" id="scan-help" ${S.scanHelpOpen ? 'open' : ''}><summary>說明</summary>
+        <p class="hint">範圍：上市＋上櫃；成交量達門檻，且今日跌幅或低於月均價達門檻（上櫃只看跌幅），依跌得多的排前面取候選，再用評分找出買進訊號（符合）與接近的。</p>
+        <p class="hint">自動掃描：到排程時間自動掃一次，新的「符合」發通知。${APP ? 'App 在設定開啟「盤中背景監控」時由背景服務掃描，關掉畫面也會通知；沒開時只有畫面開著才會掃。' : '頁面開著時才會自動掃描。'}錯過的時間點（手機休眠、晚開頁面）會在交易時段內補掃一次。同一檔同一天只通知一次；通知也要在設定勾選「最終訊號出現時發通知」。盤中出現的訊號，收盤前可能消失。</p>
         <p class="hint">一般股票與 ETF 都會掃描。盤中與收盤後用即時報價算今日跌幅與現價；上市的成交量用證交所最近收盤日的資料。</p>
         <p class="hint">上櫃（標「櫃」）：沒有全市場的收盤資料與月均價，只用今日跌幅篩選；成交量用今天累計的，盤中依開盤經過的時間按比例降低門檻（例如 11:15 是一半）。上櫃代號清單來自 FinMind，7 天更新一次。上市與上櫃一起依跌幅排序後取候選。</p>
         <p class="hint">候選每檔要抓一次完整日 K（約 1 個請求），上限越大越完整、也越慢。指標、權重與門檻用「設定」裡的同一套。</p>
+        </details>
       </details>
       ${shown ? `<div class="scan-sum" title="符合＝今天出現買進訊號；接近＝評分離 P${S.cfg.jLo} 買進門檻 2 分以內">✔ 符合 <b>${hits.length}</b> 檔｜接近 <b>${near.length}</b> 檔</div>` : ''}`;
   }
@@ -3541,7 +3616,12 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (e.target.closest('#scan-run')) { runScan(); return; }
     if (e.target.closest('#scan-stop')) { scanAbort = true; }
   });
-  $('#scanbox').addEventListener('toggle', e => { if (e.target.id === 'scan-opt') S.scanOptOpen = e.target.open; }, true);
+  $('#scanbox').addEventListener('toggle', e => { if (e.target.id === 'scan-opt') S.scanOptOpen = e.target.open; if (e.target.id === 'scan-help') S.scanHelpOpen = e.target.open; }, true);
+  $('#scanbox').addEventListener('input', e => {
+    if (e.target.id !== 'so-autoTimes') return;
+    const h = $('#so-times-hint');
+    if (h) h.hidden = !!e.target.value.trim();
+  });
   $('#scanbox').addEventListener('change', e => {
     const id = e.target.id || '';
     if (!id.startsWith('so-')) return;
@@ -4270,7 +4350,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
         ${notes ? `<div class="errtext">⚠ ${esc(notes)}</div>` : ''}`;
     }
     return `<article class="scard${K < 0 ? ' sig-buy' : K > 0 ? ' sig-sell' : ''}${epsRisk(code) ? ' eps-risk' : ''}${open ? ' open' : ''}" data-code="${esc(code)}" tabindex="0" aria-expanded="${open}">
-      <div class="sc-head"><span class="sc-title"><span class="code">${esc(code)}</span>${mktHTML(code)}<span class="sname">${esc(nameOf(code))}</span>${epsRiskHTML(code)}</span>${sigBadge(code, res, li)}${del}</div>
+      <div class="sc-head"><span class="sc-title"><span class="code">${esc(code)}</span><span class="sname">${esc(nameOf(code))}</span>${mktHTML(code)}${epsRiskHTML(code)}</span>${sigBadge(code, res, li)}${del}</div>
       ${body}
       ${li >= 0 && (open || epsOpen.has(code)) ? `<div class="sc-detail">${detailHTML(code, open, epsOpen.has(code))}</div>` : ''}
     </article>`;
@@ -4284,8 +4364,8 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     const li = res && res.n ? res.n - 1 : -1;
     const notes = rowNotes(code, err);
     const warn = notes ? `<span class="warnicon" title="${esc(notes)}" aria-label="${esc(notes)}">⚠</span>` : '';
-    const name = `<td class="sticky"><div class="namecell"><span class="chev" aria-hidden="true">›</span><span><span class="code">${esc(code)}</span>${mktHTML(code)}
-        <span class="sname">${esc(nameOf(code))}</span></span>${warn}${epsRiskHTML(code)}${sigBadge(code, res, li)}</div></td>`;
+    const name = `<td class="sticky"><div class="namecell"><span class="chev" aria-hidden="true">›</span><span><span class="code">${esc(code)}</span>
+        <span class="nm2"><span class="sname">${esc(nameOf(code))}</span>${mktHTML(code)}</span></span>${warn}${epsRiskHTML(code)}${sigBadge(code, res, li)}</div></td>`;
     const rk = epsRisk(code) ? ' eps-risk' : '';
     const eyTd = tab === 'ey' ? `<td class="r">${eyCellHTML(code)}</td>` : '';
     const price = `<td class="r">${priceHTML(code)}</td>${eyTd}`;
@@ -4377,7 +4457,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     box.innerHTML = S.tab === 'hold'
       ? card('目前投入', money(t.invested), '', `${t.n} 檔`) + card('目前價值', money(t.mv), '', t.mvOk ? '已扣賣出手續費與證交稅' : '部分個股還沒有價格')
         + card('未實現損益', money(t.upl, true), plCls(t.upl), pctH(t.uplPct), plCls(t.upl))
-        + card('已實現損益', money(t.realized, true), plCls(t.realized), '交易金額加總＋目前投入（含股息）')
+        + card('已實現損益', money(t.realized, true), plCls(t.realized), '交易金額＋目前投入（含股息）')
       : card('總買進', money(t.buy), '', `${t.n} 檔`) + card('總賣出', money(t.sell))
         + card('已實現損益', money(t.realized, true), plCls(t.realized), pctH(t.rplPct), plCls(t.realized));
   }
