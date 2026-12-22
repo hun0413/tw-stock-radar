@@ -15,7 +15,7 @@
 
   資料來源：鉅亨 ws.api.cnyes.com（日 K 新到舊、t＝當日 00:00 UTC；批次報價）。
 -->
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-style="ff14">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,7 +34,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E9%9B%80%E8%81%96%E3%81%AE%E5%8F%B0%E8%82%A1%E9%9B%B7%E9%81%94&display=swap">
-<script>try { var c = JSON.parse(localStorage.getItem('twsmon.cfg') || localStorage.getItem('twsradar.cfg') || 'null'); if (c && c.style === 'ff14') document.documentElement.dataset.style = 'ff14'; } catch (e) { /* 忽略 */ }</script>
 <style>
 /* 版面：頂部狀態列 → 通知列 → 清單操作列與摘要 → 主表（列可展開明細）；單欄、最寬 1320px，窄螢幕主表在自己的容器內橫向捲動 */
 :root {
@@ -184,7 +183,7 @@ button, input, select { font: inherit; color: inherit; }
 .pill { cursor: default; user-select: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); white-space: nowrap; }
 .pill.buy { color: var(--down); border-color: var(--down); }
 .pill.sell { color: var(--up); border-color: var(--up); }
-.sortsel { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.sortsel { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 13px; color: var(--ink-2); }   /* 12/22 使用者：排序靠右 */
 .sortsel select { height: 30px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 0 6px; }
 .formmsg { font-size: 12.5px; color: var(--warn); min-height: 1em; flex-basis: 100%; }
 
@@ -295,7 +294,7 @@ tr.open .chev { transform: rotate(90deg); }
 .tbar.lg .tb-ref { top: -4px; bottom: -4px; }
 .tbar.lg .tb-dot { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; box-shadow: 0 0 0 2px var(--surface); }
 .tp-cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-.tp-c { display: flex; flex-direction: column; gap: 1px; padding: 5px 6px; border-radius: 6px; background: var(--surface-2); min-width: 0; }
+.tp-c { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; padding: 5px 6px; border-radius: 6px; background: var(--surface-2); min-width: 0; }   /* 12/22 使用者：數字磚置中 */
 .tp-c .k { font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tp-c .v { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .tp-c .s { font-family: var(--font-num); font-size: 11px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -526,9 +525,6 @@ svg.chart { touch-action: pan-y; }   /* 手機：左右拖曳直接移動十字�
 .rk-none { margin: 0; }
 .rk-more { margin-top: 8px; font-size: 13px; }
 .bt-rule { font-size: 12px; margin: 6px 2px; line-height: 1.55; }
-.bt-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 6px 2px 8px; }
-.bt-opts .field { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
-.bt-opts input { width: 110px; }
 table.ind.bt-sum { min-width: 560px; }
 @media (max-width: 720px) {          /* 手機：四種方式一次看完，不用左右捲 */
   table.ind.bt-sum { min-width: 0; font-size: 12px; table-layout: fixed; }
@@ -542,16 +538,6 @@ table.bt-sum .down, table.bt-trades .down { color: var(--down); }
 .btchart { margin-top: 10px; }
 details.bt-basic { margin-top: 14px; }
 details.bt-basic > summary { cursor: pointer; font-weight: 600; font-size: 13.5px; }
-.btc { margin-top: 8px; }
-.btc h4 { margin: 0 2px 6px; font-size: 14px; }
-.btc-ctrl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; margin: 4px 2px 6px; font-size: 12.5px; }
-.btc-ctrl .field { display: flex; flex-direction: column; gap: 3px; }
-.btc-ctrl input[type=number] { width: 100px; }
-.btc-ctrl select { max-width: min(280px, 100%); }
-.btc-ctrl .field { min-width: 0; max-width: 100%; }
-.btc-rule { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; max-width: 100%; min-width: 0; }
-.btc-param { flex-direction: row !important; align-items: center; gap: 4px !important; }
-.btc-param input { width: 64px !important; }
 .btc-ms { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 8px 0; }
 .btc-m { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; }
 .btc-m .k { font-size: 11.5px; color: var(--ink-3); }
@@ -570,22 +556,107 @@ details.bt-basic > summary { cursor: pointer; font-weight: 600; font-size: 13.5p
 :is(.legend, .dsec-desc) .k-inv i { border-top: 6px solid var(--band); outline: 1px solid var(--ink-3); height: 0; }
 :is(.legend, .dsec-desc) .k-pnl i { border-color: var(--accent); }
 .btc-best { margin-top: 10px; }
-.btc-best h5 { margin: 0 2px 6px; font-size: 13px; }
-table.ind.btc-best-t { min-width: 1040px; }
 .btc-wf { margin-top: 14px; }
-.btc-wf h5 { margin: 0 2px 6px; font-size: 13px; }
-.btc-wf .verdict { margin: 8px 2px; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); font-size: 13px; line-height: 1.6; }
-table.ind.wf-sum { min-width: 720px; }
 table.ind.wf-folds { min-width: 1000px; }
 table.ind.wf-sum .up, table.ind.wf-folds .up { color: var(--up); }
 table.ind.wf-sum .down, table.ind.wf-folds .down { color: var(--down); }
-.btc-view { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 0 8px; }
-.btc-view select { max-width: min(240px, 100%); }
 .btc-m .v.warn { color: var(--warn); }
 table.btc-best-t tr.cur td { background: var(--accent-soft); }
 table.btc-best-t .up { color: var(--up); }
 table.btc-best-t .down { color: var(--down); }
 .btn.sm { height: 26px; padding: 0 10px; font-size: 12px; }
+/* 訊號回測（12/22 使用者：照草稿）：三個金框面板（自訂策略、最佳組合、walk-forward）＋A～D 比較；說明收進「說明」 */
+.btc { margin-top: 6px; }
+.btp { position: relative; margin: 14px 0; padding: 12px 14px 12px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
+:root[data-style="ff14"] .btp { background: rgba(18, 25, 46, 0.92); border-color: var(--ff-gold-2);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.4); }
+:root[data-style="ff14"] .btp::before, :root[data-style="ff14"] .btp::after { content: ""; position: absolute; top: -4px; width: 7px; height: 7px; background: var(--ff-gold); transform: rotate(45deg); }
+:root[data-style="ff14"] .btp::before { left: -4px; } :root[data-style="ff14"] .btp::after { right: -4px; }
+.btp-h { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 8px; }
+.btp-h h4 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+:root[data-style="ff14"] .btp-h h4 { font-family: var(--font-display); color: #f3e6c0; letter-spacing: 0.05em; }
+:root[data-style="ff14"] .btp-h h4::before { content: "◆"; color: var(--ff-gold); font-size: 10px; }
+.btp-sub { margin: 0; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+.btc-best > h5.btp-sub { margin: 2px 0 6px; }
+.btp-right { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+.btp-ctrl { display: grid; gap: 8px 12px; align-items: end; margin: 2px 0 6px; }
+.btp-ctrl.c4 { grid-template-columns: 130px repeat(3, minmax(0, 1fr)); }
+.btp-ctrl.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+.btp-ctrl.c2.right { margin-left: auto; }
+.btp-ctrl .field { display: grid; gap: 3px; min-width: 0; font-size: 12px; }
+.btp-ctrl :is(input[type=number], select) { width: 100%; min-width: 0; height: 32px; }
+.btp-ctrl .pair { display: flex; gap: 6px; min-width: 0; }
+.btp-ctrl .pair select { flex: 1 1 auto; }
+.btc-param { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: 12px; color: var(--ink-3); }
+.btp-ctrl .btc-param input { width: 66px; }
+.btp-sws { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 8px; }
+.btp-sep { height: 1px; margin: 12px 0; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+:root[data-style="ff14"] .btp-sep { background: linear-gradient(90deg, transparent, rgba(217, 187, 114, 0.45), transparent); }
+.bt-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.btc-m.bt-tile { text-align: center; padding: 10px 8px 9px; }
+.btc-m.bt-tile .v { font-size: 21px; line-height: 1.25; }
+:root[data-style="ff14"] .btc-m.bt-tile { border-color: rgba(168, 136, 74, 0.55); border-radius: 4px; background: linear-gradient(180deg, rgba(30, 40, 70, 0.6), rgba(10, 15, 31, 0.6)); }
+:root[data-style="ff14"] .btc-m.bt-tile .v { font-family: var(--font-display); }
+.bt-kvs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 18px; margin: 10px 2px 0; font-size: 13px; }
+.btc-m.bt-kv { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 3px 0; margin: 0; background: none; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; }
+:root[data-style="ff14"] .btc-m.bt-kv { border-bottom-color: rgba(168, 136, 74, 0.25); }
+.btc-m.bt-kv .k { font-size: 12.5px; }
+.btc-m.bt-kv b { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.btc-m.bt-kv i { font-style: normal; font-weight: 400; color: var(--ink-3); font-size: 12px; margin-left: 5px; }
+.bt-note { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 3px 10px; font-size: 12.5px; border-radius: 999px; color: var(--ink-2); border: 1px solid var(--line); }
+:root[data-style="ff14"] .bt-note { color: #f3e6c0; border-color: rgba(217, 187, 114, 0.5); background: rgba(217, 187, 114, 0.08); }
+:root[data-style="ff14"] .bt-note::before { content: "◆"; color: var(--ff-gold); font-size: 9px; }
+.bt-note.warn { color: var(--warn); border-color: var(--warn); }
+.btp .bt-help { margin: 8px 0 2px; }
+.btc > .bt-help { margin: 4px 2px 0; }
+.btp .rk-more { margin-top: 6px; }
+table.ind.btc-best-t { min-width: 720px; }
+.btc-best-t td { vertical-align: middle; }
+.combo { display: flex; flex-direction: column; gap: 2px; white-space: normal; min-width: 220px; line-height: 1.45; }
+.combo em { font-style: normal; font-size: 12px; color: var(--ink-2); }
+.chip { display: inline-block; padding: 0 5px; margin-right: 5px; font-size: 11px; line-height: 1.5; border-radius: 3px; border: 1px solid; font-style: normal; }
+.chip.b { color: var(--down); border-color: color-mix(in srgb, var(--down) 55%, transparent); }
+.chip.s { color: var(--up); border-color: color-mix(in srgb, var(--up) 55%, transparent); }
+.rk-no { display: inline-grid; place-items: center; width: 18px; height: 18px; margin: 0 4px; transform: rotate(45deg); border: 1px solid var(--ff-gold-2, var(--line)); font: 700 10.5px/1 var(--font-num); color: var(--ff-gold, var(--ink-2)); }
+.rk-no > span { transform: rotate(-45deg); }
+.rk-no.g1 { background: linear-gradient(135deg, #f6dd9c, #a8884a); border-color: #f6dd9c; color: #1a1206; }
+table.btc-best-t tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--ff-gold, var(--accent)); }
+.btc-cards { display: none; }
+.btc-card { padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; }
+:root[data-style="ff14"] .btc-card { border-color: rgba(168, 136, 74, 0.45); background: rgba(10, 15, 31, 0.5); }
+.btc-card.cur { border-color: var(--ff-gold, var(--accent)); box-shadow: 0 0 8px rgba(217, 187, 114, 0.3); }
+.btc-card .row1 { display: flex; align-items: center; gap: 10px; }
+.btc-card .row1 .combo { min-width: 0; flex: 1 1 auto; }
+.btc-card .row1 .btn { flex: none; }
+.btc-card .m3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 6px; font-size: 12px; text-align: center; }
+.btc-card .m3 span { color: var(--ink-3); }
+.btc-card .m3 b { display: block; font-size: 14px; font-variant-numeric: tabular-nums; }
+.btc-card .up { color: var(--up); } .btc-card .down { color: var(--down); }
+.btc-wf .verdict { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; margin: 8px 0; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--line); font-size: 13px; line-height: 1.6; }
+.btc-wf .verdict[data-wf-kind="none"] { grid-template-columns: 1fr; }
+.btc-wf .verdict p { margin: 0; color: var(--ink-2); }
+.btc-wf .verdict p > b { color: var(--ink); margin-right: 4px; }
+.btc-wf .verdict[data-wf-kind="good"] { border-color: color-mix(in srgb, var(--down) 60%, transparent); background: color-mix(in srgb, var(--down) 8%, transparent); }
+.btc-wf .verdict[data-wf-kind="mid"] { border-color: rgba(217, 187, 114, 0.6); background: rgba(217, 187, 114, 0.07); }
+.btc-wf .verdict[data-wf-kind="bad"] { border-color: color-mix(in srgb, var(--up) 60%, transparent); background: color-mix(in srgb, var(--up) 8%, transparent); }
+.vbig { text-align: center; }
+.vbig > b { display: block; font: 700 26px/1.2 var(--font-display); color: #f6dd9c; }
+.vbig > span { font-size: 12px; color: var(--ink-3); }
+.gauge { position: relative; height: 8px; margin: 6px 4px 4px; border-radius: 4px; background: linear-gradient(90deg, var(--down), #d9bb72 50%, var(--up)); }
+.gauge i { position: absolute; top: -4px; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg); background: #fff; border: 2px solid #1a1206; box-shadow: 0 0 6px rgba(255, 255, 255, 0.8); }
+.gauge-l { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-3); }
+table.ind.wf-sum { min-width: 620px; }
+@media (max-width: 720px) {
+  .btp { padding: 10px 10px 10px; }
+  .btp-ctrl.c4 { grid-template-columns: 1fr 1fr; }
+  .btp-ctrl.c4 > .field:not(:first-child) { grid-column: 1 / -1; }
+  .bt-tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bt-kvs { grid-template-columns: 1fr; }
+  .btc-best-box { display: none; }
+  .btc-cards { display: grid; gap: 8px; margin-top: 8px; }
+  .btc-wf .verdict { grid-template-columns: 1fr; gap: 8px; }
+  .btp-right { margin-left: 0; }
+}
 .ln-btA, .ln-btB, .ln-btC, .ln-btD { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
 .ln-btA { stroke: var(--accent); }
 .ln-btB { stroke: var(--warn); }
@@ -667,6 +738,7 @@ dialog.trade-dlg { width: min(600px, calc(100vw - 24px)); }
 .tw-done { display: grid; gap: 8px; font-size: 13.5px; padding: 12px 0 4px; }
 .tw-done p { margin: 0; }
 .tradebox .tw-last { color: var(--ink-2); }
+.tradebox .tw-add { margin-left: auto; }   /* 12/22 使用者：「紀錄」靠右 */
 
 .vw-note { font-size: 12.5px; margin: 4px 0 6px; }
 #st-vwap { cursor: help; }
@@ -807,7 +879,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 :root[data-style="ff14"] .rk-bar.ms .f { background: linear-gradient(180deg, #ffc1b8, #c94a3f); box-shadow: 0 0 6px rgba(255, 138, 122, 0.5); }
 :root[data-style="ff14"] .rk-bar.gn .f { background: linear-gradient(180deg, #a9f5cd, #2f9c6a); box-shadow: 0 0 6px rgba(116, 226, 168, 0.5); }
 :root[data-style="ff14"] .rk-bar .m { background: var(--ink); box-shadow: 0 0 4px #fff; }
-:root[data-style="ff14"] .fund .fund-kv > div { background: rgba(30, 40, 70, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 5px; }
+:root[data-style="ff14"] .fund .fund-kv > div { background: rgba(30, 40, 70, 0.75); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 5px; text-align: center; }
 :root[data-style="ff14"] .fund .fund-kv .v { color: var(--ff-gold); }
 :root[data-style="ff14"] dialog.settings::backdrop { background: rgba(3, 5, 12, 0.6); }
 /* 買進／賣出／虧損徽章（12/11 使用者：FF14 也要有風格）：像狀態圖示的金屬牌——深色漸層底、亮邊、內側暗線、外發光、襯線字 */
@@ -850,8 +922,6 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 /* 今日通知（12/21 使用者：FF14 風格）：標題像視窗標題列（金色襯線、菱形裝飾）；項目是深藍面板＋左側水晶色條 */
 :root[data-style="ff14"] .ntbox > summary { font-family: var(--font-display); letter-spacing: 0.1em; color: var(--ff-gold); text-shadow: 0 0 6px rgba(217, 187, 114, 0.35); list-style: none; }
 :root[data-style="ff14"] .ntbox > summary::-webkit-details-marker { display: none; }
-:root[data-style="ff14"] .ntbox > summary::before { content: "◆"; display: inline-block; margin-right: 6px; font-size: 10px; color: var(--ff-gold); transition: transform 0.15s; transform: rotate(0deg) scale(0.9); }
-:root[data-style="ff14"] .ntbox[open] > summary::before { transform: rotate(45deg) scale(0.9); }
 :root[data-style="ff14"] .alert.nt {
   border-radius: 4px; border: 1px solid #3b4870; border-left: 3px solid var(--ff-gold-2);
   background: linear-gradient(90deg, rgba(28, 38, 69, 0.95), rgba(12, 18, 38, 0.92));
@@ -877,9 +947,9 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 /* 排序下拉（12/21 使用者：FF14 風格，含展開後的選項清單）：深藍金屬底、金框、金色箭頭；支援 base-select 的瀏覽器連清單一起換 */
 :root[data-style="ff14"] .sortsel { font-family: var(--font-display); color: var(--ff-gold-2); letter-spacing: 0.08em; }
 :root[data-style="ff14"] .sortsel select {
-  appearance: none; -webkit-appearance: none; height: 30px; padding: 0 28px 0 10px; border-radius: 4px;
+  appearance: none; -webkit-appearance: none; height: 30px; padding: 0 32px 0 10px; border-radius: 4px;
   font-family: var(--font-display); letter-spacing: 0.04em; color: #f3e6c0; border: 1px solid var(--ff-gold-2);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23d9bb72'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px,
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23d9bb72'/%3E%3C/svg%3E") no-repeat right 9px center / 14px 9px,
     linear-gradient(180deg, #2b3962 0%, #18213f 55%, #0c1226 100%);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.22);
 }
@@ -888,7 +958,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 @supports (appearance: base-select) {
   :root[data-style="ff14"] .sortsel select, :root[data-style="ff14"] .sortsel select::picker(select) { appearance: base-select; }
   :root[data-style="ff14"] .sortsel select { display: inline-flex; align-items: center; gap: 8px; padding-right: 10px; background-image: linear-gradient(180deg, #2b3962 0%, #18213f 55%, #0c1226 100%); }
-  :root[data-style="ff14"] .sortsel select::picker-icon { content: "▾"; color: var(--ff-gold); transition: rotate 0.15s; }
+  :root[data-style="ff14"] .sortsel select::picker-icon { content: ""; width: 14px; height: 9px; background: var(--ff-gold); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 0 2px rgba(243, 196, 99, 0.6)); transition: rotate 0.15s; }
   :root[data-style="ff14"] .sortsel select:open::picker-icon { rotate: 180deg; }
   :root[data-style="ff14"] .sortsel select::picker(select) {
     margin-top: 4px; padding: 4px; border-radius: 4px; border: 1px solid var(--ff-gold-2);
@@ -921,13 +991,50 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   background: linear-gradient(180deg, #34477e 0%, #1a2550 55%, #0d1430 100%);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 236, 190, 0.3), 0 0 6px rgba(217, 187, 114, 0.3); text-shadow: 0 1px 0 #000;
 }
+/* 關注清單的名稱建議（12/22 使用者：FF14 樣式）：深藍面板＋金框，選取列水晶藍光 */
+.addform { position: relative; }
+.namelist { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: min(360px, 100%); max-height: 320px; overflow: hidden auto; padding: 4px; border-radius: 4px;
+  border: 1px solid var(--ff-gold-2, #a8884a); background: linear-gradient(180deg, rgba(28, 38, 69, 0.98), rgba(9, 13, 28, 0.98));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 10px rgba(217, 187, 114, 0.2); }
+.namelist::before, .namelist::after { content: ""; position: absolute; top: -4px; width: 7px; height: 7px; background: var(--ff-gold, #d9bb72); transform: rotate(45deg); }
+.namelist::before { left: -4px; } .namelist::after { right: -4px; }
+.nl-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 3px; cursor: pointer; font-family: var(--font-display); letter-spacing: 0.04em; color: #ece5d2; }
+.nl-item::before { content: "◆"; font-size: 9px; color: transparent; }
+.nl-item .code { font-family: var(--font-num); color: var(--ff-gold, #d9bb72); min-width: 3.6em; }
+.nl-item .nl-in { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+.nl-item:hover, .nl-item[aria-selected="true"] { background: rgba(127, 180, 255, 0.18); color: #fff; box-shadow: inset 0 0 0 1px rgba(127, 180, 255, 0.45); }
+.nl-item:hover::before, .nl-item[aria-selected="true"]::before { color: var(--ff-gold, #d9bb72); }
+/* 指標編號（12/22 使用者）：金框菱形內放數字；基本 12 項金底 */
+.ino { display: inline-grid; place-items: center; width: 17px; height: 17px; margin: 0 9px 0 3px; vertical-align: middle; position: relative; top: -1px; transform: rotate(45deg);
+  border: 1px solid var(--ff-gold-2, #a8884a); background: rgba(10, 15, 31, 0.6); font: 700 10px/1 var(--font-num); color: var(--ff-gold, #d9bb72); }
+.ino > span { transform: rotate(-45deg); letter-spacing: -0.03em; }
+.ino.core { border-color: #f6dd9c; background: linear-gradient(135deg, #f6dd9c, #a8884a); color: #1a1206; box-shadow: 0 0 5px rgba(217, 187, 114, 0.45); }
+/* 收合箭頭（12/22 使用者：用示意頁的「選單游標」）：所有 details 的箭頭換成金色指標，展開時轉向下 */
+:root[data-style="ff14"] details > summary { list-style: none; }
+:root[data-style="ff14"] details > summary::-webkit-details-marker { display: none; }
+:root[data-style="ff14"] details > summary::before {
+  content: ""; display: inline-block; width: 8px; height: 11px; margin-right: 7px; vertical-align: -0.5px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 28% 50%); background: linear-gradient(90deg, #f6dd9c, #c79a45); transition: transform 0.15s;
+}
+:root[data-style="ff14"] details[open] > summary::before { transform: rotate(90deg); }
+:root[data-style="ff14"] :is(.dsec-desc, .scan-help, .howto, .bt-help) > summary::before { width: 6px; height: 9px; margin-right: 6px; }
+@media (prefers-reduced-motion: reduce) { :root[data-style="ff14"] details > summary::before { transition: none; } }
+/* 訊號回測面板的欄位（12/22）：同設定視窗的凹槽輸入框、金色箭頭下拉 */
+:root[data-style="ff14"] .btp .field { font-family: var(--font-display); color: var(--ff-gold-2); letter-spacing: 0.04em; }
+:root[data-style="ff14"] .btp :is(input[type="number"], select) {
+  font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0; color: #f3e6c0; border: 1px solid var(--ff-gold-2); border-radius: 3px; padding: 0 8px;
+  background: linear-gradient(180deg, #05080f, #121a33); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 236, 190, 0.08); }
+:root[data-style="ff14"] .btp select { appearance: none; -webkit-appearance: none; padding-right: 26px; font-family: var(--font-display); letter-spacing: 0.03em; text-overflow: ellipsis;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23d9bb72'/%3E%3C/svg%3E") no-repeat right 9px center / 12px 7px,
+    linear-gradient(180deg, #2b3962 0%, #18213f 55%, #0c1226 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.22); }
+:root[data-style="ff14"] .btp select option { background: #121a31; color: #ece5d2; }
+:root[data-style="ff14"] .btp :is(input, select):hover { border-color: var(--ff-gold); }
+:root[data-style="ff14"] .btp :is(input[type="number"], select):focus { outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(127, 180, 255, 0.5), 0 0 10px rgba(127, 180, 255, 0.45); }
+:root[data-style="ff14"] .btp input[type="number"]::-webkit-inner-spin-button { filter: invert(0.8) sepia(0.6) saturate(2) hue-rotate(5deg); opacity: 0.7; }
 /* 篩選條件（12/22 使用者：輸入框、開關 FF14 風格）：標題同今日通知的菱形；欄位標籤金色襯線；輸入框是凹槽；開關是金框軌道＋金色寶珠 */
 :root[data-style="ff14"] .scan-opt > summary, :root[data-style="ff14"] .scan-help > summary { list-style: none; font-family: var(--font-display); letter-spacing: 0.08em; color: var(--ff-gold); }
 :root[data-style="ff14"] .scan-help > summary { color: var(--ff-gold-2); font-size: 12.5px; }
 :root[data-style="ff14"] .scan-opt > summary::-webkit-details-marker, :root[data-style="ff14"] .scan-help > summary::-webkit-details-marker { display: none; }
-:root[data-style="ff14"] .scan-opt > summary::before, :root[data-style="ff14"] .scan-help > summary::before {
-  content: "◆"; display: inline-block; margin-right: 6px; font-size: 10px; transition: transform 0.15s; transform: scale(0.9); }
-:root[data-style="ff14"] .scan-opt[open] > summary::before, :root[data-style="ff14"] .scan-help[open] > summary::before { transform: rotate(45deg) scale(0.9); }
 :root[data-style="ff14"] .scan-opt .field { font-family: var(--font-display); color: var(--ff-gold-2); letter-spacing: 0.04em; }
 :root[data-style="ff14"] .scan-opt input[type="number"], :root[data-style="ff14"] .scan-opt input[type="text"] {
   font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0; color: #f3e6c0; border: 1px solid var(--ff-gold-2); border-radius: 3px;
@@ -985,21 +1092,21 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 /* 開關（12/22 使用者：改成「水晶灌注＋菱形寶珠」）：篩選條件的自動掃描與設定視窗所有勾選框都用——細長凹槽，開啟時水晶藍光由左往右灌滿，
    寶珠從左端灰色菱形滑到右端、變成金色發光菱形。用 checkbox 本身的 ::before（灌注的光）／::after（寶珠）畫，不改 HTML */
 :root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]) {
-  appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 46px; height: 18px; margin: 0 2px; cursor: pointer; overflow: visible;
-  border: 1px solid var(--ff-gold-2); border-radius: 9px; background: linear-gradient(180deg, #03060c, #10162b); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9); transition: border-color 0.2s;
+  appearance: none; -webkit-appearance: none; position: relative; flex: none; align-self: center; vertical-align: middle; width: 50px; height: 20px; margin: 1px 2px 0; cursor: pointer; overflow: visible;
+  border: 1px solid var(--ff-gold-2); border-radius: 10px; background: linear-gradient(180deg, #03060c, #10162b); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9); transition: border-color 0.2s;
 }
 :root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"])::before {
-  content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 0; border-radius: 7px; transform: none; border: 0;
+  content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 0; border-radius: 8px; transform: none; border: 0;
   background: linear-gradient(180deg, #dff0ff, #7fb4ff 45%, #2a59b8); box-shadow: 0 0 8px rgba(127, 180, 255, 0.8); transition: width 0.2s;
 }
 :root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"])::after {
-  content: ""; position: absolute; top: 50%; left: 1px; width: 12px; height: 12px; border-radius: 1px; transform: translateY(-50%) rotate(45deg); transition: left 0.2s, background 0.2s, box-shadow 0.2s;
+  content: ""; position: absolute; top: 0; bottom: 0; margin: auto 0; left: 2px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 1px; transform: rotate(45deg); transition: left 0.2s, background 0.2s, box-shadow 0.2s;   /* 12/22 使用者：寶珠放大、上下置中（top/bottom 0＋margin auto，不靠 translate） */
   background: radial-gradient(circle at 35% 35%, #f2f2f2, #8d93a3 55%, #3a3f4d); border: 1px solid #0a0f1f; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 :root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):checked { border-color: var(--ff-gold); }
 :root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):checked::before { width: calc(100% - 4px); }
 :root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):checked::after {
-  left: calc(100% - 13px); background: radial-gradient(circle at 35% 35%, #fff, #f3c463 55%, #a8884a); border-color: #fff3cf; box-shadow: 0 0 8px rgba(243, 196, 99, 0.95); }
+  left: calc(100% - 16px); background: radial-gradient(circle at 35% 35%, #fff, #f3c463 55%, #a8884a); border-color: #fff3cf; box-shadow: 0 0 8px rgba(243, 196, 99, 0.95); }
 :root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):focus-visible { outline: 1px solid var(--ff-gold); outline-offset: 3px; }
 :root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):disabled { opacity: 0.45; cursor: not-allowed; }
 :root[data-style="ff14"] dialog.settings .check:has(> input[type="checkbox"]) { align-items: center; }
@@ -1082,8 +1189,9 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
 
   <section class="toolbar" id="toolbar">
     <form class="addform" id="addform" autocomplete="off">
-      <input id="addcode" name="addcode" list="stocknames" placeholder="輸入代號或名稱加入關注，例如 台積電 0050 2454" inputmode="text" aria-label="加入代號或股票名稱（多個用空白或逗號分隔）">
-      <datalist id="stocknames"></datalist>
+      <input id="addcode" name="addcode" placeholder="輸入代號或名稱加入關注，例如 台積電 0050 2454" inputmode="text" aria-label="加入代號或股票名稱（多個用空白或逗號分隔）"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="namelist">
+      <div class="namelist" id="namelist" role="listbox" aria-label="符合的股票" hidden></div>
       <button class="btn primary" type="submit">加入</button>
     </form>
     <div class="summary" id="summary"></div>
@@ -2287,13 +2395,13 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     c.gasUrl = /^https?:\/\/\S+$/.test(String(r.gasUrl || '').trim()) ? String(r.gasUrl).trim() : '';
     c.gasKey = String(r.gasKey || '');
     for (const k of ['notifyHold', 'notifyWatch', 'notifyPast', 'hideAmounts']) c[k] = r[k] === undefined ? APP_DEF[k] : !!r[k];
-    c.style = r.style === 'ff14' ? 'ff14' : 'normal';   // 外觀風格（12/11）：normal 一般、ff14
+    c.style = 'ff14';   // 外觀風格：12/22 使用者決定只用、只維護 FF14 風格，設定頁不再有風格選項（欄位保留給舊的匯出檔）
     c.dataVer = 2;          // 資料範圍改版標記（見啟動時的 bootCfg）
     c.thrVer = 2;           // 門檻模式改版標記（1＝12/02 上午畫面期間共用、2＝12/02 下午改回只用過去）
     return c;
   }
-  /** 外觀風格：<html data-style>；只換 CSS，不重算 */
-  function applyStyle() { if (S.cfg.style === 'ff14') document.documentElement.dataset.style = 'ff14'; else delete document.documentElement.dataset.style; }
+  /** 外觀風格：一律 FF14（<html data-style="ff14"> 寫在 HTML 裡，這裡只是保險） */
+  function applyStyle() { document.documentElement.dataset.style = 'ff14'; }
   const tradeConfigured = () => (SHARE ? false : IN_GAS ? true : S.cfg.tradeSource === 'gas' ? !!(S.cfg.gasUrl && S.cfg.gasKey) : !!S.cfg.sheetId);
 
   // ---------- 狀態 ----------
@@ -3927,7 +4035,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (!S.log.length) { box.innerHTML = ''; return; }
     const open = S.log.length > S.ntSeen;
     box.innerHTML = `<details class="ntbox"${open ? ' open' : ''}><summary>今日通知（${S.log.length}）</summary>
-      <div class="ntlist">${S.log.map(ntItemHTML).join('')}</div></details>`;
+      <div class="ntlist">${S.log.slice().sort((a, b) => a.sig - b.sig).map(ntItemHTML).join('')}</div></details>`;   // 12/22 使用者：依訊號排序
   }
   // toggle 不會冒泡，用捕獲階段接：收合時記下當時筆數，展開時清掉
   $('#alerts').addEventListener('toggle', e => {
@@ -3978,14 +4086,61 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (part.length > 1) return { multi: part.slice(0, 6).map(([c, n]) => `${c} ${n}`), more: part.length };
     return null;
   }
-  // 輸入框的下拉建議（datalist）：點輸入框時才載入清單，選「2330 台積電」會帶入整串，代號和名稱都會對到同一檔
-  $('#addcode').addEventListener('focus', () => {
-    const dl = $('#stocknames');
-    if (dl.childElementCount) return;
-    getNames().then(v => { if (!dl.childElementCount) dl.innerHTML = v.list.map(([c, n]) => `<option value="${esc(c)} ${esc(n)}"></option>`).join(''); }).catch(() => { /* 沒有清單就只能打代號 */ });
+  // 輸入框的下拉建議（12/22 使用者：關鍵字匹配選單套 FF14 樣式；原生 datalist 改不了樣式，改成自己畫）：
+  // 點輸入框時才載入清單；比對最後一個詞（多檔用空白或逗號分隔），代號開頭＞名稱開頭＞名稱包含，名稱短的在前，最多 8 筆。
+  // 選一筆會把最後一個詞換成代號；方向鍵上下選、Enter 帶入、Esc 關閉。
+  let nameList = null, nlSel = -1;
+  const nlBox = $('#namelist'), nlInp = $('#addcode');
+  const nlTok = () => (nlInp.value.split(/[\s,，、;；]+/).pop() || '').trim();
+  function nlHide() { nlBox.hidden = true; nlBox.innerHTML = ''; nlSel = -1; nlInp.setAttribute('aria-expanded', 'false'); nlInp.removeAttribute('aria-activedescendant'); }
+  function nlRender() {
+    const t = normName(nlTok());
+    if (!nameList || !t) { nlHide(); return; }
+    const hit = [];
+    for (const [c, n] of nameList) {
+      const nn = normName(n), r = c.startsWith(t) ? 0 : nn.startsWith(t) ? 1 : nn.includes(t) ? 2 : -1;
+      if (r >= 0) hit.push([r, nn.length, c, n]);
+    }
+    if (!hit.length) { nlHide(); return; }
+    hit.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? -1 : 1));
+    nlSel = -1;
+    nlBox.innerHTML = hit.slice(0, 8).map(([, , c, n], i) => `<div class="nl-item" role="option" id="nl-${i}" data-nl="${esc(c)}" aria-selected="false"><span class="code">${esc(c)}</span><span class="nl-n">${esc(n)}</span>${S.watch.includes(c) ? '<span class="nl-in">已關注</span>' : ''}</div>`).join('');
+    nlBox.hidden = false;
+    nlInp.setAttribute('aria-expanded', 'true');
+  }
+  function nlMove(k) {
+    const items = nlBox.querySelectorAll('.nl-item');
+    if (!items.length) return;
+    nlSel = (nlSel + k + items.length + 1) % (items.length + 1) - 1;   // -1＝回到輸入框
+    items.forEach((x, i) => x.setAttribute('aria-selected', String(i === nlSel)));
+    if (nlSel >= 0) nlInp.setAttribute('aria-activedescendant', items[nlSel].id); else nlInp.removeAttribute('aria-activedescendant');
+  }
+  function nlPick(code) {
+    const v = nlInp.value, tok = nlTok();
+    nlInp.value = v.slice(0, v.length - (v.length - v.trimEnd().length) - tok.length) + code + ' ';
+    nlHide();
+    nlInp.focus();
+  }
+  nlInp.addEventListener('focus', () => {
+    getNames().then(v => { nameList = v.list; if (document.activeElement === nlInp) nlRender(); }).catch(() => { /* 沒有清單就只能打代號 */ });
+  });
+  nlInp.addEventListener('input', nlRender);
+  nlInp.addEventListener('blur', () => setTimeout(nlHide, 120));
+  nlInp.addEventListener('keydown', e => {
+    if (nlBox.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); nlMove(e.key === 'ArrowDown' ? 1 : -1); }
+    else if (e.key === 'Enter' && nlSel >= 0) { e.preventDefault(); nlPick(nlBox.querySelectorAll('.nl-item')[nlSel].dataset.nl); }
+    else if (e.key === 'Escape') { e.preventDefault(); nlHide(); }
+  });
+  nlBox.addEventListener('mousedown', e => {
+    const it = e.target.closest('.nl-item');
+    if (!it) return;
+    e.preventDefault();        // 不讓輸入框失去焦點
+    nlPick(it.dataset.nl);
   });
   $('#addform').addEventListener('submit', async e => {
     e.preventDefault();
+    nlHide();
     const inp = $('#addcode');
     const parts = inp.value.split(/[\s,，、;；]+/).map(s => s.trim().normalize('NFKC').toUpperCase()).filter(Boolean);
     const isCode = p => /^[0-9A-Z]{4,6}$/.test(p);
@@ -4483,8 +4638,8 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       const r = S.results[c];
       if (r && r.n) { const k = r.K[r.n - 1]; if (k < 0) b++; else if (k > 0) s++; }
     }
-    $('#summary').innerHTML = `<span class="pill buy">${SI(-1)} 買進 <b class="num">${b}</b> 檔</span>
-      <span class="pill sell">${SI(1)} 賣出 <b class="num">${s}</b> 檔</span>`;
+    $('#summary').innerHTML = `<span class="pill buy">${SI(-1)} 買進 <b class="num">${b}</b></span>
+      <span class="pill sell">${SI(1)} 賣出 <b class="num">${s}</b></span>`;
   }
   function renderTabs() {
     const scanDone = S.scan.state === 'done' || S.scan.state === 'stopped';
@@ -4508,12 +4663,13 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       return;
     }
     const src = IN_GAS ? `Apps Script 網頁版（${esc(S.cfg.sheetName)}）` : S.cfg.tradeSource === 'gas' ? 'Apps Script' : `Google 試算表（${esc(S.cfg.sheetName)}）`;
+    const srcS = IN_GAS ? 'Apps Script 網頁版' : S.cfg.tradeSource === 'gas' ? 'Apps Script' : 'Google Sheet';   // 12/22 使用者：只寫「時間 更新（來源）」，筆數放滑過提示
     const cachedAt = S.tr.at ? `${new Date(S.tr.at).toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric' })} ${clock(S.tr.at)}` : '';
-    if (S.tr.state === 'cached') box.innerHTML = `<span>交易資料：上次讀取（${cachedAt}）・${S.tr.n} 筆</span>`;
+    if (S.tr.state === 'cached') box.innerHTML = `<span title="交易資料 ${S.tr.n} 筆（上次讀取）">${cachedAt} 更新（${srcS}）</span>`;
     else if (S.tr.state === 'loading' && S.tr.cached) box.innerHTML = `<span>交易資料：先顯示上次讀取（${cachedAt}），背景更新中…</span>`;
     else if (S.tr.state === 'loading') box.innerHTML = `<span>讀取交易資料中…（${src}）</span>`;
     else if (S.tr.state === 'error') box.innerHTML = `<span class="errtext">⚠ 交易資料讀取失敗：${esc(S.tr.msg)}${S.tr.cached ? `（目前顯示 ${cachedAt} 的資料）` : ''}</span><button class="btn small" type="button" data-retry-trades>重試</button>`;
-    else if (S.tr.state === 'ok') box.innerHTML = `<span>交易資料：${src}・${S.tr.n} 筆・${clock(S.tr.at)} 讀取</span>`;
+    else if (S.tr.state === 'ok') box.innerHTML = `<span class="tr-at" title="交易資料：${src}・${S.tr.n} 筆">${clock(S.tr.at)} 更新（${srcS}）</span>`;
     else box.innerHTML = '<span>尚未讀取交易資料</span>';
     if (tradeWritable() && S.tr.state !== 'loading' && S.tr.state !== 'none') box.insertAdjacentHTML('beforeend', twBoxHTML());
   }
@@ -4812,7 +4968,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
   function twBoxHTML() {
     const L = S.tw.last;
     return (L ? `<span class="tw-last">已記錄 ${esc(L.code)} ${esc(L.op)} ${twN(L.units)} 股（第 ${L.row} 列）</span><button class="btn small" type="button" data-trade-last>查看／復原</button>` : '')
-      + '<button class="btn small" type="button" data-trade-add>＋ 記一筆交易</button>';
+      + '<button class="btn small tw-add" type="button" data-trade-add title="記一筆交易（寫回試算表最後一筆的下一列）" aria-label="記一筆交易"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z"/><path d="M12 8v8M8 12h8"/></svg>紀錄</button>';
   }
   function twFormHTML(f) {
     const codes = [...new Set([...holdCodes(), ...S.watch, ...pastCodes()])];
@@ -5259,7 +5415,8 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (!r) return '';
     const N = ['A', 'B', 'C', 'D'];
     const cls = v => (isNum(v) ? (v > 0 ? 'up' : v < 0 ? 'down' : '') : '');
-    const row = (label, f, tip) => `<tr><th${tip ? ` title="${esc(tip)}"` : ''}>${label}</th>${N.map(x => `<td class="r">${f(r[x])}</td>`).join('')}</tr>`;
+    // 12/22 使用者：訊號回測照草稿整理（說明收進「說明」、金框面板、年化與持股天數放滑過提示）
+    const row = (label, f, tip, cellTip) => `<tr><th${tip ? ` title="${esc(tip)}"` : ''}>${label}</th>${N.map(x => `<td class="r"${cellTip ? ` title="${esc(cellTip(r[x]))}"` : ''}>${f(r[x])}</td>`).join('')}</tr>`;
     const best = N.filter(x => isNum(r[x].ret)).sort((a, b) => r[b].ret - r[a].ret)[0];
     const pend = N.filter(x => r[x].pending).map(x => `${x} ${r[x].pending === 'buy' ? '買進' : '賣出'}`);
     const tradesTable = x => {
@@ -5270,31 +5427,35 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     };
     return `<details class="bt dmore" data-bt="${esc(code)}"${S.btOpen ? ' open' : ''}><summary>訊號回測</summary>
         ${btcHTML(code)}
-        <details class="bt-basic"${S.btBasic ? ' open' : ''}><summary>四種基本方式比較（A 全進全出／B 分批／C 買進持有／D 定期定額）</summary>
-        <p class="muted bt-rule">${r.start}～${r.end}（${r.jump ? `${r.jump} 有股本變動（分割或減資，價格前後不能比），從那天起算` : r.cut ? '跟上方期間切換同一天起' : '從總分有門檻的第一天起'}）；${S.cfg.mode === 'full' ? '<span class="eps-warn">門檻用整段期間算（含之後的日子），買賣點是事後看的，結果偏樂觀</span>；' : ''}成交價＝訊號隔天的加權均價，定期定額用當天均價；手續費 0.1425%（無折扣）、證交稅 ${(r.tax * 100).toFixed(1)}%；
-          報酬率＝損益 ÷ 最高資金占用（最多要準備的錢）；期末持股以最後收盤扣掉賣出費用估值。</p>
-        <div class="bt-opts">
-          <label class="field">每份金額<input type="number" min="10000" step="10000" value="${S.bt.lot}" data-bt-opt="lot"></label>
-          <label class="field">定期定額（每月）<input type="number" min="1000" step="1000" value="${S.bt.dca}" data-bt-opt="dca"></label>
-        </div>
-        <div class="indtable-box"><table class="ind bt-sum"><thead><tr><th></th>${N.map(x => `<th class="r${x === best ? ' best' : ''}">${BT_NAMES[x]}${x === best ? ' ★' : ''}</th>`).join('')}</tr></thead><tbody>
-          ${row('報酬率', x => `<b class="${cls(x.ret)}">${btPct(x.ret)}</b>`, '損益 ÷ 最高資金占用')}
-          ${row('年化', x => btPct(x.ann), '從第一筆成交到最後一天；不滿半年不算')}
-          ${row('損益', x => `<span class="${cls(x.end)}">${btMoneyT(x.end)}</span>`, '已實現＋期末持股估值 − 投入')}
-          ${row('最高資金占用', x => btMoneyT(x.peakOut))}
-          ${row('最大回落', x => (isNum(x.mdd) ? btPct(-x.mdd) : '—'), '帳戶總值（最高資金占用＋累計損益）從前高最多跌幾 %')}
-          ${row('買／賣次數', x => `${x.buys}／${x.sells}`)}
-          ${row('賣出獲利比例', x => (x.sells ? `${Math.round(x.wins / x.sells * 100)}% （${x.wins}／${x.sells}）` : '—'), '每次賣出和平均成本比，賺錢的次數')}
-          ${row('持股天數比例', x => Math.round(x.exposure * 100) + '%')}
-          ${row('期末持股', x => (x.shares ? `${x.shares.toLocaleString('zh-TW')} 股 ${btMoneyT(x.value)}` : '空手'))}
-        </tbody></table></div>
-        ${pend.length ? `<p class="muted bt-rule">今天的訊號要明天以均價成交，還沒計入：${pend.join('、')}</p>` : ''}
-        <div class="charts btchart" data-btchart="${esc(code)}">
-          <div class="legend">${N.map(x => `<span class="k-bt${x}"><i></i>${BT_NAMES[x]}</span>`).join('')}<span class="muted">累計損益</span></div>
-          <div class="cbox" data-c="bt"></div>
-          <div class="tip" hidden></div>
-        </div>
-        <details class="rk-more"><summary>A、B 交易明細</summary>${tradesTable('A')}${tradesTable('B')}</details>
+        <details class="bt-basic"${S.btBasic ? ' open' : ''}><summary>四種基本方式比較</summary>
+        <section class="btp">
+          <div class="btp-h"><h4>A～D 比較</h4><span class="btp-sub">全進全出／分批買賣／買進持有／定期定額</span></div>
+          <div class="btp-ctrl c2 bt-opts">
+            <label class="field">每份金額<input type="number" min="10000" step="10000" value="${S.bt.lot}" data-bt-opt="lot"></label>
+            <label class="field">定期定額（每月）<input type="number" min="1000" step="1000" value="${S.bt.dca}" data-bt-opt="dca"></label>
+          </div>
+          <div class="indtable-box"><table class="ind bt-sum"><thead><tr><th></th>${N.map(x => `<th class="r${x === best ? ' best' : ''}">${BT_NAMES[x]}${x === best ? ' ★' : ''}</th>`).join('')}</tr></thead><tbody>
+            ${row('報酬率', x => `<b class="${cls(x.ret)}">${btPct(x.ret)}</b>`, '損益 ÷ 最高資金占用', x => `年化 ${btPct(x.ann)}（從第一筆成交起算，不滿半年不算）・持股天數 ${Math.round(x.exposure * 100)}%`)}
+            ${row('損益', x => `<span class="${cls(x.end)}">${btMoneyT(x.end)}</span>`, '已實現＋期末持股估值 − 投入')}
+            ${row('最高資金占用', x => btMoneyT(x.peakOut))}
+            ${row('最大回落', x => (isNum(x.mdd) ? btPct(-x.mdd) : '—'), '帳戶總值（最高資金占用＋累計損益）從前高最多跌幾 %')}
+            ${row('買／賣・獲利比例', x => `${x.buys}／${x.sells}・${x.sells ? Math.round(x.wins / x.sells * 100) + '%' : '—'}`, '獲利比例＝每次賣出和平均成本比，賺錢的次數比例', x => (x.sells ? `賣出獲利 ${x.wins}／${x.sells} 次` : '沒有賣出'))}
+            ${row('期末持股', x => (x.shares ? `${x.shares.toLocaleString('zh-TW')} 股 ${btMoneyT(x.value)}` : '空手'))}
+          </tbody></table></div>
+          ${pend.length ? `<p class="bt-note">今天的訊號明天以均價成交，還沒計入：${pend.join('、')}</p>` : ''}
+          <div class="charts btchart" data-btchart="${esc(code)}">
+            <div class="legend">${N.map(x => `<span class="k-bt${x}"><i></i>${BT_NAMES[x]}</span>`).join('')}<span class="muted">累計損益</span></div>
+            <div class="cbox" data-c="bt"></div>
+            <div class="tip" hidden></div>
+          </div>
+          <details class="dsec-desc bt-help" data-desc="btbasic"${descOpen.btbasic ? ' open' : ''}><summary>說明</summary><ul class="bt-rule">
+            <li>${r.start}～${r.end}（${r.jump ? `${r.jump} 有股本變動（分割或減資，價格前後不能比），從那天起算` : r.cut ? '跟上方期間切換同一天起' : '從總分有門檻的第一天起'}）。${S.cfg.mode === 'full' ? '<span class="eps-warn">門檻用整段期間算（含之後的日子），買賣點是事後看的，結果偏樂觀。</span>' : ''}</li>
+            <li>成交價＝訊號隔天的加權均價，定期定額用當天均價；手續費 0.1425%（無折扣）、證交稅 ${(r.tax * 100).toFixed(1)}%。</li>
+            <li>報酬率＝損益 ÷ 最高資金占用（最多要準備的錢）；期末持股以最後收盤扣掉賣出費用估值。</li>
+            <li>年化、持股天數比例放在報酬率的滑過提示。</li>
+          </ul></details>
+          <details class="rk-more"><summary>A、B 交易明細</summary>${tradesTable('A')}${tradesTable('B')}</details>
+        </section>
         </details>
       </details>`;
   }
@@ -5357,71 +5518,103 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     const opt = (rules, sel) => Object.keys(rules).map(k => `<option value="${k}"${+k === sel ? ' selected' : ''}>${k}. ${rules[k]}</option>`).join('');
     const param = (side, rule) => {
       const pk = side + 'P', kk = side + 'K';
-      if (rule === 3 || rule === 5) return `<label class="field btc-param">p<input type="number" min="1" max="500" step="1" value="${o[pk]}" data-btc-opt="${pk}">%</label>`;
-      if (rule === 4 || rule === 6) return `<label class="field btc-param">k<input type="number" min="0.1" max="50" step="0.1" value="${o[kk]}" data-btc-opt="${kk}">倍</label>`;
+      if (rule === 3 || rule === 5) return `<label class="btc-param" title="p（%）">p<input type="number" min="1" max="500" step="1" value="${o[pk]}" data-btc-opt="${pk}" aria-label="p（%）">%</label>`;
+      if (rule === 4 || rule === 6) return `<label class="btc-param" title="k（倍）">k<input type="number" min="0.1" max="50" step="0.1" value="${o[kk]}" data-btc-opt="${kk}" aria-label="k（倍）">倍</label>`;
       return '';
     };
-    const card = (label, val, sub, c) => `<div class="btc-m"><div class="k">${label}</div><div class="v ${c || ''}">${val}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+    // 主磚 4 個（置中）＋清單 6 項；清單項目也帶 btc-m（舊檢查用 .btc-m 找「平均買入」）
+    const tile = (label, val, sub, c) => `<div class="btc-m bt-tile"><div class="k">${label}</div><div class="v ${c || ''}">${val}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+    const kv = (label, val, sub) => `<div class="btc-m bt-kv"><span class="k">${label}</span><b>${val}${sub ? `<i>${sub}</i>` : ''}</b></div>`;
+    const capOver = r.peakOut > BTC_CAP * o.lot;
     const best = btcBest[code] && btcBest[code].key === btcBestKey(code) ? btcBest[code].rows : null;
     let bestHTML = '';
     if (best) {
       const cap = BTC_CAP * o.lot, v = S.btcView, sorter = BTC_SORTS[v.sort] || BTC_SORTS.safe;
       const ok = best.filter(x => x.peak <= cap), over = best.length - ok.length;
-      const rows = ok.filter(x => !(v.mode in BTC_MODES) || v.mode === 'all' || x.m === v.mode).sort(sorter[1]);
+      const rows = ok.filter(x => !(v.mode in BTC_MODES) || v.mode === 'all' || x.m === v.mode).sort(sorter[1]).slice(0, 10);
       const vsel = (key, opts) => `<select data-btc-view="${key}">${Object.keys(opts).map(k => `<option value="${k}"${k === v[key] ? ' selected' : ''}>${Array.isArray(opts[k]) ? opts[k][0] : opts[k]}</option>`).join('')}</select>`;
-      bestHTML = `<div class="btc-best"><h5>最佳組合（${best.length} 種組合${over ? `，${over} 種最高投入超過 ${BTC_CAP} 份不推薦` : ''}；每份金額、${S.btcView.scan ? '' : `p、k、營利門檻 ${o.profitPct}%、`}帳面營利時${o.noProfitBuy ? '不' : '照樣'}買入 用目前的設定）</h5>
-        <div class="btc-view"><label class="field">排序${vsel('sort', BTC_SORTS)}</label><label class="field">賣出時機${vsel('mode', BTC_MODES)}</label></div>
-        ${rows.length ? `<div class="indtable-box"><table class="ind btc-best-t"><thead><tr><th>#</th><th>買入規則</th><th>賣出時機</th><th>賣出方式</th><th>虧損不賣</th><th class="r">報酬率</th><th class="r">最深虧損</th><th class="r">虧損天數</th><th class="r">報酬÷虧損</th><th class="r">最高投入</th><th class="r">出清</th><th class="r">買／賣</th><th></th></tr></thead><tbody>
-        ${rows.slice(0, 10).map((x, i) => { const sf = btcSafe(x); return `<tr${x.key === btcCurKey() ? ' class="cur"' : ''}><td>${i + 1}</td><td>${x.b}. ${BUY_RULES[x.b]}${btcParam(x.b, x.bp, x.bk)}</td><td>${sellModeName(x.m, x.pct)}</td><td>${x.s}. ${sellRuleName(x.s, x.m)}${btcParam(x.s, x.sp, x.sk)}</td><td>${x.m === 'profit' ? '—' : x.nl ? '✔' : ''}</td>
-          <td class="r ${cls(x.ret)}">${btPct(x.ret)}</td><td class="r ${cls(x.wp)}" title="${esc(btMoney(x.worst))}">${btPct(x.wp)}</td><td class="r">${isNum(x.ld) ? Math.round(x.ld * 100) + '%' : '—'}</td><td class="r">${sf === null ? '—' : sf.toFixed(1) + ' 倍'}</td>
-          <td class="r">${btMoneyT(x.peak)}</td><td class="r">${x.cl} 次</td><td class="r">${x.buys}／${x.sells}</td>
+      const cur = btcCurKey();
+      const combo = x => `<div class="combo"><span><span class="chip b">買</span>${x.b}. ${BUY_RULES[x.b]}${btcParam(x.b, x.bp, x.bk)}</span>
+          <em><span class="chip s">賣</span>${sellModeName(x.m, x.pct)}・${x.s}. ${sellRuleName(x.s, x.m)}${btcParam(x.s, x.sp, x.sk)}${x.m !== 'profit' && x.nl ? '・虧損不賣' : ''}</em></div>`;
+      const tip = x => `最深虧損 ${btMoney(x.worst)}・虧損天數 ${isNum(x.ld) ? Math.round(x.ld * 100) + '%' : '—'}・出清 ${x.cl} 次`;
+      const rk = (i, isCur) => `<span class="rk-no${i === 0 ? ' g1' : ''}${isCur ? ' cur' : ''}"><span>${i + 1}</span></span>`;
+      bestHTML = `<div class="btc-best"><h5 class="btp-sub">${best.length} 種組合${over ? `・${over} 種最高投入超過 ${BTC_CAP} 份不列入` : ''}</h5>
+        <div class="btp-ctrl c2 right"><label class="field">排序${vsel('sort', BTC_SORTS)}</label><label class="field">賣出時機${vsel('mode', BTC_MODES)}</label></div>
+        ${rows.length ? `<div class="indtable-box btc-best-box"><table class="ind btc-best-t"><thead><tr><th>#</th><th>組合</th><th class="r">報酬率</th><th class="r">最深虧損</th><th class="r">報酬÷虧損</th><th class="r">最高投入</th><th class="r">買／賣</th><th></th></tr></thead><tbody>
+        ${rows.map((x, i) => { const sf = btcSafe(x); return `<tr${x.key === cur ? ' class="cur"' : ''} title="${esc(tip(x))}"><td>${rk(i, x.key === cur)}</td><td>${combo(x)}</td>
+          <td class="r ${cls(x.ret)}">${btPct(x.ret)}</td><td class="r ${cls(x.wp)}">${btPct(x.wp)}</td><td class="r">${sf === null ? '—' : sf.toFixed(1) + ' 倍'}</td>
+          <td class="r">${btMoneyT(x.peak)}</td><td class="r">${x.buys}／${x.sells}</td>
           <td><button type="button" class="btn sm" data-btc-apply="${x.key}">套用</button></td></tr>`; }).join('')}
-        </tbody></table></div>` : '<p class="muted">沒有符合條件的組合。</p>'}
-        <p class="muted bt-rule">最高投入超過 ${BTC_CAP} 份（${btMoney(cap)}）的組合不列入。最深虧損＝累計營利（含未實現）最低那天 ÷ 最高投入；虧損天數＝持有以來累計營利為負的天數比例；
-          穩健排序＝報酬率 ÷ 最深虧損（不到 ${BTC_FLOOR * 100}% 以 ${BTC_FLOOR * 100}% 計，避免幾乎沒交易的組合排第一；虧錢的組合排最後）。</p>
-        <p class="muted bt-rule">兩種賣出時機別只比報酬率：帳面營利模式達標就出清、再等買進訊號重新進場，報酬上限較低但通常虧得較淺；賣出訊號模式抱得久，碰到大多頭報酬會高，但要撐過較深、較久的帳面虧損。
-          這些都只代表這一檔、這段期間的歷史，挑出來的組合可能只是「剛好適合過去」。</p></div>`;
+        </tbody></table></div>
+        <div class="btc-cards">${rows.map((x, i) => `<div class="btc-card${x.key === cur ? ' cur' : ''}" title="${esc(tip(x))}"><div class="row1">${rk(i, x.key === cur)}${combo(x)}<button type="button" class="btn sm" data-btc-apply="${x.key}">套用</button></div>
+          <div class="m3"><div><span>報酬率</span><b class="${cls(x.ret)}">${btPct(x.ret)}</b></div><div><span>最深虧損</span><b class="${cls(x.wp)}">${btPct(x.wp)}</b></div><div><span>最高投入</span><b>${btMoneyT(x.peak)}</b></div></div></div>`).join('')}</div>`
+        : '<p class="muted">沒有符合條件的組合。</p>'}
+        <details class="dsec-desc bt-help" data-desc="btbest"${descOpen.btbest ? ' open' : ''}><summary>說明</summary><ul>
+          <li>只列前 10 名；每份金額、${S.btcView.scan ? '' : `p、k、營利門檻 ${o.profitPct}%、`}帳面營利時${o.noProfitBuy ? '不' : '照樣'}買入，用目前的設定。最深虧損金額、虧損天數、出清次數放在滑過提示。</li>
+          <li>最高投入超過 ${BTC_CAP} 份（${btMoney(cap)}）的組合不列入。最深虧損＝累計營利（含未實現）最低那天 ÷ 最高投入；虧損天數＝持有以來累計營利為負的天數比例。</li>
+          <li>穩健排序＝報酬率 ÷ 最深虧損（不到 ${BTC_FLOOR * 100}% 以 ${BTC_FLOOR * 100}% 計，避免幾乎沒交易的組合排第一；虧錢的組合排最後）。</li>
+          <li>帳面營利模式達標就出清、再等買進訊號重新進場，報酬上限較低但通常虧得較淺；賣出訊號模式抱得久，碰到大多頭報酬會高，但要撐過較深、較久的帳面虧損。</li>
+          <li>結果只代表這一檔、這段期間的歷史，第一名可能只是「剛好適合過去」，請看下方 walk-forward 驗證。</li>
+        </ul></details></div>`;
     }
     const tr = r.trades;
-    return `<section class="btc">
-        <h4>自訂策略</h4>
-        <div class="btc-ctrl">
-          <label class="field">每份金額（最低交易金額）<input type="number" min="1000" step="1000" value="${o.lot}" data-btc-opt="lot"></label>
-          <div class="btc-rule"><label class="field">買進訊號（已持有時）<select data-btc-opt="buyRule">${opt(BUY_RULES, o.buyRule)}</select></label>${param('buy', o.buyRule)}</div>
-          <div class="btc-rule"><label class="field">賣出時機<select data-btc-opt="sellMode"><option value="signal"${o.sellMode !== 'profit' ? ' selected' : ''}>出現賣出訊號</option><option value="profit"${o.sellMode === 'profit' ? ' selected' : ''}>帳面營利達標（不看賣出訊號）</option></select></label>${
-            o.sellMode === 'profit' ? `<label class="field btc-param">≥<input type="number" min="0.1" max="500" step="0.5" value="${o.profitPct}" data-btc-opt="profitPct">%</label>` : ''}</div>
-          <div class="btc-rule"><label class="field">賣出方式<select data-btc-opt="sellRule">${Object.keys(SELL_RULES).map(k => `<option value="${k}"${+k === o.sellRule ? ' selected' : ''}>${k}. ${sellRuleName(+k, o.sellMode)}</option>`).join('')}</select></label>${param('sell', o.sellRule)}</div>
-          <label class="check"><input type="checkbox" data-btc-opt="noProfitBuy"${o.noProfitBuy ? ' checked' : ''}><span>帳面營利時不買入</span></label>
-          ${o.sellMode === 'profit' ? '' : `<label class="check"><input type="checkbox" data-btc-opt="noLossSell"${o.noLossSell ? ' checked' : ''}><span>帳面虧損時不賣出</span></label>`}
-          <button type="button" class="btn" data-btc-best="${esc(code)}">找最佳組合</button>
-          <label class="check"><input type="checkbox" data-btc-scan${S.btcView.scan ? ' checked' : ''}><span>也掃描 p、k、營利門檻（980 種，較慢）</span></label>
-        </div>
-        <p class="muted bt-rule">${r.start}～${r.end}${r.jump ? `（${r.jump} 有股本變動，從那天起算）` : r.cut ? '（跟上方期間切換同一天起）' : ''}；${S.cfg.mode === 'full' ? '<span class="eps-warn">門檻用整段期間算（含之後的日子），買賣點是事後看的，結果偏樂觀</span>；' : ''}空手時的買進訊號一律買 1 份；股數向上取整，金額不足一份補到一份；
-          賣出金額不足一份或超過持股就全部賣出；帳面損益＝當天收盤 ÷ 平均成本 − 1${o.noProfitBuy ? '；有持股且帳面營利時略過買進訊號' : ''}${o.sellMode === 'profit' ? `；每天收盤帳面營利 ≥ ${o.profitPct}% 就賣（不看賣出訊號，達標當天不買）` : ''}；成交價、費用同下方 A～D。</p>
-        <div class="btc-ms">
-          ${card('報酬率（÷最高投入）', btPct(r.ret), isNum(ir) ? `大盤同期 ${btPct(ir)}${isNum(r.ret) ? `・${r.ret >= ir ? '贏' : '輸'} ${btPct(Math.abs(r.ret - ir)).replace('+', '')}` : ''}` : '大盤同期：讀取中…', cls(r.ret))}
-          ${card('累計營利', btMoneyT(r.endPnl), `已實現 ${btMoneyT(r.realized)}`, cls(r.endPnl))}
-          ${card('最高投入（套牢）', btMoneyT(r.peakOut), r.peakOut > BTC_CAP * o.lot ? `超過 ${BTC_CAP} 份（${btMoneyT(BTC_CAP * o.lot)}），不推薦` : `累計買進 − 累計賣出 的最高點・${(r.peakOut / o.lot).toFixed(1)} 份`, r.peakOut > BTC_CAP * o.lot ? 'warn' : '')}
-          ${card('最深虧損（÷最高投入）', btPct(r.worstPct), `${r.worst < 0 ? `${btMoneyT(r.worst)}・${r.worstAt}` : '從沒虧過'}・虧損天數 ${isNum(r.lossDays) ? Math.round(r.lossDays * 100) + '%' : '—'}`, r.worst < 0 ? 'down' : '')}
-          ${card('平均買入成本／股', isNum(r.avgBuy) ? fmtPrice(+r.avgBuy.toFixed(2)) : '—', `${r.buys} 次買進（含手續費）${o.noProfitBuy ? `・帳面營利略過 ${r.heldBuys} 次` : ''}`)}
-          ${card('平均賣出／股', isNum(r.avgSell) ? fmtPrice(+r.avgSell.toFixed(2)) : '—', `${r.sells} 次賣出（扣手續費與稅）`)}
-          ${card('年化／最大回落', `${btPct(r.ann)}／${isNum(r.mdd) ? btPct(-r.mdd) : '—'}`, '')}
-          ${card('期末持股', r.shares ? `${r.shares.toLocaleString('zh-TW')} 股` : '空手', `${r.shares ? `市值 ${btMoneyT(r.value)}・` : ''}最多 ${r.maxSh.toLocaleString('zh-TW')} 股・出清 ${r.clears} 次`)}
-        </div>
-        ${r.pending ? `<p class="muted bt-rule">今天的${r.pending === 'buy' ? '買進' : '賣出'}訊號要明天以均價成交，還沒計入。</p>` : ''}
-        <div class="charts btc-charts" data-btc="${esc(code)}">
-          <div class="legend"><span class="k-close"><i></i>收盤</span><span class="k-avgb"><i></i>平均買入成本</span><span class="k-avgs"><i></i>平均賣出</span><span class="k-buy">▲ 買</span><span class="k-sell">▼ 賣</span></div>
-          <div class="cbox" data-c="px"></div>
-          <div class="cgap" aria-hidden="true"></div>
-          <div class="legend"><span class="k-inv"><i></i>投入中資金</span><span class="k-pnl"><i></i>累計營利</span></div>
-          <div class="cbox" data-c="money"></div>
-          <div class="tip" hidden></div>
-        </div>
-        ${bestHTML}
+    return `<div class="btc">
+        <details class="dsec-desc bt-help" data-desc="btc"${descOpen.btc ? ' open' : ''}><summary>說明</summary><ul class="bt-rule">
+          <li>${r.start}～${r.end}${r.jump ? `（${r.jump} 有股本變動，從那天起算）` : r.cut ? '（跟上方期間切換同一天起）' : ''}。${S.cfg.mode === 'full' ? '<span class="eps-warn">門檻用整段期間算（含之後的日子），買賣點是事後看的，結果偏樂觀。</span>' : ''}</li>
+          <li>成交價＝訊號隔天的加權均價；手續費 0.1425%（無折扣）、證交稅 ${isETF(code) ? '0.1' : '0.3'}%。</li>
+          <li>空手時的買進訊號一律買 1 份；股數向上取整，金額不足一份補到一份。</li>
+          <li>賣出金額不足一份，或超過持股時，就全部賣出。</li>
+          <li>帳面損益＝當天收盤 ÷ 平均成本 − 1${o.noProfitBuy ? '；有持股且帳面營利時略過買進訊號' : ''}${o.sellMode === 'profit' ? `；每天收盤帳面營利 ≥ ${o.profitPct}% 就賣（不看賣出訊號，達標當天不買）` : ''}。</li>
+          <li>報酬率＝累計營利 ÷ 最高投入（最多要準備的錢）；最高投入＝累計買進 − 累計賣出的最高點。</li>
+        </ul></details>
+        <section class="btp btc-main">
+          <div class="btp-h"><h4>自訂策略</h4></div>
+          <div class="btp-ctrl c4">
+            <label class="field">每份金額<input type="number" min="1000" step="1000" value="${o.lot}" data-btc-opt="lot" title="最低交易金額"></label>
+            <div class="field"><span>買進（已持有時）</span><div class="pair"><select data-btc-opt="buyRule" aria-label="買進訊號（已持有時）">${opt(BUY_RULES, o.buyRule)}</select>${param('buy', o.buyRule)}</div></div>
+            <div class="field"><span>賣出時機</span><div class="pair"><select data-btc-opt="sellMode" aria-label="賣出時機"><option value="signal"${o.sellMode !== 'profit' ? ' selected' : ''}>出現賣出訊號</option><option value="profit"${o.sellMode === 'profit' ? ' selected' : ''}>帳面營利達標</option></select>${
+              o.sellMode === 'profit' ? `<label class="btc-param" title="帳面營利門檻（%）">≥<input type="number" min="0.1" max="500" step="0.5" value="${o.profitPct}" data-btc-opt="profitPct" aria-label="帳面營利門檻（%）">%</label>` : ''}</div></div>
+            <div class="field"><span>賣出方式</span><div class="pair"><select data-btc-opt="sellRule" aria-label="賣出方式">${Object.keys(SELL_RULES).map(k => `<option value="${k}"${+k === o.sellRule ? ' selected' : ''}>${k}. ${sellRuleName(+k, o.sellMode)}</option>`).join('')}</select>${param('sell', o.sellRule)}</div></div>
+          </div>
+          <div class="btp-sws">
+            <label class="check sw"><input type="checkbox" role="switch" data-btc-opt="noProfitBuy"${o.noProfitBuy ? ' checked' : ''}><span>帳面營利時不買入</span></label>
+            ${o.sellMode === 'profit' ? '' : `<label class="check sw"><input type="checkbox" role="switch" data-btc-opt="noLossSell"${o.noLossSell ? ' checked' : ''}><span>帳面虧損時不賣出</span></label>`}
+          </div>
+          <div class="btp-sep"></div>
+          <div class="bt-tiles">
+            ${tile('報酬率', btPct(r.ret), isNum(ir) ? `大盤 ${btPct(ir)}${isNum(r.ret) ? `・${r.ret >= ir ? '贏' : '輸'} ${btPct(Math.abs(r.ret - ir)).replace('+', '')}` : ''}` : '大盤讀取中…', cls(r.ret))}
+            ${tile('累計營利', btMoneyT(r.endPnl), `已實現 ${btMoneyT(r.realized)}`, cls(r.endPnl))}
+            ${tile('最高投入', btMoneyT(r.peakOut), capOver ? `超過 ${BTC_CAP} 份，不推薦` : `${(r.peakOut / o.lot).toFixed(1)} 份`, capOver ? 'warn' : '')}
+            ${tile('最深虧損', btPct(r.worstPct), `${r.worst < 0 ? `${String(r.worstAt || "").slice(5).replace('-', '/')}・` : '從沒虧過・'}虧損天數 ${isNum(r.lossDays) ? Math.round(r.lossDays * 100) + '%' : '—'}`, r.worst < 0 ? 'down' : '')}
+          </div>
+          <div class="bt-kvs num">
+            ${kv('平均買入', isNum(r.avgBuy) ? fmtPrice(+r.avgBuy.toFixed(2)) : '—', `${r.buys} 次`)}
+            ${kv('平均賣出', isNum(r.avgSell) ? fmtPrice(+r.avgSell.toFixed(2)) : '—', `${r.sells} 次`)}
+            ${kv('年化／最大回落', `${btPct(r.ann)}／${isNum(r.mdd) ? btPct(-r.mdd) : '—'}`)}
+            ${kv('期末持股', r.shares ? `${r.shares.toLocaleString('zh-TW')} 股` : '空手', r.shares ? `市值 ${btMoneyT(r.value)}` : '')}
+            ${kv('最多持股', `${r.maxSh.toLocaleString('zh-TW')} 股`)}
+            ${kv('出清／略過買進', `${r.clears} 次／${o.noProfitBuy ? r.heldBuys + ' 次' : '—'}`)}
+          </div>
+          ${r.pending ? `<p class="bt-note">今天的${r.pending === 'buy' ? '買進' : '賣出'}訊號明天以均價成交，還沒計入</p>` : ''}
+          <div class="charts btc-charts" data-btc="${esc(code)}">
+            <div class="legend"><span class="k-close"><i></i>收盤</span><span class="k-avgb"><i></i>平均買入成本</span><span class="k-avgs"><i></i>平均賣出</span><span class="k-buy">▲ 買</span><span class="k-sell">▼ 賣</span></div>
+            <div class="cbox" data-c="px"></div>
+            <div class="cgap" aria-hidden="true"></div>
+            <div class="legend"><span class="k-inv"><i></i>投入中資金</span><span class="k-pnl"><i></i>累計營利</span></div>
+            <div class="cbox" data-c="money"></div>
+            <div class="tip" hidden></div>
+          </div>
+          <details class="rk-more"><summary>交易明細（${tr.length}）</summary>${tr.length ? `<div class="indtable-box"><table class="ind bt-trades"><thead><tr><th>日期</th><th>買賣</th><th>依據</th><th class="r">股數</th><th class="r">成交價</th><th class="r">金額</th><th class="r">已實現</th></tr></thead><tbody>${
+            tr.slice().reverse().map(t => `<tr><td>${t.d}</td><td class="sigtxt ${t.side === 'buy' ? 'buy' : 'sell'}">${t.side === 'buy' ? '買進' : t.all ? '全部賣出' : '賣出'}</td><td>${esc(t.why || '')}</td><td class="r">${t.sh.toLocaleString('zh-TW')}</td><td class="r">${fmtPrice(+t.p.toFixed(2))}</td><td class="r">${btMoney(t.amt)}</td><td class="r ${t.side === 'sell' ? cls(t.r) : ''}">${t.side === 'sell' ? btMoney(t.r) : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">沒有交易</p>'}</details>
+        </section>
+        <section class="btp btc-bestp">
+          <div class="btp-h"><h4>最佳組合</h4>
+            <div class="btp-right"><label class="check sw"><input type="checkbox" role="switch" data-btc-scan${S.btcView.scan ? ' checked' : ''}><span title="也掃描 p、k、營利門檻（980 種，較慢）">也掃描 p、k、門檻</span></label>
+              <button type="button" class="btn primary" data-btc-best="${esc(code)}">找最佳組合</button></div></div>
+          ${bestHTML}
+        </section>
         ${btcWfHTML(code)}
-        <details class="rk-more"><summary>交易明細（${tr.length}）</summary>${tr.length ? `<div class="indtable-box"><table class="ind bt-trades"><thead><tr><th>日期</th><th>買賣</th><th>依據</th><th class="r">股數</th><th class="r">成交價</th><th class="r">金額</th><th class="r">已實現</th></tr></thead><tbody>${
-          tr.slice().reverse().map(t => `<tr><td>${t.d}</td><td class="sigtxt ${t.side === 'buy' ? 'buy' : 'sell'}">${t.side === 'buy' ? '買進' : t.all ? '全部賣出' : '賣出'}</td><td>${esc(t.why || '')}</td><td class="r">${t.sh.toLocaleString('zh-TW')}</td><td class="r">${fmtPrice(+t.p.toFixed(2))}</td><td class="r">${btMoney(t.amt)}</td><td class="r ${t.side === 'sell' ? cls(t.r) : ''}">${t.side === 'sell' ? btMoney(t.r) : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">沒有交易</p>'}</details>
-      </section>`;
+      </div>`;
   }
   // 最佳組合的快取 key：規則本身不算（每種都會試）；有掃描時 p、k、營利門檻也不算，套用某一列後表格不會消失
   const btcBestKey = code => btcKey(code, Object.assign({}, S.btc, { buyRule: 0, sellRule: 0, noLossSell: null, sellMode: null, scan: !!S.btcView.scan },
@@ -5813,41 +6006,47 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (w && !w.folds.length) body = `<p class="muted">歷史資料不夠：至少要 ${v.wfTrain + Math.min(v.wfTest, 20)} 個有門檻的交易日。</p>`;
     else if (w) {
       const s = w.sum, row = (name, x, note) => (x ? `<tr><td>${name}${note ? `<br><span class="muted">${note}</span>` : ''}</td><td class="r">${pc(x.mean)}</td><td class="r">${pc(x.median)}</td><td class="r">${x.wins}／${x.n}</td><td class="r">${pc(x.worst)}</td>
-        <td class="r">${isNum(x.pnl) ? `<span class="${cls(x.pnl)}">${btMoneyT(x.pnl)}</span>` : '—'}</td><td class="r">${isNum(x.cap) ? btMoneyT(x.cap) : '—'}</td></tr>` : '');
+        <td class="r">${isNum(x.cap) ? btMoneyT(x.cap) : '—'}</td></tr>` : '');
       const pct = s.pct, pickMean = s.pick ? s.pick.mean : null;
       const kind = pct === null ? 'none' : pct <= 0.35 && pickMean > s.median.mean ? 'good' : pct >= 0.65 ? 'bad' : 'mid';
+      // 結論＝[一句話, 補充]；12/22 使用者：百分位大字＋量尺，結論放旁邊
       const verdict = {
-        none: '每一段的訓練期都沒有可選的組合（沒有交易，或最高投入都超過上限）。',
-        good: '延續性不錯：訓練期最好的組合，到了驗證期大多也排在前段，「找最佳組合」有參考價值；仍要看賺錢段數和最差一段，不要只看平均。',
-        mid: '和隨便挑差不多：訓練期最好的組合，到了驗證期沒有明顯比較好，最佳組合多半只是剛好適合過去。選規則時以穩健、好執行為主，不要追第一名。',
-        bad: '反效果：訓練期最好的組合，到了驗證期反而排在後段（過度擬合）。不要直接套用「找最佳組合」的第一名。'
+        none: ['沒有可選的組合。', '每一段的訓練期都沒有可選的組合（沒有交易，或最高投入都超過上限）。'],
+        good: ['延續性不錯。', '訓練期最好的組合，到了驗證期大多也排在前段，「找最佳組合」有參考價值；仍要看賺錢段數和最差一段，不要只看平均。'],
+        mid: ['和隨便挑差不多。', '訓練期最好的組合，到了驗證期沒有明顯比較好，最佳組合多半只是剛好適合過去。選規則時以穩健、好執行為主，不要追第一名。'],
+        bad: ['反效果（過度擬合）。', '訓練期最好的組合，到了驗證期反而排在後段。不要直接套用「找最佳組合」的第一名。']
       }[kind];
       const hk = w.hindsight ? btcByKey(w.hindsight.key) : null;
       const gap = s.hind && s.pick ? s.hind.mean - s.pick.mean : null;
-      body = `<div class="verdict" data-wf-kind="${kind}"><b>${pct === null ? '' : `挑出的組合在驗證期平均落在第 ${Math.round(pct * 100)} 百分位（0＝最好、100＝最差，隨便挑約 50）。`}</b>${verdict}
-          ${isNum(gap) ? `<br>事後最佳（整段一起挑）平均每段 ${btPct(s.hind.mean)}，walk-forward ${btPct(s.pick.mean)}${Math.abs(gap) < 0.005 ? '，差距很小。' : `，差 ${btPct(gap).replace('+', '')}：這段差距就是「事後看」多出來的樂觀。`}` : ''}</div>
-        <div class="indtable-box"><table class="ind wf-sum"><thead><tr><th>做法（共 ${w.folds.length} 段，每段 ${w.test} 日）</th><th class="r">平均每段</th><th class="r">中位數</th><th class="r">賺錢段數</th><th class="r">最差一段</th><th class="r">累計營利</th><th class="r">所需資金</th></tr></thead><tbody>
-          ${row('walk-forward：每段用前 ' + w.train + ' 日挑最佳', s.pick, s.noPick ? `${s.noPick} 段沒有可選的組合，不計` : '')}
+      const big = pct === null ? '' : `<div class="vbig"><b>第 ${Math.round(pct * 100)}</b><span>百分位</span>
+          <div class="gauge" title="挑出的組合在驗證期平均落在第 ${Math.round(pct * 100)} 百分位（0＝最好、100＝最差，隨便挑約 50）"><i style="left:${Math.max(0, Math.min(100, pct * 100)).toFixed(1)}%"></i></div><div class="gauge-l"><span>0 最好</span><span>50</span><span>最差</span></div></div>`;
+      body = `<div class="verdict" data-wf-kind="${kind}">${big}<p><b>${verdict[0]}</b>${verdict[1]}
+          ${isNum(gap) ? `<br><span class="muted">事後最佳（整段一起挑）平均每段 ${btPct(s.hind.mean)}，walk-forward ${btPct(s.pick.mean)}${Math.abs(gap) < 0.005 ? '，差距很小。' : `，差 ${btPct(gap).replace('+', '')}：這段差距就是「事後看」多出來的樂觀。`}</span>` : ''}</p></div>
+        <div class="indtable-box"><table class="ind wf-sum"><thead><tr><th>做法（${w.folds.length} 段 × ${w.test} 日）</th><th class="r">平均每段</th><th class="r">中位數</th><th class="r">賺錢段數</th><th class="r">最差一段</th><th class="r">所需資金</th></tr></thead><tbody>
+          ${row('walk-forward（前 ' + w.train + ' 日挑最佳）', s.pick, s.noPick ? `${s.noPick} 段沒有可選的組合，不計` : '')}
           ${row('固定用目前的設定', s.fixed, esc(btcLabel(btcByKey(btcCurKey()))))}
-          ${row('所有組合的中位數（隨便挑）', s.median)}
+          ${row('所有組合中位數（隨便挑）', s.median)}
           ${row('買進持有（每段第一天買）', s.bh)}
           ${row('事後最佳（整段一起挑，偏樂觀）', s.hind, hk ? esc(btcLabel(hk)) : '')}
         </tbody></table></div>
-        <p class="muted bt-rule">每段報酬＝段尾累計營利 ÷ 該段最高投入（沒有交易算 0）；每段都從空手開始、段尾以收盤扣手續費與證交稅估值（等於段尾出清），所以會比一路持有的回測保守。
-          所需資金＝各段最高投入的最大值。比較了 ${w.combos} 種組合${v.scan ? '（含 p、k、營利門檻掃描）' : ''}；計算 ${(w.ms / 1000).toFixed(1)} 秒。</p>
-        <p class="muted bt-rule">跨產業參考（12/03，9 產業 36 檔、訓練 250／驗證 60 日、預設設定）：walk-forward 平均落在第 45 百分位，30 檔勝過所有組合的中位數，平均每段 +2.8%（隨便挑 +2.3%、固定「買 1・訊號賣 1」+2.2%），各產業平均落在第 40～52 百分位——挑最佳有一點幫助，但不多。
-          加掃 p、k、營利門檻（980 種）後，事後最佳從 +2.8% 升到 +3.2%，walk-forward 仍是 +2.8%：多掃的參數主要讓事後看起來更好。單一股票只有十幾段，判讀要保守。</p>
         <details class="rk-more"><summary>每段明細（${w.folds.length}）</summary><div class="indtable-box"><table class="ind wf-folds"><thead><tr><th>訓練期間</th><th>挑中的組合</th><th class="r">訓練報酬</th><th>驗證期間</th><th class="r">驗證報酬</th><th class="r">驗證百分位</th><th class="r">固定設定</th><th class="r">組合中位數</th><th class="r">買進持有</th></tr></thead><tbody>
           ${w.folds.map(f => `<tr><td>${f.trainStart}～${f.trainEnd}</td><td>${f.pick ? esc(btcLabel(btcByKey(f.pick.key))) : '<span class="muted">沒有可選的組合</span>'}</td><td class="r">${f.pick ? pc(f.pick.ret) : '—'}</td>
             <td>${f.testStart}～${f.testEnd}${f.days < w.test ? `（${f.days} 日）` : ''}</td><td class="r">${f.test ? pc(f.test.ret) + (f.test.traded ? '' : '<br><span class="muted">沒交易</span>') : '—'}</td><td class="r">${isNum(f.pct) ? `第 ${Math.round(f.pct * 100)}` : '—'}</td>
             <td class="r">${pc(f.fixed.ret)}</td><td class="r">${pc(f.median)}</td><td class="r">${pc(f.bh)}</td></tr>`).reverse().join('')}
         </tbody></table></div></details>`;
     }
-    return `<div class="btc-wf"><h5>walk-forward 驗證：最佳組合是不是只適合過去</h5>
-      <p class="muted bt-rule">用前一段資料挑最佳組合（同上方的排序與賣出時機篩選），套到下一段沒看過的資料，逐段往後滾。用全部歷史（${esc(S.cfg.startDate)} 起），不跟上方期間；買賣訊號本身每天只用過去的資料。${S.cfg.mode === 'full' ? '<br><span class="eps-warn">目前門檻用整段期間算（含之後的日子），訊號本身就看過未來，這個驗證沒有意義；請在設定改回「只用過去」。</span>' : ''}</p>
-      <div class="btc-view"><label class="field">訓練${sel('wfTrain', WF_TRAIN)}</label><label class="field">驗證（每段）${sel('wfTest', WF_TEST)}</label>
-        <button type="button" class="btn" data-btc-wf="${esc(code)}">${w ? '重新驗證' : '開始驗證'}</button></div>
-      ${body}</div>`;
+    return `<section class="btp btc-wf">
+      <div class="btp-h"><h4>walk-forward 驗證</h4><span class="btp-sub">最佳組合是不是只適合過去</span>
+        <div class="btp-right"><button type="button" class="btn${w ? '' : ' primary'}" data-btc-wf="${esc(code)}">${w ? '重新驗證' : '開始驗證'}</button></div></div>
+      <div class="btp-ctrl c2"><label class="field">訓練${sel('wfTrain', WF_TRAIN)}</label><label class="field">驗證（每段）${sel('wfTest', WF_TEST)}</label></div>
+      ${S.cfg.mode === 'full' ? '<p class="bt-note warn">目前門檻用整段期間算（含之後的日子），訊號本身就看過未來，這個驗證沒有意義；請在設定改回「只用過去」。</p>' : ''}
+      ${body}
+      <details class="dsec-desc bt-help" data-desc="btwf"${descOpen.btwf ? ' open' : ''}><summary>說明</summary><ul>
+        <li>用前一段資料挑最佳組合（同上方的排序與賣出時機篩選），套到下一段沒看過的資料，逐段往後滾。用全部歷史（${esc(S.cfg.startDate)} 起），不跟上方期間；買賣訊號本身每天只用過去的資料。</li>
+        ${w && w.folds.length ? `<li>每段報酬＝段尾累計營利 ÷ 該段最高投入（沒有交易算 0）；每段都從空手開始、段尾以收盤扣手續費與證交稅估值（等於段尾出清），所以會比一路持有的回測保守。所需資金＝各段最高投入的最大值。比較了 ${w.combos} 種組合${v.scan ? '（含 p、k、營利門檻掃描）' : ''}；計算 ${(w.ms / 1000).toFixed(1)} 秒。</li>` : ''}
+        <li>跨產業參考（12/03，9 產業 36 檔、訓練 250／驗證 60 日、預設設定）：walk-forward 平均落在第 45 百分位，30 檔勝過所有組合的中位數，平均每段 +2.8%（隨便挑 +2.3%、固定「買 1・訊號賣 1」+2.2%）——挑最佳有一點幫助，但不多。加掃 p、k、營利門檻（980 種）後，事後最佳從 +2.8% 升到 +3.2%，walk-forward 仍是 +2.8%：多掃的參數主要讓事後看起來更好。單一股票只有十幾段，判讀要保守。</li>
+      </ul></details>
+    </section>`;
   }
   /** 自訂策略兩張圖：價格＋平均買入／賣出、投入中資金＋累計營利；十字線與面板其他圖同步 */
   function drawBtcCharts(el, code, rr) {
@@ -6026,6 +6225,9 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (isNum(hi)) z += `<rect class="${inv ? 'zb' : 'zs'}" x="${X(hi).toFixed(1)}" y="5" width="${(W - 4 - X(hi)).toFixed(1)}" height="6"/><line class="tk" x1="${X(hi).toFixed(1)}" x2="${X(hi).toFixed(1)}" y1="2" y2="14"/>`;
     return `<svg class="bullet" width="${W}" height="${H}" aria-hidden="true"><rect class="trk" x="0" y="5" width="${W}" height="6" rx="3"/>${z}<circle class="pt ${sigClass(s)}" cx="${X(x).toFixed(1)}" cy="8" r="4.5"/></svg>`;
   }
+  /** 指標編號＝定義順序：1～12 基本、13～27 延伸、28 基本面、29 位階（設定頁的指標表同一套編號） */
+  const IND_NO = Object.fromEntries(E.IND_DEFS.map((d, i) => [d.id, i + 1]));
+  const indNoHTML = id => `<span class="ino${E.DEF_BY_ID[id].group === 'core' ? ' core' : ''}" aria-label="第 ${IND_NO[id]} 項"><span>${IND_NO[id]}</span></span>`;
   function indTableHTML(res) {
     const i = res.n - 1;
     const rows = res.active.map(id => {
@@ -6052,7 +6254,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       const hiLbl = d.inv ? '' : d.kind === 'ext' ? `第${p.rank}大` : (d.side === 'lo' ? '' : 'P' + p.hi);
       const sigWordT = s < 0 ? `${SI(-1)} ${d.inv ? '便宜' : '超跌'}` : s > 0 ? `${SI(1)} 過熱` : '—';
       const bullet = d.inv ? bulletSVG(d, x, 0, hi, s, true) : bulletSVG(d, x, d.side === 'hi' && d.kind !== 'ext' ? null : lo, d.side === 'lo' && d.kind !== 'ext' ? null : hi, s);
-      return `<tr><td title="${esc(d.desc)}">${esc(d.name(p))}${use !== 'both' ? ` <span class="muted">（只計 ${use === 'buy' ? '✔' : '✘'}）</span>` : ''}</td><td class="r num">${p.w}</td><td class="r num">${fmtVal(d, x)}</td>
+      return `<tr><td title="${esc(d.desc)}">${indNoHTML(id)}${esc(d.name(p))}${use !== 'both' ? ` <span class="muted">（只計 ${use === 'buy' ? '✔' : '✘'}）</span>` : ''}</td><td class="r num">${p.w}</td><td class="r num">${fmtVal(d, x)}</td>
         <td class="r num">${loTxt} <span class="muted">${loLbl}</span></td><td class="r num">${hiTxt} <span class="muted">${hiLbl}</span></td>
         <td><span class="sigtxt ${sigClass(s)}">${sigWordT}</span></td>
         <td>${bullet}</td><td>${dist}</td></tr>`;
@@ -6296,18 +6498,12 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       const p = cfg.ind[d.id];
       const cell = (key, min, max, stp) => (key in d.def ? `<input type="number" id="ind-${d.id}-${key}" value="${p[key]}" min="${min}" max="${max}" step="${stp || 1}" aria-label="${esc(d.name(p))} ${key}">` : '<span class="muted">—</span>');
       return `<tr class="${p.on ? '' : 'off'}"><td><input type="checkbox" id="ind-${d.id}-on" ${p.on ? 'checked' : ''} aria-label="啟用 ${esc(d.name(p))}"></td>
-        <td title="${esc(d.desc)}">${esc(d.name(p))}</td><td>${cell('w', 0, 100, 0.5)}</td>
+        <td title="${esc(d.desc)}">${indNoHTML(d.id)}${esc(d.name(p))}</td><td>${cell('w', 0, 100, 0.5)}</td>
         <td>${E.USE_OK(d) ? `<select id="ind-${d.id}-use" aria-label="${esc(d.name(p))} 計分方向">${[['both', '兩邊'], ['buy', '只計 ✔'], ['sell', '只計 ✘']].map(([v, t]) => `<option value="${v}" ${p.use === v ? 'selected' : ''}>${t}</option>`).join('')}</select>` : '<span class="muted">—</span>'}</td>
         <td>${cell('lo', 0, 100, 0.5)}</td><td>${cell('hi', 0, 100, 0.5)}</td>
         <td>${cell('win', 2, 500)}</td><td>${'rank' in d.def ? cell('rank', 1, 500) : cell('k', 0.1, 10, 0.1)}</td></tr>`;
     }).join('');
     return `
-      <fieldset><legend>風格</legend>
-        <div class="style-pick">
-          <label class="check"><input type="radio" name="style" id="style-normal" value="normal" ${cfg.style !== 'ff14' ? 'checked' : ''}><span>一般<br><span class="hint">原本的樣式，跟系統的亮色／暗色</span></span></label>
-          <label class="check"><input type="radio" name="style" id="style-ff14" value="ff14" ${cfg.style === 'ff14' ? 'checked' : ''}><span>FF14<br><span class="hint">深夜藍視窗、金框、發光量表；一律深色</span></span></label>
-        </div>
-      </fieldset>
       <fieldset><legend>分位數門檻</legend>
         <div class="radios">
           <label class="check"><input type="radio" name="mode" id="mode-past" value="past" ${cfg.mode === 'past' ? 'checked' : ''}><span>只用過去（預設）<br><span class="hint">每天的門檻只用它前面 N 天（不含當天），之後再看同一天結果不變，回測不偷看未來。慢漲慢跌時短線指標少有訊號，主要靠「收盤位階」。</span></span></label>
@@ -6358,7 +6554,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
           <div id="app-diag-body"></div></div>` : '<p class="hint" style="margin-top:10px">實機紀錄：更新到新版 App 後才有。</p>'}
       </fieldset>` : ''}
       ${SHARE ? '' : `<fieldset><legend>交易資料（目前持有／過往持有）</legend>
-        ${IN_GAS ? `<p class="hint">Apps Script 網頁版：由伺服器端直接讀試算表（只限本人存取），試算表不需要公開。「目前持有／過往持有」上方的「＋ 記一筆交易」會寫回試算表最後一筆的下一列（Code.gs 要更新成新版）。</p>
+        ${IN_GAS ? `<p class="hint">Apps Script 網頁版：由伺服器端直接讀試算表（只限本人存取），試算表不需要公開。「目前持有／過往持有」上方的「紀錄」會寫回試算表最後一筆的下一列（Code.gs 要更新成新版）。</p>
         <div class="fgrid" style="margin-top:10px"><label class="field" for="cfg-sheetName">工作表名稱<input type="text" id="cfg-sheetName" value="${esc(cfg.sheetName)}"></label></div>` : `
         <div class="radios">
           <label class="check"><input type="radio" name="tsrc" id="tsrc-sheet" value="sheet" ${cfg.tradeSource !== 'gas' ? 'checked' : ''}><span>Google 試算表（公開連結）<br><span class="hint">試算表要設成「知道連結的人可檢視」。</span></span></label>
@@ -6371,7 +6567,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
           <label class="field" for="cfg-gasKey">金鑰<input type="password" id="cfg-gasKey" value="${esc(cfg.gasKey)}" autocomplete="off"></label>
         </div>
         <p class="hint">試算表 ID、網址與金鑰只存在這台電腦的瀏覽器；「匯出 JSON」會帶試算表 ID 與網址，但不帶金鑰。</p>
-        <p class="hint">記一筆交易：填了 Apps Script 網址與金鑰（來源選 Google 試算表也可以），「目前持有／過往持有」上方會出現「＋ 記一筆交易」，寫回試算表最後一筆的下一列；
+        <p class="hint">記一筆交易：填了 Apps Script 網址與金鑰（來源選 Google 試算表也可以），「目前持有／過往持有」上方會出現「紀錄」，寫回試算表最後一筆的下一列；
           Apps Script 要貼上新版 <code>apps_script_trades_api.gs</code> 並部署新版本。</p>
         <details class="howto"><summary>Apps Script 部署步驟</summary><ol>
           <li>打開試算表 →「擴充功能 → Apps Script」，把 <code>_產生腳本\\apps_script_trades_api.gs</code> 的內容整份貼上、存檔。</li>
@@ -6405,7 +6601,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       refreshSec: v('cfg-refreshSec'), tradingOnly: c('cfg-tradingOnly'), notify: c('cfg-notify'), sound: c('cfg-sound'), ind: {},
       tradeSource: c('tsrc-gas') ? 'gas' : 'sheet', sheetId: v('cfg-sheetId'), sheetName: v('cfg-sheetName'), gasUrl: v('cfg-gasUrl'), gasKey: v('cfg-gasKey'),
       notifyHold: c('cfg-notifyHold'), notifyWatch: c('cfg-notifyWatch'), notifyPast: c('cfg-notifyPast'), hideAmounts: c('cfg-hideAmounts'),
-      style: c('style-ff14') ? 'ff14' : 'normal'
+      style: 'ff14'
     };
     for (const d of E.IND_DEFS) {
       const p = { on: c(`ind-${d.id}-on`) };
