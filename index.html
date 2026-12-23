@@ -2444,6 +2444,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     notified: new Set(store.get(KEY.notified(tpDate()), [])),
     log: store.get(KEY.log(tpDate()), []),
     ntSeen: store.get(KEY.ntSeen(tpDate()), 0),   // 今日通知收合時的筆數（有新通知才再展開）
+    logDay: tpDate(), logRaw: null,              // 12/23：今日通知屬於哪一天、上次讀到的儲存內容（換日／背景服務寫入時重讀）
     tab: store.get(KEY.tab, null),
     trades: null, pos: {},                       // 交易明細（只放記憶體）與依代號彙總的持有資料
     tr: { state: 'none', msg: '', at: null, n: 0 },
@@ -3696,8 +3697,9 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     }
     if (!fresh.length) return fresh;
     store.set(KEY.notified(tpDate()), [...S.notified]);
+    syncLog();
     for (const ev of fresh) S.log.unshift(ev);
-    store.set(KEY.log(tpDate()), S.log.slice(0, 200));
+    saveLog();
     beep(-1);
     const pctTxt = ev => `${fmtSigned(ev.pct * 100, 2)}%`;
     const tm = new Date(sc.liveAt).toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
@@ -3873,6 +3875,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     return [...set];
   }
   function checkSignals() {
+    if (syncLog()) renderAlerts();   // 先併入另一個 WebView 記下的已通知，避免重複通知
     for (const code of notifyCodes()) {
       const res = S.results[code];
       if (!res || !res.n || isHalted(code)) continue;
@@ -3892,8 +3895,9 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
   /** 訊號來源標記：L＝收盤位階直接觸發、S＝本日超跌自動掃描 */
   const srcTag = src => (src === 'L' ? '（位階）' : src === 'S' ? '（本日超跌）' : '');
   function fire(ev) {
+    syncLog();
     S.log.unshift(ev);
-    store.set(KEY.log(tpDate()), S.log.slice(0, 200));
+    saveLog();
     const word = (ev.sig < 0 ? '買進訊號 ✔' : '賣出訊號 ✘') + srcTag(ev.src);
     const head = `${word} ${ev.code} ${ev.name}`;
     beep(ev.sig);
@@ -4011,6 +4015,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     }
   }
   setInterval(() => {
+    if (syncLog()) renderAlerts();   // 12/23：換日、背景服務新增的通知
     vwapRetryTick();
     netRetryTick();
     autoScanTick();
@@ -4031,6 +4036,35 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     return `<div class="alert nt ${b ? 'buy' : 'sell'}" title="${esc(tip)}">
         <strong class="nt-sig">${b ? `${SI(-1)} 買進` : `${SI(1)} 賣出`}</strong><span class="nt-name"><span class="code">${esc(a.code)}</span> ${esc(a.name)}</span>
         <span class="nt-j"><span class="score num ${jc}">${fmtJ(a.J)}</span>${jPosSVG(a.J, a.lo, a.hi, a.sig)}</span></div>`;
+  }
+  /** 12/23 使用者：今日通知沒有刷新。S.log 原本只在開頁時讀一次：App 從背景回來、跨日不會換成新的一天，
+   *  背景服務（另一個 WebView）寫進儲存的通知畫面也看不到。改成每秒比對儲存內容：換日就換成新一天的紀錄，
+   *  儲存裡有畫面沒有的通知就併進來。回傳 true 表示 S.log 有變。 */
+  function syncLog() {
+    const d = tpDate();
+    if (S.logDay !== d) {
+      S.logDay = d; S.logRaw = null; S.prevSig = {};
+      S.notified = new Set(store.get(KEY.notified(d), []));
+      S.log = store.get(KEY.log(d), []);
+      S.ntSeen = store.get(KEY.ntSeen(d), 0);
+      for (const k of store.keys()) if ((k.startsWith(KP + 'notified.') || k.startsWith(KP + 'log.') || k.startsWith(KP + 'ntSeen.')) && !k.endsWith(d)) store.del(k);
+      return true;
+    }
+    let raw = null; try { raw = localStorage.getItem(KEY.log(d)); } catch (e) { /* 忽略 */ }
+    if (raw === S.logRaw) return false;
+    S.logRaw = raw;
+    let saved = []; try { saved = raw ? JSON.parse(raw) : []; } catch (e) { saved = []; }
+    const have = new Set(S.log.map(e => e.key + '|' + e.at)), add = (Array.isArray(saved) ? saved : []).filter(e => e && !have.has(e.key + '|' + e.at));
+    for (const k of store.get(KEY.notified(d), [])) S.notified.add(k);
+    if (!add.length) return false;
+    S.log = S.log.concat(add).sort((a, b) => b.at - a.at).slice(0, 200);
+    return true;
+  }
+  /** 寫入今日通知前先併入儲存裡的（避免蓋掉背景服務剛寫的），寫完記下內容 */
+  function saveLog() {
+    syncLog();
+    store.set(KEY.log(tpDate()), S.log.slice(0, 200));
+    try { S.logRaw = localStorage.getItem(KEY.log(tpDate())); } catch (e) { /* 忽略 */ }
   }
   function renderAlerts() {
     const box = $('#alerts');
