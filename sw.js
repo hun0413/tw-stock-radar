@@ -1,6 +1,6 @@
 // 台股雷達分享版 service worker（build_pwa.py 產生，請勿手改）
 // 只處理同網域的 GET：網路優先，成功就更新快取；斷線時用快取開啟。外部 API（鉅亨、FinMind）不經手。
-const CACHE = 'twsradar-b8b5d4f6fb78';
+const CACHE = 'twsradar-bd5b7d3b431e';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
