@@ -331,6 +331,9 @@ tr.open .chev { transform: rotate(90deg); }
 .chipsum:hover { color: var(--ink); border-color: var(--ink-3); }
 .chipsum .b { color: var(--down); font-weight: 700; }
 .chipsum .s { color: var(--up); font-weight: 700; }
+.chipsum :is(.b, .s) { display: inline-flex; align-items: center; gap: 3px; }
+.chipsum .n { display: inline-block; min-width: 2ch; font-style: normal; font-variant-numeric: tabular-nums; text-align: left; }   /* 12/23：固定兩位數寬 */
+.chipsum[aria-expanded="true"] { border-color: var(--ff-gold-2, var(--ink-3)); }
 .badge { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border-radius: 14px; font-weight: 700; font-size: 13px; white-space: nowrap; border: 1px solid transparent; }
 .badge.buy { background: var(--down-soft); color: var(--down); border-color: var(--down); }
 .badge.sell { background: var(--up-soft); color: var(--up); border-color: var(--up); }
@@ -355,6 +358,9 @@ td.loading { color: var(--ink-3); }
 .scard.sig-buy { border-left: 4px solid var(--down); background: linear-gradient(100deg, var(--down-soft), transparent 55%), var(--surface); }
 .scard.sig-sell { border-left: 4px solid var(--up); background: linear-gradient(100deg, var(--up-soft), transparent 55%), var(--surface); }
 .sc-head { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+/* 12/23 使用者：展開詳細資料往下捲時，圖卡標題固定在頁首下方，捲過這張圖卡才放開 */
+.scard.open > .sc-head { position: sticky; top: var(--stick-top, 0px); z-index: 6; margin: -12px -14px 8px; padding: 10px 14px 8px; background: var(--surface); border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--line); }
+:root[data-style="ff14"] .scard.open > .sc-head { background: linear-gradient(180deg, rgba(24, 33, 60, 0.99), rgba(14, 20, 38, 0.99)); border-bottom-color: var(--ff-gold-2); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45); }
 .sc-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex: 1; }
 .sc-title .code { font-size: 16px; }
 .sc-title .sname { display: inline; max-width: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -717,12 +723,44 @@ dialog.settings::backdrop { background: rgba(10, 14, 20, 0.45); }
 .hint { font-size: 12px; color: var(--ink-3); }
 .warnhint { color: var(--warn); }
 .indset-box { overflow-x: auto; }
+/* 通知範圍（12/23 使用者：本質是一組勾選，改成選項牌） */
+.opt-tiles { margin-top: 12px; }
+.opt-tiles .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.opt-tile { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; font-size: 13.5px; }
+.opt-tile b { font-weight: 600; }
+.opt-tile input.tile-ck { appearance: none; -webkit-appearance: none; flex: none; width: 11px; height: 11px; margin: 0 2px; transform: rotate(45deg); border: 1px solid var(--ink-3); background: transparent; cursor: pointer; }
+.opt-tile input.tile-ck:checked { background: var(--accent); border-color: var(--accent); }
+.opt-tile:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-style="ff14"] .opt-tile { border-color: #3b4870; background: linear-gradient(180deg, #1c2645, #0c1226); transition: border-color 0.12s, box-shadow 0.12s, background 0.12s; }
+:root[data-style="ff14"] .opt-tile:hover { border-color: var(--ff-gold-2); }
+:root[data-style="ff14"] .opt-tile input.tile-ck { border-color: #6a5a34; background: #05080f; }
+:root[data-style="ff14"] .opt-tile:has(input:checked) { border-color: var(--ff-gold); background: linear-gradient(180deg, rgba(217, 187, 114, 0.18), rgba(12, 18, 38, 0.95)); box-shadow: 0 0 10px rgba(217, 187, 114, 0.25); }
+:root[data-style="ff14"] .opt-tile input.tile-ck:checked { border-color: #fff3cf; background: radial-gradient(circle at 35% 35%, #fff, #f3c463 55%, #a8884a); box-shadow: 0 0 6px rgba(243, 196, 99, 0.9); }
+:root[data-style="ff14"] .opt-tile:has(input:checked) b { color: var(--ff-gold); }
+:root[data-style="ff14"] .opt-tile:has(input:focus-visible) { outline: 1px solid var(--ff-gold); }
+@media (max-width: 420px) { .opt-tile { padding: 8px 8px; gap: 6px; font-size: 13px; } }
 table.indset { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
 table.indset th, table.indset td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; }
 table.indset th { font-size: 12px; color: var(--ink-3); font-weight: 500; }
 table.indset input[type="number"] { width: 64px; height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
 table.indset tr.off td:not(:first-child) { opacity: 0.55; }
 table.indset .grp td { font-size: 12px; color: var(--ink-3); padding-top: 12px; border-bottom: 0; }
+/* 12/23 使用者：手機上「指標」欄太窄會折行，改上下兩層——上層開關、名稱、權重；下層計分、門檻、視窗、名次 */
+@media (max-width: 720px) {
+  table.indset { min-width: 0; }
+  table.indset thead { display: none; }
+  table.indset, table.indset tbody { display: block; }
+  table.indset tr:not(.grp) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px 6px; align-items: end; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+  table.indset tr.grp { display: block; }
+  table.indset tr.grp td { display: block; }
+  table.indset tr:not(.grp) td { padding: 0; border: 0; min-width: 0; }
+  table.indset tr:not(.grp) td:first-child { grid-column: 1; align-self: center; }
+  table.indset tr:not(.grp) td.nm { grid-column: 2 / 5; align-self: center; font-weight: 600; line-height: 1.35; }
+  table.indset tr:not(.grp) td:nth-child(3) { grid-column: 5; }
+  table.indset td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 10.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  table.indset td[data-l] :is(input[type="number"], select) { width: 100%; min-width: 0; }
+  table.indset td[data-l] .muted { display: block; height: 28px; line-height: 28px; }
+}
 .dlg-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 12px 18px; border-top: 1px solid var(--line); position: sticky; bottom: 0; background: var(--surface); }
 .dlg-foot .left { margin-right: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .btn .bi { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -810,6 +848,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   --font-display: "Noto Serif TC", "Microsoft JhengHei", serif;
   color-scheme: dark;
 }
+:root[data-style="ff14"] :focus-visible { outline-color: var(--ff-gold); }   /* 12/23 配色簡化：聚焦框金色 */
 :root[data-style="ff14"] body {
   background:
     radial-gradient(1200px 600px at 80% -10%, rgba(90, 120, 200, 0.20), transparent 60%),
@@ -830,7 +869,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
 :root[data-style="ff14"] .ibtn { border-radius: 7px; color: var(--ink); background: radial-gradient(circle at 50% 30%, #34457a, #141c34 70%); border-color: #5a6a98;
   box-shadow: inset 0 0 0 1px #0a0f1f, inset 0 2px 3px rgba(255, 255, 255, 0.18); }
-:root[data-style="ff14"] .ibtn:hover { border-color: var(--ff-gold); box-shadow: inset 0 0 0 1px #0a0f1f, 0 0 10px rgba(127, 180, 255, 0.55); }
+:root[data-style="ff14"] .ibtn:hover { border-color: var(--ff-gold); box-shadow: inset 0 0 0 1px #0a0f1f, 0 0 10px rgba(217, 187, 114, 0.55); }
 :root[data-style="ff14"] .ibtn.on { color: var(--ff-gold); border-color: var(--ff-gold); }
 :root[data-style="ff14"] input[type="text"], :root[data-style="ff14"] input[type="number"], :root[data-style="ff14"] input[type="date"],
 :root[data-style="ff14"] input:not([type]), :root[data-style="ff14"] select { background: rgba(5, 8, 18, 0.7); color: var(--ink); border-color: #4c5a82; }
@@ -915,7 +954,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 :root[data-style="ff14"] .btn.watchadd .wa-ico { color: var(--ff-gold); filter: drop-shadow(0 0 3px rgba(243, 196, 99, 0.85)); }
 :root[data-style="ff14"] .btn.watchadd:hover {
   color: #fff8e2; border-color: var(--ff-gold);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.35), 0 0 10px rgba(127, 180, 255, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.35), 0 0 10px rgba(217, 187, 114, 0.55);
 }
 /* 狀態列燈號（12/21 使用者：開盤綠燈、收盤灰燈，FF14 風格）：寶珠——上方高光、金色細框、開盤時綠色光暈 */
 :root[data-style="ff14"] .dot { width: 10px; height: 10px; border: 1px solid var(--ff-gold-2); vertical-align: 0; }
@@ -956,7 +995,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     linear-gradient(180deg, #2b3962 0%, #18213f 55%, #0c1226 100%);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.22);
 }
-:root[data-style="ff14"] .sortsel select:hover, :root[data-style="ff14"] .sortsel select:focus-visible { border-color: var(--ff-gold); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 10px rgba(127, 180, 255, 0.5); outline: none; }
+:root[data-style="ff14"] .sortsel select:hover, :root[data-style="ff14"] .sortsel select:focus-visible { border-color: var(--ff-gold); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 10px rgba(217, 187, 114, 0.5); outline: none; }
 :root[data-style="ff14"] .sortsel select option { background: #121a31; color: #ece5d2; }
 @supports (appearance: base-select) {
   :root[data-style="ff14"] .sortsel select, :root[data-style="ff14"] .sortsel select::picker(select) { appearance: base-select; }
@@ -970,7 +1009,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   }
   :root[data-style="ff14"] .sortsel select option { background: transparent; padding: 6px 12px 6px 8px; border-radius: 3px; font-family: var(--font-display); letter-spacing: 0.04em; color: #ece5d2; }
   :root[data-style="ff14"] .sortsel select option::checkmark { content: "◆"; color: var(--ff-gold); font-size: 10px; margin-right: 2px; }
-  :root[data-style="ff14"] .sortsel select option:hover, :root[data-style="ff14"] .sortsel select option:focus-visible { background: rgba(127, 180, 255, 0.18); color: #fff; outline: none; box-shadow: inset 0 0 0 1px rgba(127, 180, 255, 0.45); }
+  :root[data-style="ff14"] .sortsel select option:hover, :root[data-style="ff14"] .sortsel select option:focus-visible { background: rgba(217, 187, 114, 0.16); color: #fff; outline: none; box-shadow: inset 0 0 0 1px rgba(127, 180, 255, 0.45); }
   :root[data-style="ff14"] .sortsel select option:checked { color: var(--ff-gold); }
 }
 /* 買進／賣出圖卡（12/22 使用者：只有左邊金框變粗，像 focus 框）：整張卡換成訊號色——框線、左側發光色條、由左往右漸淡的底色 */
@@ -986,6 +1025,19 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 }
 :root[data-style="ff14"] .scard.sig-buy::before, :root[data-style="ff14"] .scard.sig-buy::after { background: #74e2a8; box-shadow: 0 0 6px rgba(116, 226, 168, 0.8); }
 :root[data-style="ff14"] .scard.sig-sell::before, :root[data-style="ff14"] .scard.sig-sell::after { background: #ff8a7a; box-shadow: 0 0 6px rgba(255, 138, 122, 0.8); }
+/* 12/23 使用者：買進／賣出圖卡加「漸層流」——疊在原本漸層底上的一層重複斜向光帶，買進往右下、賣出往右上流。
+   135°（賣出 45°）的重複漸層每 240px 重複，光帶層每輪移動 240/√2＝169.706px，剛好前進一個週期，頭尾無縫不倒退。
+   放在 .sc-flow（z-index −1＋isolation）：卡片不能 overflow:hidden（標題要 sticky），所以由這層自己裁切。 */
+:root[data-style="ff14"] .scard:is(.sig-buy, .sig-sell) { position: relative; isolation: isolate; }
+.sc-flow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.sc-flow::before { content: ""; position: absolute; inset: -180px; will-change: transform; }
+.scard.sig-buy .sc-flow::before { background: repeating-linear-gradient(135deg, rgba(116, 226, 168, 0) 0, rgba(116, 226, 168, 0.16) 60px, rgba(47, 156, 106, 0.26) 120px, rgba(116, 226, 168, 0.16) 180px, rgba(116, 226, 168, 0) 240px);
+  animation: sc-flow-buy 6s linear infinite; }
+.scard.sig-sell .sc-flow::before { background: repeating-linear-gradient(45deg, rgba(255, 138, 122, 0) 0, rgba(255, 138, 122, 0.16) 60px, rgba(201, 74, 63, 0.26) 120px, rgba(255, 138, 122, 0.16) 180px, rgba(255, 138, 122, 0) 240px);
+  animation: sc-flow-sell 6s linear infinite; }
+@keyframes sc-flow-buy { from { transform: translate(-169.706px, -169.706px); } to { transform: translate(0, 0); } }
+@keyframes sc-flow-sell { from { transform: translate(-169.706px, 169.706px); } to { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) { .sc-flow::before { animation: none; } }
 :root[data-style="ff14"] .scard.sig-buy .sc-title .code { color: #a9f5cd; }
 :root[data-style="ff14"] .scard.sig-sell .sc-title .code { color: #ffc1b8; }
 /* 上櫃「櫃」（12/22 使用者：FF14 風格）：小型金框徽記——深藍漸層底、金邊、襯線金字、微光 */
@@ -996,6 +1048,13 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 }
 /* 關注清單的名稱建議（12/22 使用者：FF14 樣式）：深藍面板＋金框，選取列水晶藍光 */
 .addform { position: relative; }
+/* 12/23 使用者：關注清單查詢框套 FF14 */
+:root[data-style="ff14"] .addform input {
+  font-family: var(--font-display); letter-spacing: 0.03em; color: #f3e6c0; border: 1px solid var(--ff-gold-2); border-radius: 3px;
+  background: linear-gradient(180deg, #05080f, #121a33); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 236, 190, 0.08); }
+:root[data-style="ff14"] .addform input::placeholder { color: #7d7563; }
+:root[data-style="ff14"] .addform input:hover { border-color: var(--ff-gold); }
+:root[data-style="ff14"] .addform input:focus { outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(217, 187, 114, 0.55), 0 0 10px rgba(217, 187, 114, 0.4); }
 .namelist { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: min(360px, 100%); max-height: 320px; overflow: hidden auto; padding: 4px; border-radius: 4px;
   border: 1px solid var(--ff-gold-2, #a8884a); background: linear-gradient(180deg, rgba(28, 38, 69, 0.98), rgba(9, 13, 28, 0.98));
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 10px rgba(217, 187, 114, 0.2); }
@@ -1005,7 +1064,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 .nl-item::before { content: "◆"; font-size: 9px; color: transparent; }
 .nl-item .code { font-family: var(--font-num); color: var(--ff-gold, #d9bb72); min-width: 3.6em; }
 .nl-item .nl-in { margin-left: auto; font-size: 11px; color: var(--ink-3); }
-.nl-item:hover, .nl-item[aria-selected="true"] { background: rgba(127, 180, 255, 0.18); color: #fff; box-shadow: inset 0 0 0 1px rgba(127, 180, 255, 0.45); }
+.nl-item:hover, .nl-item[aria-selected="true"] { background: rgba(217, 187, 114, 0.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(217, 187, 114, 0.5); }
 .nl-item:hover::before, .nl-item[aria-selected="true"]::before { color: var(--ff-gold, #d9bb72); }
 /* 指標編號（12/22 使用者）：金框菱形內放數字；基本 12 項金底 */
 .ino { display: inline-grid; place-items: center; width: 17px; height: 17px; margin: 0 9px 0 3px; vertical-align: middle; position: relative; top: -1px; transform: rotate(45deg);
@@ -1032,7 +1091,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
     linear-gradient(180deg, #2b3962 0%, #18213f 55%, #0c1226 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 236, 190, 0.22); }
 :root[data-style="ff14"] .btp select option { background: #121a31; color: #ece5d2; }
 :root[data-style="ff14"] .btp :is(input, select):hover { border-color: var(--ff-gold); }
-:root[data-style="ff14"] .btp :is(input[type="number"], select):focus { outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(127, 180, 255, 0.5), 0 0 10px rgba(127, 180, 255, 0.45); }
+:root[data-style="ff14"] .btp :is(input[type="number"], select):focus { outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(217, 187, 114, 0.55), 0 0 10px rgba(217, 187, 114, 0.4); }
 :root[data-style="ff14"] .btp input[type="number"]::-webkit-inner-spin-button { filter: invert(0.8) sepia(0.6) saturate(2) hue-rotate(5deg); opacity: 0.7; }
 /* 篩選條件（12/22 使用者：輸入框、開關 FF14 風格）：標題同今日通知的菱形；欄位標籤金色襯線；輸入框是凹槽；開關是金框軌道＋金色寶珠 */
 :root[data-style="ff14"] .scan-opt > summary, :root[data-style="ff14"] .scan-help > summary { list-style: none; font-family: var(--font-display); letter-spacing: 0.08em; color: var(--ff-gold); }
@@ -1046,7 +1105,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 :root[data-style="ff14"] .scan-opt input::placeholder { color: #6f6a5c; font-family: var(--font-display); }
 :root[data-style="ff14"] .scan-opt input[type="number"]:hover, :root[data-style="ff14"] .scan-opt input[type="text"]:hover { border-color: var(--ff-gold); }
 :root[data-style="ff14"] .scan-opt input[type="number"]:focus, :root[data-style="ff14"] .scan-opt input[type="text"]:focus {
-  outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(127, 180, 255, 0.5), 0 0 10px rgba(127, 180, 255, 0.45); }
+  outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(217, 187, 114, 0.55), 0 0 10px rgba(217, 187, 114, 0.4); }
 :root[data-style="ff14"] .scan-opt input:disabled { opacity: 0.45; }
 :root[data-style="ff14"] .scan-opt input[type="number"]::-webkit-inner-spin-button { filter: invert(0.8) sepia(0.6) saturate(2) hue-rotate(5deg); opacity: 0.7; }
 :root[data-style="ff14"] .check.sw { font-family: var(--font-display); letter-spacing: 0.06em; color: var(--ink); }
@@ -1073,7 +1132,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 :root[data-style="ff14"] dialog.settings select option { background: #121a31; color: #ece5d2; }
 :root[data-style="ff14"] dialog.settings :is(input, select):hover:not(:disabled) { border-color: var(--ff-gold); }
 :root[data-style="ff14"] dialog.settings :is(input[type="text"], input[type="number"], input[type="url"], input[type="password"], input[type="date"], select):focus {
-  outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(127, 180, 255, 0.5), 0 0 10px rgba(127, 180, 255, 0.45); }
+  outline: none; border-color: var(--ff-gold); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(217, 187, 114, 0.55), 0 0 10px rgba(217, 187, 114, 0.4); }
 :root[data-style="ff14"] dialog.settings input::placeholder { color: #6f6a5c; font-family: var(--font-display); }
 :root[data-style="ff14"] dialog.settings input[type="number"]::-webkit-inner-spin-button { filter: invert(0.8) sepia(0.6) saturate(2) hue-rotate(5deg); opacity: 0.7; }
 :root[data-style="ff14"] dialog.settings input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.8) sepia(0.7) saturate(2.5) hue-rotate(5deg); }
@@ -1094,24 +1153,26 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
 :root[data-style="ff14"] dialog.settings table.indset th { color: var(--ff-gold-2); font-family: var(--font-display); }
 /* 開關（12/22 使用者：改成「水晶灌注＋菱形寶珠」）：篩選條件的自動掃描與設定視窗所有勾選框都用——細長凹槽，開啟時水晶藍光由左往右灌滿，
    寶珠從左端灰色菱形滑到右端、變成金色發光菱形。用 checkbox 本身的 ::before（灌注的光）／::after（寶珠）畫，不改 HTML */
-:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]) {
-  appearance: none; -webkit-appearance: none; position: relative; flex: none; align-self: center; vertical-align: middle; width: 50px; height: 20px; margin: 1px 2px 0; cursor: pointer; overflow: visible;
-  border: 1px solid var(--ff-gold-2); border-radius: 10px; background: linear-gradient(180deg, #03060c, #10162b); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9); transition: border-color 0.2s;
+:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]:not(.tile-ck)) {
+  appearance: none; -webkit-appearance: none; position: relative; flex: none; align-self: center; vertical-align: middle; width: 46px; height: 22px; margin: 0 2px; cursor: pointer; overflow: visible;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
 }
-:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"])::before {
-  content: ""; position: absolute; left: 2px; top: 2px; bottom: 2px; width: 0; border-radius: 8px; transform: none; border: 0;
-  background: linear-gradient(180deg, #dff0ff, #7fb4ff 45%, #2a59b8); box-shadow: 0 0 8px rgba(127, 180, 255, 0.8); transition: width 0.2s;
+/* 12/23 使用者：滑行道變細、菱形放大蓋過滑行道；開啟時改用金色填滿（配色簡化：金為基底、深藍背景、綠買紅賣） */
+:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]:not(.tile-ck))::before {
+  content: ""; position: absolute; left: 4px; right: 4px; top: 0; bottom: 0; margin: auto 0; width: auto; height: 10px; box-sizing: border-box; border-radius: 5px; transform: none;
+  border: 1px solid var(--ff-gold-2); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9); transition: background-size 0.2s, border-color 0.2s, box-shadow 0.2s;
+  background: linear-gradient(180deg, #f6dd9c, #d9bb72 50%, #8a6a2c) no-repeat left center / 0% 100%, linear-gradient(180deg, #03060c, #10162b);
 }
-:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"])::after {
-  content: ""; position: absolute; top: 0; bottom: 0; margin: auto 0; left: 2px; width: 14px; height: 14px; box-sizing: border-box; border-radius: 1px; transform: rotate(45deg); transition: left 0.2s, background 0.2s, box-shadow 0.2s;   /* 12/22 使用者：寶珠放大、上下置中（top/bottom 0＋margin auto，不靠 translate） */
-  background: radial-gradient(circle at 35% 35%, #f2f2f2, #8d93a3 55%, #3a3f4d); border: 1px solid #0a0f1f; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]:not(.tile-ck))::after {
+  content: ""; position: absolute; top: 0; bottom: 0; margin: auto 0; left: 2px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 1px; transform: rotate(45deg); transition: left 0.2s, background 0.2s, box-shadow 0.2s;
+  background: radial-gradient(circle at 35% 35%, #f2f2f2, #8d93a3 55%, #3a3f4d); border: 1px solid #0a0f1f; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
-:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):checked { border-color: var(--ff-gold); }
-:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):checked::before { width: calc(100% - 4px); }
-:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):checked::after {
-  left: calc(100% - 16px); background: radial-gradient(circle at 35% 35%, #fff, #f3c463 55%, #a8884a); border-color: #fff3cf; box-shadow: 0 0 8px rgba(243, 196, 99, 0.95); }
-:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):focus-visible { outline: 1px solid var(--ff-gold); outline-offset: 3px; }
-:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]):disabled { opacity: 0.45; cursor: not-allowed; }
+:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]:not(.tile-ck)):checked::before {
+  background-size: 100% 100%, auto; border-color: var(--ff-gold); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 6px rgba(217, 187, 114, 0.55); }
+:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]:not(.tile-ck)):checked::after {
+  left: calc(100% - 18px); background: radial-gradient(circle at 35% 35%, #fff, #f6dd9c 50%, #a8884a); border-color: #3a2a08; box-shadow: 0 0 0 1px #fff3cf, 0 0 9px rgba(243, 196, 99, 0.95); }
+:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]:not(.tile-ck)):focus-visible { outline: 1px solid var(--ff-gold); outline-offset: 3px; }
+:root[data-style="ff14"] :is(.check.sw input, dialog.settings input[type="checkbox"]:not(.tile-ck)):disabled { opacity: 0.45; cursor: not-allowed; }
 :root[data-style="ff14"] dialog.settings .check:has(> input[type="checkbox"]) { align-items: center; }
 :root[data-style="ff14"] dialog.settings table.indset select { height: 28px; padding: 0 24px 0 8px; }
 /* 訊號紋章（12/22）：FF14 顯示紋章、藏 ✔／✘ 文字 */
@@ -1122,7 +1183,7 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
   font-family: var(--font-display); letter-spacing: 0.1em; color: #e6dcc0; border-color: #7d88a8;
   background: linear-gradient(180deg, #46557f 0%, #26325a 50%, #141c38 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25); text-shadow: 0 1px 0 #000;
 }
-:root[data-style="ff14"] .btn.btn-cancel:hover { border-color: var(--ff-gold); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 10px rgba(127, 180, 255, 0.5); }
+:root[data-style="ff14"] .btn.btn-cancel:hover { border-color: var(--ff-gold); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 10px rgba(217, 187, 114, 0.5); }
 :root[data-style="ff14"] .btn.btn-stop {
   display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.1em; color: #ffe3de; border-color: #ff8a7a;
   background: linear-gradient(180deg, #9a3a2f 0%, #561a13 52%, #2c0b08 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 8px rgba(255, 138, 122, 0.4);
@@ -2443,7 +2504,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     busy: false, lastUpdate: null, nextAt: 0, quoteError: null,
     notified: new Set(store.get(KEY.notified(tpDate()), [])),
     log: store.get(KEY.log(tpDate()), []),
-    ntSeen: store.get(KEY.ntSeen(tpDate()), 0),   // 今日通知收合時的筆數（有新通知才再展開）
+    ntSeen: store.get(KEY.ntSeen(tpDate()), 0),   // 今日通知收合時最新一則的時間（有更新的通知才再展開；12/23 前存的是筆數，比任何時間都小）
     logDay: tpDate(), logRaw: null,              // 12/23：今日通知屬於哪一天、上次讀到的儲存內容（換日／背景服務寫入時重讀）
     tab: store.get(KEY.tab, null),
     trades: null, pos: {},                       // 交易明細（只放記憶體）與依代號彙總的持有資料
@@ -4026,6 +4087,12 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     renderStatus();
   }, 1000);
 
+  // 圖卡標題固定的位置＝頁首高度（頁首會因寬度換行而變高）
+  function setStickTop() { const t = document.querySelector('.topbar'); if (t) document.documentElement.style.setProperty('--stick-top', t.offsetHeight + 'px'); }
+  setStickTop();
+  window.addEventListener('resize', setStickTop);
+  if (window.ResizeObserver && document.querySelector('.topbar')) new ResizeObserver(setStickTop).observe(document.querySelector('.topbar'));
+
   // ---------- 今日通知 ----------
   // 12/21 使用者：上方即時通知與「今日通知」合併成一個，可用「今日通知」收合；每筆都用即時通知的樣式，
   // 只寫「✔ 買進 代號 名稱＋圖卡上的評分圖示」（時間、來源、門檻放在滑過提示）。
@@ -4066,19 +4133,25 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     store.set(KEY.log(tpDate()), S.log.slice(0, 200));
     try { S.logRaw = localStorage.getItem(KEY.log(tpDate())); } catch (e) { /* 忽略 */ }
   }
+  /** 12/23 使用者：同一檔多次觸發只顯示最新一則（S.log 新的在前；紀錄本身全部保留） */
+  function ntLatest() {
+    const seen = new Set(), out = [];
+    for (const e of S.log.slice().sort((a, b) => b.at - a.at)) { if (seen.has(e.code)) continue; seen.add(e.code); out.push(e); }
+    return out;
+  }
   function renderAlerts() {
-    const box = $('#alerts');
-    box.hidden = !S.log.length;
-    if (!S.log.length) { box.innerHTML = ''; return; }
-    const open = S.log.length > S.ntSeen;
-    box.innerHTML = `<details class="ntbox"${open ? ' open' : ''}><summary>今日通知（${S.log.length}）</summary>
-      <div class="ntlist">${S.log.slice().sort((a, b) => a.sig - b.sig).map(ntItemHTML).join('')}</div></details>`;   // 12/22 使用者：依訊號排序
+    const box = $('#alerts'), list = ntLatest();
+    box.hidden = !list.length;
+    if (!list.length) { box.innerHTML = ''; return; }
+    const open = Math.max(...S.log.map(e => e.at || 0)) > S.ntSeen;   // 12/23：記的是收合時最新一則的時間，同一檔有更新的通知也會再展開
+    box.innerHTML = `<details class="ntbox"${open ? ' open' : ''}><summary>今日通知（${list.length}）</summary>
+      <div class="ntlist">${list.sort((a, b) => a.sig - b.sig).map(ntItemHTML).join('')}</div></details>`;   // 12/22 使用者：依訊號排序
   }
   // toggle 不會冒泡，用捕獲階段接：收合時記下當時筆數，展開時清掉
   $('#alerts').addEventListener('toggle', e => {
     const d = e.target;
     if (!d.classList || !d.classList.contains('ntbox')) return;
-    S.ntSeen = d.open ? 0 : S.log.length;
+    S.ntSeen = d.open ? 0 : Math.max(0, ...S.log.map(e => e.at || 0));
     store.set(KEY.ntSeen(tpDate()), S.ntSeen);
     // 不在這裡停標題閃爍：重畫時新建的 details[open] 也會觸發 toggle（閃爍照舊由視窗取得焦點或按鍵停止）
   }, true);
@@ -4153,8 +4226,9 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     if (nlSel >= 0) nlInp.setAttribute('aria-activedescendant', items[nlSel].id); else nlInp.removeAttribute('aria-activedescendant');
   }
   function nlPick(code) {
-    const v = nlInp.value, tok = nlTok();
-    nlInp.value = v.slice(0, v.length - (v.length - v.trimEnd().length) - tok.length) + code + ' ';
+    const v = nlInp.value, tok = nlTok(), nm = nameList ? (nameList.find(x => x[0] === code) || [])[1] : '';
+    // 12/23 使用者：輸入框顯示和選單一致的「代號 名稱」（送出時名稱若就是前面代號的名稱會略過）
+    nlInp.value = v.slice(0, v.length - (v.length - v.trimEnd().length) - tok.length) + code + (nm ? ' ' + nm : '') + ' ';
     nlHide();
     nlInp.focus();
   }
@@ -4181,8 +4255,12 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     const inp = $('#addcode');
     const parts = inp.value.split(/[\s,，、;；]+/).map(s => s.trim().normalize('NFKC').toUpperCase()).filter(Boolean);
     const isCode = p => /^[0-9A-Z]{4,6}$/.test(p);
-    const codes = parts.filter(isCode), terms = parts.filter(p => !isCode(p));
-    const msg = [], bad = [];
+    const codes = parts.filter(isCode), msg = [], bad = [];
+    let terms = parts.filter(p => !isCode(p));
+    if (terms.length && nameList) {   // 從建議選單選的「代號 名稱」：名稱就是前面代號的名稱，不再另外查
+      const nm = new Map(nameList.map(([c, n]) => [c, normName(n)]));
+      terms = terms.filter(t => !codes.some(c => nm.get(c) === normName(t)));
+    }
     if (terms.length) {
       let list = null;
       try { list = (await getNames()).list; } catch (err) { msg.push(`股票名稱清單讀取失敗（${err.message}），請改輸入代號：${terms.join('、')}`); }
@@ -4334,14 +4412,15 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     return `今日評分 ${fmtJ(J)}\n買進門檻 P${jLo}：${fmtJ(lo)}\n賣出門檻 P${jHi}：${fmtJ(hi)}\n${pos}`;
   }
   /** 各指標收合時：只顯示觸發數，滑過列出觸發的指標 */
-  function chipSumHTML(res, i) {
+  function chipSumHTML(res, i, open) {
     const b = [], s = [];
     for (const id of res.active) {
       const sg = res.ind[id].sig[i], d = E.DEF_BY_ID[id];
       if (sg < 0) b.push(d.short); else if (sg > 0) s.push(d.short);
     }
-    const tip = `✔ 超跌 ${b.length} 項${b.length ? '：' + b.join('、') : ''}\n✘ 過熱 ${s.length} 項${s.length ? '：' + s.join('、') : ''}\n（點一下展開全部指標）`;
-    return `<button type="button" class="chipsum" data-chips-toggle title="${esc(tip)}" aria-label="${esc(tip.replace(/\n/g, '；'))}"><span class="b">${SI(-1)} ${b.length}</span><span class="s">${SI(1)} ${s.length}</span></button>`;
+    const tip = `✔ 超跌 ${b.length} 項${b.length ? '：' + b.join('、') : ''}\n✘ 過熱 ${s.length} 項${s.length ? '：' + s.join('、') : ''}\n（點一下${open ? '收合' : '展開全部'}指標）`;
+    // 12/23 使用者：展開後一樣顯示 ✔ n ✘ n（不換成「指標▾」）；數字固定佔兩位數寬，格子不跟著跳
+    return `<button type="button" class="chipsum" data-chips-toggle${open ? ' aria-expanded="true"' : ''} title="${esc(tip)}" aria-label="${esc(tip.replace(/\n/g, '；'))}"><span class="b">${SI(-1)}<i class="n">${b.length}</i></span><span class="s">${SI(1)}<i class="n">${s.length}</i></span></button>`;
   }
   function chipHTML(res, i) {
     return res.active.map(id => {
@@ -4613,7 +4692,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     } else {
       const chipsOn = chipsShown(code);
       const chips = chipsOn
-        ? `<button type="button" class="chipsum" data-chips-toggle aria-expanded="true" title="收合各指標">指標▾</button>`
+        ? chipSumHTML(res, li, true)
         : chipSumHTML(res, li);
       body = `<div class="sc-main">${priceHTML(code)}${epsCardHTML(code)}
           <div class="sc-j" title="${esc(jTip(res.J[li], res.Jlo[li], res.Jhi[li]))}">${jHTML(res, li)}</div></div>
@@ -4624,6 +4703,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
         ${notes ? `<div class="errtext">⚠ ${esc(notes)}</div>` : ''}`;
     }
     return `<article class="scard${K < 0 ? ' sig-buy' : K > 0 ? ' sig-sell' : ''}${epsRisk(code) ? ' eps-risk' : ''}${open ? ' open' : ''}" data-code="${esc(code)}" tabindex="0" aria-expanded="${open}">
+      ${K ? '<span class="sc-flow" aria-hidden="true"></span>' : ''}
       <div class="sc-head"><span class="sc-title"><span class="code">${esc(code)}</span><span class="sname">${esc(nameOf(code))}</span>${mktHTML(code)}${epsRiskHTML(code)}</span>${sigBadge(code, res, li)}${del}</div>
       ${body}
       ${li >= 0 && (open || epsOpen.has(code)) ? `<div class="sc-detail">${detailHTML(code, open, epsOpen.has(code))}</div>` : ''}
@@ -4665,7 +4745,7 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       ${hc}
       <td class="spktd">${sparkJ(res)}</td>
       <td class="chiptd">${S.chipsOpen ? `<div class="chips">${chipHTML(res, i)}</div>`
-        : S.chipsOne.has(code) ? `<div class="chips"><button type="button" class="chipsum" data-chips-toggle aria-expanded="true" title="收合這一檔的指標">指標▾</button>${chipHTML(res, i)}</div>`
+        : S.chipsOne.has(code) ? `<div class="chips">${chipSumHTML(res, i, true)}${chipHTML(res, i)}</div>`
         : chipSumHTML(res, i)}</td>
       ${del}</tr>` + epsRow;
   }
@@ -6537,10 +6617,10 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
       const p = cfg.ind[d.id];
       const cell = (key, min, max, stp) => (key in d.def ? `<input type="number" id="ind-${d.id}-${key}" value="${p[key]}" min="${min}" max="${max}" step="${stp || 1}" aria-label="${esc(d.name(p))} ${key}">` : '<span class="muted">—</span>');
       return `<tr class="${p.on ? '' : 'off'}"><td><input type="checkbox" id="ind-${d.id}-on" ${p.on ? 'checked' : ''} aria-label="啟用 ${esc(d.name(p))}"></td>
-        <td title="${esc(d.desc)}">${indNoHTML(d.id)}${esc(d.name(p))}</td><td>${cell('w', 0, 100, 0.5)}</td>
-        <td>${E.USE_OK(d) ? `<select id="ind-${d.id}-use" aria-label="${esc(d.name(p))} 計分方向">${[['both', '兩邊'], ['buy', '只計 ✔'], ['sell', '只計 ✘']].map(([v, t]) => `<option value="${v}" ${p.use === v ? 'selected' : ''}>${t}</option>`).join('')}</select>` : '<span class="muted">—</span>'}</td>
-        <td>${cell('lo', 0, 100, 0.5)}</td><td>${cell('hi', 0, 100, 0.5)}</td>
-        <td>${cell('win', 2, 500)}</td><td>${'rank' in d.def ? cell('rank', 1, 500) : cell('k', 0.1, 10, 0.1)}</td></tr>`;
+        <td class="nm" title="${esc(d.desc)}">${indNoHTML(d.id)}${esc(d.name(p))}</td><td data-l="權重">${cell('w', 0, 100, 0.5)}</td>
+        <td data-l="計分">${E.USE_OK(d) ? `<select id="ind-${d.id}-use" aria-label="${esc(d.name(p))} 計分方向">${[['both', '兩邊'], ['buy', '只計 ✔'], ['sell', '只計 ✘']].map(([v, t]) => `<option value="${v}" ${p.use === v ? 'selected' : ''}>${t}</option>`).join('')}</select>` : '<span class="muted">—</span>'}</td>
+        <td data-l="低分位 ✔">${cell('lo', 0, 100, 0.5)}</td><td data-l="高分位 ✘">${cell('hi', 0, 100, 0.5)}</td>
+        <td data-l="視窗">${cell('win', 2, 500)}</td><td data-l="${'rank' in d.def ? '名次' : 'σ 倍數'}">${'rank' in d.def ? cell('rank', 1, 500) : cell('k', 0.1, 10, 0.1)}</td></tr>`;
     }).join('');
     return `
       <fieldset><legend>分位數門檻</legend>
@@ -6575,10 +6655,9 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
           ${chk('cfg-notify', cfg.notify, '最終訊號出現時發桌面通知', '需要先按頁首「開啟桌面通知」允許；不允許時仍有頁內通知列與標題閃爍。')}
           ${chk('cfg-sound', cfg.sound, '播放提示音', '瀏覽器規定要先在頁面上點過一下才會出聲。')}
         </div>
-        ${SHARE ? '' : `<div class="radios" style="margin-top:10px"><span class="hint">通知範圍（同一檔在多個分頁也只通知一次）</span>
-          ${chk('cfg-notifyHold', cfg.notifyHold, '目前持有')}
-          ${chk('cfg-notifyWatch', cfg.notifyWatch, '關注清單')}
-          ${chk('cfg-notifyPast', cfg.notifyPast, '過往持有')}
+        ${SHARE ? '' : `<div class="opt-tiles" role="group" aria-labelledby="nt-scope-l"><span class="hint" id="nt-scope-l">通知範圍：勾選要通知哪些分頁的標的（同一檔在多個分頁也只通知一次）</span>
+          <div class="tiles">${[['cfg-notifyHold', cfg.notifyHold, '目前持有'], ['cfg-notifyWatch', cfg.notifyWatch, '關注清單'], ['cfg-notifyPast', cfg.notifyPast, '過往持有']]
+            .map(([id, on, t]) => `<label class="opt-tile"><input type="checkbox" class="tile-ck" id="${id}" ${on ? 'checked' : ''}><b>${t}</b></label>`).join('')}</div>
         </div>
         <div style="margin-top:10px">${chk('cfg-hideAmounts', cfg.hideAmounts, '隱藏金額', '持股、成本、市值、損益與報酬率顯示成 ••••，適合截圖或在別人面前打開。')}</div>`}
       </fieldset>
