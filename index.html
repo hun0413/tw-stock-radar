@@ -784,8 +784,9 @@ dialog.settings::backdrop { background: rgba(10, 14, 20, 0.45); }
   .ind-tiles { grid-template-columns: minmax(0, 1fr); }
   .ind-params { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); }
 }
-}
-.dlg-foot { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; padding: 12px 18px; border-top: 1px solid var(--line); position: sticky; bottom: 0; background: var(--surface); }
+/* 12/24 使用者：設定與記一筆交易的按鈕列跑版、要滑到底才按得到——前面多一個 }，整條規則被瀏覽器丟掉（靠右、sticky 都沒生效）。
+   修好後：按鈕靠右下、和邊界留間隔，常駐在視窗底部（App 底部手勢列再加安全距離） */
+.dlg-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-end; padding: 12px 18px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); position: sticky; bottom: 0; z-index: 2; background: var(--surface); }
 .dlg-foot .left { margin-right: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .btn .bi { width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* 記一筆交易（R-17） */
@@ -1077,13 +1078,17 @@ table.ind.diag-t tr:not(.diag-iss) td { border-bottom: none; }
    放在 .sc-flow（z-index −1＋isolation）：卡片不能 overflow:hidden（標題要 sticky），所以由這層自己裁切。 */
 :root[data-style="ff14"] .scard:is(.sig-buy, .sig-sell) { position: relative; isolation: isolate; }
 .sc-flow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
-.sc-flow::before { content: ""; position: absolute; inset: -180px; will-change: transform; }
-.scard.sig-buy .sc-flow::before { background: repeating-linear-gradient(135deg, rgba(116, 226, 168, 0) 0, rgba(116, 226, 168, 0.16) 60px, rgba(47, 156, 106, 0.26) 120px, rgba(116, 226, 168, 0.16) 180px, rgba(116, 226, 168, 0) 240px);
-  animation: sc-flow-buy 6s linear infinite; }
-.scard.sig-sell .sc-flow::before { background: repeating-linear-gradient(45deg, rgba(255, 138, 122, 0) 0, rgba(255, 138, 122, 0.16) 60px, rgba(201, 74, 63, 0.26) 120px, rgba(255, 138, 122, 0.16) 180px, rgba(255, 138, 122, 0) 240px);
-  animation: sc-flow-sell 6s linear infinite; }
-@keyframes sc-flow-buy { from { transform: translate(-169.706px, -169.706px); } to { transform: translate(0, 0); } }
-@keyframes sc-flow-sell { from { transform: translate(-169.706px, 169.706px); } to { transform: translate(0, 0); } }
+/* 12/24 使用者：漸層流用一陣子不耐看 → 改成「現行（不動）」的漸層底＋細紋漸層流：
+   很淡的柔邊細紋（每條自己是漸層，不是硬線）往同一方向慢慢流，越往右越淡（遮罩跟底色漸層同方向）。
+   週期 18px（沿流動方向），每輪沿對角線移動 18÷√2＝12.728px（投影到漸層方向剛好 18px）接上下一輪；動畫起點對齊文件時鐘（syncFlow），重繪換掉圖卡也不會跳回起點。 */
+.sc-flow::before { content: ""; position: absolute; inset: -30px; will-change: transform;
+  -webkit-mask: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 68%); mask: linear-gradient(100deg, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 68%); }
+.scard.sig-buy .sc-flow::before { background: repeating-linear-gradient(-45deg, rgba(169, 245, 205, 0) 0 6px, rgba(169, 245, 205, 0.05) 7.5px, rgba(169, 245, 205, 0.13) 9px, rgba(169, 245, 205, 0.05) 10.5px, rgba(169, 245, 205, 0) 12px 18px);
+  animation: sc-flow-buy 3.6s linear infinite; }
+.scard.sig-sell .sc-flow::before { background: repeating-linear-gradient(45deg, rgba(255, 193, 184, 0) 0 6px, rgba(255, 193, 184, 0.05) 7.5px, rgba(255, 193, 184, 0.13) 9px, rgba(255, 193, 184, 0.05) 10.5px, rgba(255, 193, 184, 0) 12px 18px);
+  animation: sc-flow-sell 3.6s linear infinite; }
+@keyframes sc-flow-buy { from { transform: translate(-12.728px, -12.728px); } to { transform: translate(0, 0); } }
+@keyframes sc-flow-sell { from { transform: translate(-12.728px, 12.728px); } to { transform: translate(0, 0); } }
 @media (prefers-reduced-motion: reduce) { .sc-flow::before { animation: none; } }
 :root[data-style="ff14"] .scard.sig-buy .sc-title .code { color: #a9f5cd; }
 :root[data-style="ff14"] .scard.sig-sell .sc-title .code { color: #ffc1b8; }
@@ -4919,6 +4924,37 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     }).join('');
     tf.innerHTML = `<tr>${cells}</tr>`;
   }
+  /**
+   * 12/24 使用者：剛開 App 時背景資料（報價、日 K、EPS、持有）陸續回來，render 連續跑好幾次，
+   * 原本每次整批換掉圖卡，流動動畫也跟著從頭開始，看起來像 LAG。改成同一批股票、順序不變時只換內容有變的那幾張。
+   * 每張圖卡記住自己產生時的 HTML（el._h），下次比對字串；股票組合或順序變了才整批重建。
+   */
+  function patchCards(box, codes) {
+    const items = codes.map(c => [c, cardHTML(c)]);
+    const kids = [...box.children];
+    const same = kids.length === items.length && kids.every((el, i) => el._h !== undefined && el.dataset.code === items[i][0]);
+    if (!same) {
+      box.innerHTML = items.map(x => x[1]).join('');
+      [...box.children].forEach((el, i) => { el._h = items[i][1]; });
+      return;
+    }
+    items.forEach(([, h], i) => {
+      const el = kids[i];
+      if (el._h === h) return;
+      const t = document.createElement('template');
+      t.innerHTML = h;
+      const nel = t.content.firstElementChild;
+      nel._h = h;
+      el.replaceWith(nel);
+    });
+  }
+  /** 流動動畫的起點一律對齊文件時鐘：新換上的圖卡接著目前的相位流，不會每次重繪就跳回起點 */
+  function syncFlow() {
+    if (!document.getAnimations) return;
+    for (const a of document.getAnimations()) {
+      if (a.animationName && a.animationName.startsWith('sc-flow-') && a.startTime !== 0) a.startTime = 0;
+    }
+  }
   function render() {
     $('#upgrade').hidden = !S.upgradeAsk;
     const hb = $('#btn-hide');
@@ -4953,7 +4989,9 @@ tr.row.open td.spktd > *, tr.row.open td.chiptd > *, tr.row.open .namecell .badg
     $('#tablebox').hidden = cardMode;
     $('#clist').hidden = !cardMode;
     if (cardMode) {
-      $('#clist').innerHTML = codes.length ? sorted.map(cardHTML).join('') : `<p class="cempty">${empty}</p>`;
+      if (codes.length) patchCards($('#clist'), sorted);
+      else $('#clist').innerHTML = `<p class="cempty">${empty}</p>`;
+      syncFlow();
       $('#tbody').innerHTML = '';
       $('#tfoot').innerHTML = '';
     } else {
